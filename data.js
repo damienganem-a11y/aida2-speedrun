@@ -17,6 +17,8 @@ window.CHAPTERS = [
     "<b>The 4 golden rules:</b> never dive alone (qualified buddy) · relax before the hold · be correctly weighted · never push past your limits.",
     "AIDA1 is <b>not</b> required: AIDA2 already contains it.",
     "Medical statement: all \"NO\" = good to go (depending on country). Any \"YES\" = written clearance from a doctor <b>before</b> the course.",
+    "<b>Relaxation</b> is probably the most important word in freediving.",
+    "Want to meet your local freediving community? <b>Volunteer at AIDA events and competitions</b>.",
     "Numbers are a <b>consequence</b> of good diving, not the goal. Obsessing over performance breeds unsafe behaviour."
   ],
   traps: [
@@ -56,7 +58,9 @@ window.CHAPTERS = [
     "<b>Analogy:</b> O₂ = fuel in the tank, CO₂ = the fuel gauge.",
     "<b>Hyperventilation</b> = breathing more than your activity needs. #1 cause of recreational freediving accidents. Raises heart rate, cuts blood flow to the brain, sends blood to the extremities.",
     "Hyperventilation signs: tingling, dizziness, light-headedness, euphoria, numb lips, metallic taste, semi-paralysed hands → abort, relax until gone.",
-    "Safe ways to dive longer: <b>CO₂ tolerance, relaxation, technique</b>."
+    "Can you <b>hear your buddy breathing</b> at the tip of their snorkel before a dive? That's over-breathing: remind them to relax and extend the relaxation until the sound disappears.",
+    "Safe ways to dive longer: <b>CO₂ tolerance, relaxation, technique</b>.",
+    "<b>Dry breath holds alone</b> are OK only lying down on a bed or mat, nothing near your face (no pillows or blankets), and <b>no nose clip</b>. Any breath hold in water needs a buddy, bathtub included."
   ],
   traps: [
     "\"Hyperventilation loads extra oxygen.\" FALSE. You can't fill a glass that's already full. It only lowers CO₂.",
@@ -101,7 +105,10 @@ window.CHAPTERS = [
     "Recreational freediving is <b>not about finding your limit</b>. Stop while you still feel positive and in control.",
     "A breath hold ends when you've <b>recovered</b>, not when you surface.",
     "<b>Recovery breathing:</b> passive exhale (just open, let air out) → quick, full, strong inhale (think \"hope\") → brief hold → repeat <b>at least 3×</b> → <b>OK sign</b>.",
-    "During recovery: hold the buoy/edge, don't talk, no snorkel, mask off only after the OK."
+    "Why passive? Blowing out hard wastes effort and throws away oxygen still in your lungs.",
+    "During recovery: hold the buoy/edge, don't talk, no snorkel, mask off only after the OK.",
+    "Do recovery breathing on <b>every</b> dive, easy ones too: if you ever get close to hypoxia you can't think clearly, and your body will run on autopilot.",
+    "Careful practising lots of recovery breaths on land without a hold first: at rest they turn into <b>hyperventilation</b> and you get dizzy."
   ],
   traps: [
     "\"Take 3 big breaths before diving to top up.\" No: one full breath only, the glass is already full.",
@@ -141,14 +148,18 @@ window.CHAPTERS = [
   points: [
     "<b>Boyle's law:</b> at constant temperature, gas volume is inversely proportional to absolute pressure.",
     "<b>Equalizing</b> = adding air to air spaces (ears, sinuses, mask) to keep their volume steady.",
+    "Worked example: a 6 L balloon at the surface → 3 L at 10 m (2 bar) → <b>2 L at 20 m</b> (3 bar).",
     "Pressure feeling = equalize. <b>Pain = stop</b>, your eardrum is over-stretched.",
+    "Discomfort in the <b>forehead, cheeks or around the nose</b> = a sinus not equalizing (rigid bone cavities). <b>Stop the descent.</b>",
     "<b>Mask:</b> breathe a little air out through the nose. <b>Ears + sinuses</b> normally equalize together.",
     "<b>Lungs:</b> no active equalization, just keep chest and belly relaxed and let them shrink. Never push through chest discomfort.",
     "On the way <b>up</b> you normally don't need to do anything: air vents by itself.",
     "<b>Valsalva:</b> pinch nose, push with lungs (belly/chest tense). Fine for scuba, poor beyond ~8–10 m freediving.",
     "<b>Frenzel:</b> glottis closed, <b>tongue = piston</b>. Works even on empty lungs with a soft belly. The \"Swiss army knife\".",
     "<b>Hands-free</b> = BTV (Béance Tubaire Volontaire) / VTO (Voluntary Tubal Opening). Comfy but less reliable.",
-    "<b>Make it easier:</b> stay healthy (no diving congested), no unprescribed decongestants, avoid dairy/alcohol/caffeine/sugar/fatty/spicy food, neutral neck (slight chin up OK), stretch neck & jaw, <b>flood your hood</b>, slow down, hold the line.",
+    "<b>Make it easier:</b> stay healthy (no diving congested), no unprescribed decongestants, avoid dairy/alcohol/caffeine/sugar/fatty/spicy food, neutral neck (slight chin up OK), stretch neck & jaw, <b>flood your hood</b> (air trapped between eardrum and a tight hood blocks equalization and can injure you), slow down, hold the line.",
+    "Congested? Wait until equalizing feels easy again <b>on dry land</b> before diving.",
+    "<b>Relaxation is necessary but not sufficient.</b> Relaxed and still stuck? It's usually technique (muscle coordination) or your health.",
     "Fails? Stop, wait, retry. <b>Never go deeper without a successful equalization.</b>",
     "After: dry ears, beanie on the boat, <b>no cotton swabs</b>."
   ],
@@ -193,12 +204,14 @@ window.CHAPTERS = [
   points: [
     "<b>Prep:</b> relaxation → one full breath → <b>snorkel out</b> → <b>pre-equalize</b> → duck dive.",
     "<b>Duck dive:</b> 1) stretch out on the surface 2) bend at the waist (90°) 3) breaststroke arm pull to the thighs 4) equalize 5) kick (once fins are under water).",
+    "Why pre-equalize: a good duck dive takes you to <b>~5 m</b> before you fin, and your hands are busy with the arm pull, so you can't equalize mid-move.",
     "Head <b>aligned</b> with the body, look down/along the line, never toward where you're going.",
     "<b>Finning</b> starts at the <b>hips</b> (hip flexors forward, glutes back), legs mostly straight. Common mistake: the <b>bicycle kick</b> (from the knee). Keep it symmetrical.",
+    "Build hip-flexor strength & flexibility with <b>gym work + pool training (dynamic apnea)</b>.",
     "<b>Descent focus:</b> streamlining, equalization, relaxation. Pinching-hand elbow close to the chest.",
     "<b>Turn:</b> grab the line <b>thumb up</b>, <b>forward tumble</b> (no back/chest arching), let your body pass, <b>one pull</b>, then fin up.",
     "Turned early and your ear suddenly pops? <b>Don't go back down.</b> Finish the ascent.",
-    "<b>Buoyancy (Archimedes):</b> buoyant at the top, heavier as suit and body compress. Kick hard to break the surface and off the bottom, relax in the middle, <b>glide</b> the last metres up.",
+    "<b>Buoyancy (Archimedes):</b> buoyant at the top, heavier as suit and body compress. Kick hard to break the surface and off the bottom, relax in the middle, <b>glide</b> the last metres up. Don't tilt your head back to look up: it adds a lot of drag.",
     "Surface: grab the float, ≥3 recovery breaths, <b>OK sign</b> (thumb + index circle). <b>Thumbs up</b> in diving = \"I want to go up\"."
   ],
   traps: [
@@ -280,7 +293,7 @@ window.CHAPTERS = [
     "Static plan: <b>Check, Touch, Time, Talk, Sequence</b>. Keep one role for a whole table.",
     "<b>Dynamic:</b> ideally in the water with a snorkel, slightly behind, short fins. Watch the exit.",
     "<b>Depth:</b> buddy rotation, watch line tension from the surface, give a head start, descend to <b>escort the last 10 m</b>. Recreational tip: start down when you feel the turn and you'll meet them about halfway up. Position <b>in front, ~1 m below</b>. Your safety dive must be <b>easy</b> for you.",
-    "<b>Trouble signs:</b> altered finning, <b>speeding up</b> near the end, <b>unfocused eyes</b>, agitated rope grabbing, <b>exhaling</b>, struggling at the surface. (Tiny bubbles from the head on the ascent = residual equalization air, normal.)",
+    "<b>Trouble signs:</b> altered finning, <b>speeding up</b> near the end, <b>unfocused eyes</b>, <b>exhaling</b>, struggling at the surface. Rope grab: calm and coordinated = maybe a cramp, controlled ascent, watch closely; agitated/uncoordinated = take them up now. (Tiny bubbles from the head on the ascent = residual equalization air, normal.)",
     "<b>If you think you should act, act.</b> Better once too often than once too few."
   ],
   traps: [
@@ -336,6 +349,8 @@ window.CHAPTERS = [
     "<b>Weighting check:</b> after a full exhale at the surface you shouldn't sink (head can dip). Positively buoyant for the last 10 m.",
     "<b>Snorkel out</b> before descending: no direct path for water into the airways if you black out.",
     "<b>DCI</b> (decompression illness, DCS is a subtype): freedivers aren't immune. Risk goes up with frequency, depth, duration of dives.",
+    "Surface interval example: a <b>1:20</b> dive → at least <b>4:00</b> at the surface (3 × 80 s). Applies before a safety dive too.",
+    "AIDA strongly recommends a <b>first aid course</b>. Instructors must refresh theirs <b>at least every 2 years</b>.",
     "<b>Never accept air from a scuba diver at depth</b>: lung over-expansion risk. \"No, t(h)anks!\""
   ],
   traps: [
@@ -384,14 +399,14 @@ window.CHAPTERS = [
     ["2 years", "Replace your lanyard at the latest"]
   ],
   points: [
-    "<b>Mask:</b> must <b>enclose the nose</b> (goggles = eye injury risk), good fit (strap off, gentle sniff, it stays on), <b>low volume</b>, <b>clear lenses</b> (eye contact with your buddy), soft skirt. Wear it <b>as loose as possible</b>. Anti-fog: burn residue off new lenses, toothpaste/dish soap, saliva.",
+    "<b>Mask:</b> must <b>enclose the nose</b> (goggles = eye injury risk), good fit (strap off, gentle sniff, it stays on), <b>low volume</b> (less air needed to equalize it), <b>clear lenses</b> (eye contact with your buddy), soft skirt. Wear it <b>as loose as possible</b>. Anti-fog: burn residue off new lenses, toothpaste/dish soap, saliva.",
     "<b>Fins:</b> <b>short for technique</b>, long for performance. Full foot pockets. Plastic = tough, carbon = efficient but fragile, fibreglass in between. Store flat-ish/horizontal, keep the plastic inserts, padded bag.",
     "<b>Monofin:</b> one blade, dolphin kick. Most efficient, needs its own technique (AIDA Monofin course).",
     "<b>Snorkel:</b> simple, no valves, not too stiff/soft. <b>Remove before diving.</b> Better not attached to the mask; if attached, at the back of the head.",
     "<b>Weight belt:</b> flexible rubber/silicone, worn on the <b>hips</b> (not waist: frees belly breathing & duck dive), <b>many small weights</b>, <b>quick-release</b> buckle (marseillaise), loose end tucked so it doesn't block release.",
     "<b>Wetsuit:</b> full body preferred, hood keeps heat, avoid zippers. Open-cell suits need lube (soapy water/talc).",
-    "<b>Lanyard:</b> Velcro cuff + carabiner, quick release. Wrist = most streamlined (opposite wrist from your computer). A waist lanyard goes <b>below</b> the weight belt.",
-    "<b>Buoy:</b> bright colour, flag, flat top, D-ring, two carabiners, handles. Stay in contact with the buoy or tether between dives.",
+    "<b>Lanyard:</b> clips you to the dive line so you stay close in current or poor viz, and as a last resort you can be <b>pulled up with the line</b>. Velcro cuff + carabiner, quick release. Wrist = most streamlined (opposite wrist from your computer). A waist lanyard goes <b>below</b> the weight belt.",
+    "<b>Buoy:</b> bright colour + flag so <b>boats can see you</b>, flat top, D-ring, two carabiners, handles. Stay in contact with the buoy or tether between dives.",
     "<b>Pulley</b> lets you pull the line up fast. <b>Bottom plate</b> holds tags in competition."
   ],
   traps: [
