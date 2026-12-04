@@ -296,7 +296,8 @@ input.name:focus{border-color:var(--ice)}
   background:linear-gradient(160deg,rgba(255,107,91,.4),rgba(255,107,91,.12));border-color:rgba(255,170,160,.55)}
 .yours .k{background:var(--coral);color:#fff;font-size:15px;width:30px;height:30px}
 .yours s{text-decoration-color:rgba(255,200,195,.7);opacity:.9}
-.result .expl{margin-top:0}
+.result .expl{margin-top:4px}
+.opt.pop{animation:win .4s cubic-bezier(.3,1.5,.5,1)}
 @keyframes win{from{transform:scale(.85);opacity:0}}
 canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:75}
 @media (hover:none){.kb{display:none}}
@@ -552,10 +553,10 @@ function quiz(arg){
   <div class="qwrap"><div class="dline"><i style="height:${f*100}%"></i><b style="top:${f*100}%">🤿</b></div>
   <div class="cat">${c.icon} ${esc(c.title)}</div>
   <div class="q">${esc(q.q)}</div>
-  ${ans?(()=>{const ok=it.order[it.pick]===0;return `<div class="result" id="qc">
-    ${ok?"":`<div class="yours g"><span class="k">✕</span><span class="tx"><small>Your answer</small><s>${esc(q.a[it.order[it.pick]])}</s></span></div>`}
-    <div class="right g ${ok?"win":""}"><span class="k">✓</span><span class="tx"><small>${ok?`${it.v} <span class="xpb">+${it.gain} XP</span>`:"Correct answer"}</small>${esc(q.a[0])}</span></div>
-    <div class="expl g"><b>${ok?"Why it's right":"Why"}</b>${esc(q.e)}</div></div>`;})()
+  ${ans?(()=>{const ok=it.order[it.pick]===0;return `<div class="opts result" id="qc">
+    ${ok?"":`<div class="opt g bad yours"><span class="k">✕</span><span>${esc(q.a[it.order[it.pick]])}</span></div>`}
+    <div class="opt g ok pop"><span class="k">✓</span><span>${esc(q.a[0])}</span></div>
+    <div class="expl g"><b>${ok?`${it.v} <span class="xpb">+${it.gain} XP</span>`:"Not quite."}</b>${esc(q.e)}</div></div>`;})()
   :`<div class="opts" id="qc">${it.order.map((oi,k)=>`<button class="opt g" data-act="ans" data-arg="${k}"><span class="k">${"ABCD"[k]}</span><span>${esc(q.a[oi])}</span></button>`).join("")}</div>`}
   <div class="kb">1–4 or A–D to answer · Enter for next</div></div>
   ${ans?`<div class="bottom"><div><button class="btn" data-act="nextq">${Q.i+1<Q.list.length?"Next":"See results"}</button></div></div>`:""}`;
