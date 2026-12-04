@@ -91,7 +91,8 @@ svg.i{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke
 .stop{position:absolute;left:0;right:0;height:92px}
 .stop .node{position:absolute;top:50%;transform:translate(-50%,-50%)}
 .stop.L .node{left:24%}.stop.R .node{left:76%}
-.stop .lab{position:absolute;top:50%;transform:translateY(-50%);max-width:210px}
+.stop .lab{position:absolute;top:50%;transform:translateY(-50%);max-width:min(210px,calc(76% - 54px))}
+.stop.cur .lab{max-width:min(210px,calc(76% - 64px))}
 .stop.L .lab{left:calc(24% + 48px);right:0}
 .stop.R .lab{right:calc(24% + 48px);left:0;text-align:right;margin-left:auto}
 .stop.cur.L .lab{left:calc(24% + 58px)}.stop.cur.R .lab{right:calc(24% + 58px)}
@@ -234,6 +235,25 @@ input.name:focus{border-color:var(--ice)}
   background:rgba(10,40,64,.75);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.25)}
 .toast.on{transform:translate(-50%,0)}
 .sheetg h3{font-size:16px;font-weight:800;margin:22px 0 10px}
+.btn.stack2{flex-direction:column;gap:0;line-height:1.15}
+.btn.stack2 small{font-size:12.5px;margin-top:2px}
+.row .btn{white-space:nowrap}
+.rank small,.rank b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;max-width:150px}
+@media (max-width:374px){
+  #app{padding-left:14px;padding-right:14px}
+  .chips{margin:0 -14px 6px;padding:2px 14px 8px}
+  .hero{gap:14px;padding:16px}
+  .rings{width:104px;height:104px}.rings b{font-size:26px}.rings span{font-size:10.5px}
+  .htx h2{font-size:17px}.leg{font-size:12px}
+  .h1{font-size:29px}
+  .pill{height:36px;padding:0 11px;font-size:14px}
+  .status .av{width:38px;height:38px}
+  .row .btn{font-size:15px;padding:0 12px}
+  .q{font-size:21px}
+  .opt{font-size:15.5px;padding:13px 14px;min-height:56px}
+  .nums{gap:8px}.num{padding:13px}.num b{font-size:18px}
+  .tab{width:64px}
+}
 canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:75}
 @media (hover:none){.kb{display:none}}
 .kb{font-size:12px;color:var(--dim);text-align:center;margin-top:14px}
@@ -329,7 +349,7 @@ function render(){
   const p=me(); document.documentElement.style.setProperty("--depth",(depthOf(p)/MAXD).toFixed(3));
   if(!p && view.name!=="who") view={name:"who"};
   const V={dive,who,lesson,quiz,results,exam,blitz,sheet,meView}[view.name]||dive;
-  const focus=["lesson","quiz","sheet"].includes(view.name)||(view.name==="exam"&&E&&!E.done)||(view.name==="blitz"&&B&&!B.done)||!p;
+  const focus=["lesson","quiz","sheet","who"].includes(view.name)||(view.name==="exam"&&E&&!E.done)||(view.name==="blitz"&&B&&!B.done)||!p;
   $("#app").innerHTML=V(view.arg)+(focus?"":tabs());
   bind();
   if(view.name==="dive"&&!scrolled){ scrolled=true; const c=$(".node.cur")||$(".diver"); if(c&&totalM(p)>0) setTimeout(()=>c.scrollIntoView({block:"center",behavior:"smooth"}),350); }
@@ -415,7 +435,7 @@ function who(){
    <p class="sub" style="margin-bottom:22px">${ps.length?"Pick a profile or add your buddy.":"Dive chapter by chapter, earn XP and badges, pass the mock exam. What's your name?"}</p>
    ${ps.length?`<div class="plist" style="margin-bottom:16px">${ps.map(([id,p])=>`<button class="g pl press ${id===mem.cur?"me":""}" data-act="pick" data-arg="${id}">${av(p)}<span class="tx"><b>${esc(p.name)}</b><span>${rankOf(p.xp).e} ${rankOf(p.xp).name} · ${p.xp} XP · ${depthOf(p)} m</span></span>${id===mem.cur?"✓":""}</button>`).join("")}</div>`:""}
    <form id="nf" style="display:grid;gap:10px"><input class="name" id="nm" placeholder="${ps.length?"Add a buddy's name":"Your name"}" maxlength="20" autocomplete="off"><button class="btn y" type="submit">${ps.length?"Add diver":"Start diving"}</button></form>
-   ${me()?`<button class="btn gl" style="margin-top:10px" data-tab="me">Back</button>`:""}
+   ${me()?`<button class="btn gl" style="margin-top:10px" data-tab="me">Back to my profile</button>`:""}
   </div>`;
 }
 /* ---------- LESSON ---------- */
@@ -430,7 +450,7 @@ function lesson(id){
   <ul class="pts">${c.points.map(x=>`<li class="g">${x}</li>`).join("")}</ul>
   <h2 class="sec">Exam traps</h2>
   ${c.traps.map(t=>`<div class="trap g"><small>⚠ TRAP</small>${esc(t)}</div>`).join("")}
-  <div class="bottom"><div><button class="btn y" data-go="quiz" data-arg="ch:${c.id}">Dive in · ${c.qs.length} questions <small>· up to +${c.qs.length*10} XP</small></button></div></div>`;
+  <div class="bottom"><div><button class="btn y stack2" data-go="quiz" data-arg="ch:${c.id}"><span>Dive in · ${c.qs.length} questions</span><small>up to +${c.qs.length*10} XP</small></button></div></div>`;
 }
 /* ---------- QUIZ ---------- */
 let Q=null;
