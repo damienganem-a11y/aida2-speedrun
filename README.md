@@ -8,6 +8,10 @@ A fun, mobile-friendly trainer for the AIDA2 Freediver theory exam: short lesson
 
 ## What's inside
 
+- **3 levels, switchable any time**: ⚡ Speedrun (essentials), 📘 Standard (each chapter explained topic by topic), 🎓 Full course (42 parts: read, mini-quiz, next part, then the chapter test)
+- **Dive map**: chapters are stops on a rope down to the 20 m bottom plate (the mock exam)
+- **Gamification**: XP, 7 diver ranks, 19 badges, day streak, daily goal ring, chapter stars
+
 - **11 lessons**: each chapter as a 2-minute read with a TL;DR, the numbers to know, the must-know points and the classic exam traps
 - **193 multiple-choice questions** with an explanation after every answer
 - **Mock exam**: 30 questions across all chapters, 25 minutes, pass at 75% (like the real AIDA2 theory exam)
@@ -29,7 +33,7 @@ python3 -m http.server
 
 ## Edit the questions
 
-Everything lives in `data.js`. In each question, `a[0]` is the correct answer (options are shuffled at runtime). Add `n: true` to include a question in the Numbers blitz.
+Questions and Speedrun lessons live in `data.js`, Standard/Full course parts in `course.js` (each part lists the question indexes used for its mini-quiz). In each question, `a[0]` is the correct answer (options are shuffled at runtime). Add `n: true` to include a question in the Numbers blitz.
 
 ## Disclaimer
 
