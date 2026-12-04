@@ -317,7 +317,7 @@ function home(){
   const p=me(), d=depthOf(p), tm=totalMastered(p), mk=mistakes(p).length, be=bestExam(p);
   const pct=d/MAXD, next=CH.find(c=>chPct(p,c)<100);
   const ticks=[0,5,10,15,20].map(m=>`<div class="tick" style="top:${5+m/MAXD*64}%">${m}m</div>`).join("");
-  const msg = tm===0 ? "Surface. Pick a chapter: a 2-minute read, then a quiz."
+  const msg = tm===0 ? "Surface. Pick a chapter: a 2-minute read, then the full chapter quiz."
     : pct<.35 ? "Nice start. Keep descending: every correct answer takes you deeper."
     : pct<.7 ? "Halfway down. Time to try the mock exam?"
     : pct<1 ? "Almost at the plate. Clean up your mistakes."
@@ -388,7 +388,7 @@ function lesson(id){
     <div class="traps">${c.traps.map(t=>`<div>${esc(t)}</div>`).join("")}</div>
     ${nxt?`<button class="ch" data-go="lesson" data-arg="${nxt.id}" style="margin-top:6px"><div class="em">${nxt.icon}</div><div class="tx"><span>Next chapter</span><b>${esc(nxt.title)}</b></div><div style="color:var(--mute);font-size:22px">›</div></button>`:""}
   </div>
-  <div class="actbar"><div><button class="btn ghost" data-go="quiz" data-arg="chall:${c.id}">All ${c.qs.length}</button><button class="btn" data-go="quiz" data-arg="ch:${c.id}">Quiz me · ${Math.min(10,c.qs.length)} →</button></div></div>`;
+  <div class="actbar"><div><button class="btn" data-go="quiz" data-arg="ch:${c.id}">Quiz me · all ${c.qs.length} questions →</button></div></div>`;
 }
 // ---------- quiz engine (practice) ----------
 let Q=null;
@@ -400,7 +400,7 @@ function buildSet(arg){
   const c=CH.find(x=>x.id===String(arg).slice(3))||CH[0];
   // prioritise not-yet-mastered questions
   const un=shuffle(c.qs.filter(q=>!mastered(p,q.id))), ms=shuffle(c.qs.filter(q=>mastered(p,q.id)));
-  return {title:c.title,items:un.concat(ms).slice(0,10),ch:c.id};
+  return {title:c.title,items:un.concat(ms),ch:c.id};
 }
 function prepQ(q,r){ const order=shuffle([0,1,2,3],r); return {q,order,pick:null}; }
 function quiz(arg){
