@@ -254,6 +254,7 @@ input.name:focus{border-color:var(--ice)}
   .opt{font-size:15.5px;padding:13px 14px;min-height:56px}
   .nums{gap:8px}.num{padding:13px}.num b{font-size:18px}
   .tab{width:64px}
+  .right{font-size:16px;padding:14px;gap:12px}.result .expl{font-size:14.5px;padding:14px 16px}.yours{padding:10px 14px;font-size:14px}
 }
 .modebar{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px;border-radius:22px;margin-bottom:12px}
 .modebar .mi{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,.18);flex:none}
@@ -282,6 +283,21 @@ input.name:focus{border-color:var(--ice)}
 .body p{margin-bottom:12px}.body p:last-child{margin-bottom:0}
 .body ul,.body ol{margin:4px 0 14px 20px}.body li{margin-bottom:7px}
 .body b{color:#fff}
+.result{display:grid;gap:10px}
+.right{display:flex;align-items:center;gap:14px;padding:18px;border-radius:26px;font-size:18px;font-weight:700;line-height:1.35;
+  background:linear-gradient(160deg,rgba(61,220,151,.6),rgba(61,220,151,.22));border-color:rgba(170,255,215,.75);animation:win .45s cubic-bezier(.3,1.5,.5,1)}
+.right .k,.yours .k{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:900;flex:none}
+.right .k{background:var(--green);color:#03261a;font-size:18px}
+.right .tx,.yours .tx{flex:1}
+.right small,.yours small{display:block;font-size:12.5px;font-weight:800;letter-spacing:.2px;opacity:.85;margin-bottom:2px}
+.right.win small{font-size:14px;opacity:1;color:#d8ffef}
+.xpb{display:inline-block;margin-left:6px;vertical-align:1px;background:var(--gold);color:#2b1a00;font-weight:900;font-size:13px;padding:5px 10px;border-radius:99px;animation:win .6s .15s backwards cubic-bezier(.3,1.6,.5,1)}
+.yours{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:20px;font-size:15px;font-weight:600;
+  background:linear-gradient(160deg,rgba(255,107,91,.4),rgba(255,107,91,.12));border-color:rgba(255,170,160,.55)}
+.yours .k{background:var(--coral);color:#fff;font-size:15px;width:30px;height:30px}
+.yours s{text-decoration-color:rgba(255,200,195,.7);opacity:.9}
+.result .expl{margin-top:0}
+@keyframes win{from{transform:scale(.85);opacity:0}}
 canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:75}
 @media (hover:none){.kb{display:none}}
 .kb{font-size:12px;color:var(--dim);text-align:center;margin-top:14px}
@@ -536,9 +552,11 @@ function quiz(arg){
   <div class="qwrap"><div class="dline"><i style="height:${f*100}%"></i><b style="top:${f*100}%">🤿</b></div>
   <div class="cat">${c.icon} ${esc(c.title)}</div>
   <div class="q">${esc(q.q)}</div>
-  <div class="opts" id="qc">${it.order.map((oi,k)=>{let cl="";if(ans){if(oi===0)cl="ok";else if(k===it.pick)cl="bad";}
-    return `<button class="opt g ${cl}" data-act="ans" data-arg="${k}" ${ans?"disabled":""}><span class="k">${ans&&oi===0?"✓":ans&&k===it.pick?"✕":"ABCD"[k]}</span><span>${esc(q.a[oi])}</span></button>`;}).join("")}</div>
-  ${ans?`<div class="expl g"><b>${it.order[it.pick]===0?pick(["Nailed it.","Clean dive.","Spot on.","Yes!","Perfect."]):"Not quite."}</b>${esc(q.e)}</div>`:""}
+  ${ans?(()=>{const ok=it.order[it.pick]===0;return `<div class="result" id="qc">
+    ${ok?"":`<div class="yours g"><span class="k">✕</span><span class="tx"><small>Your answer</small><s>${esc(q.a[it.order[it.pick]])}</s></span></div>`}
+    <div class="right g ${ok?"win":""}"><span class="k">✓</span><span class="tx"><small>${ok?`${it.v} <span class="xpb">+${it.gain} XP</span>`:"Correct answer"}</small>${esc(q.a[0])}</span></div>
+    <div class="expl g"><b>${ok?"Why it's right":"Why"}</b>${esc(q.e)}</div></div>`;})()
+  :`<div class="opts" id="qc">${it.order.map((oi,k)=>`<button class="opt g" data-act="ans" data-arg="${k}"><span class="k">${"ABCD"[k]}</span><span>${esc(q.a[oi])}</span></button>`).join("")}</div>`}
   <div class="kb">1–4 or A–D to answer · Enter for next</div></div>
   ${ans?`<div class="bottom"><div><button class="btn" data-act="nextq">${Q.i+1<Q.list.length?"Next":"See results"}</button></div></div>`:""}`;
 }
@@ -546,8 +564,8 @@ function answer(k){const it=Q.list[Q.i]; if(it.pick!==null) return; it.pick=k; c
   let gain=1; if(ok){Q.score++;Q.streak++;Q.best=Math.max(Q.best,Q.streak);gain=10+(Q.streak>=3?5:0);} else Q.streak=0;
   record(it.q,ok); Q.xp+=gain; addXP(gain);
   if(Q.streak===5) award("combo5"); if(Q.streak===15) award("combo15");
-  render(); const nb=document.querySelectorAll(".opt")[k]; if(ok){floatXP(gain,nb);haptic(15);} else {const qc=$("#qc");qc&&qc.classList.add("shake");haptic([40,40,40]);}
-  const ex=$(".expl"); if(ex) setTimeout(()=>ex.scrollIntoView({block:"nearest",behavior:"smooth"}),80);}
+  it.gain=gain; it.v=pick(["Nailed it 🎯","Clean dive 🐬","Spot on ✨","Yes! 🔥","Perfect 💎"]);
+  render(); window.scrollTo({top:0,behavior:"smooth"}); if(ok){haptic(15);} else {const y=$(".yours");y&&y.classList.add("shake");haptic([40,40,40]);}}
 function nextQ(){ if(Q.i+1<Q.list.length){Q.i++;render();window.scrollTo(0,0);} else { Q.done=true;
   if(Q.ch&&Q.score===Q.list.length&&Q.list.length===CH.find(c=>c.id===Q.ch).qs.length) award("perfect");
   go("results",{mode:"practice"}); } }
