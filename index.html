@@ -299,6 +299,8 @@ input.name:focus{border-color:var(--ice)}
 .result .expl{margin-top:4px}
 .opt.pop{animation:win .4s cubic-bezier(.3,1.5,.5,1)}
 @keyframes win{from{transform:scale(.85);opacity:0}}
+.endcta{margin-top:26px}.endcta>div{display:flex;gap:10px}
+.endcta .btn{box-shadow:0 14px 30px -10px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.2)}
 canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:75}
 @media (hover:none){.kb{display:none}}
 .kb{font-size:12px;color:var(--dim);text-align:center;margin-top:14px}
@@ -495,7 +497,7 @@ function part(arg){const [cid,ks]=String(arg).split(":"), k=+ks, c=CH.find(x=>x.
   return `<div class="fh"><button class="x g" data-go="lesson" data-arg="${cid}" aria-label="Back">‹</button><div class="prog"><i style="width:${(k+1)/P.length*100}%"></i></div><span class="meta">Part ${k+1}/${P.length}</span></div>
   <div class="cat">${c.icon} ${esc(c.title)}</div><h1 class="h1" style="font-size:30px;margin-bottom:16px">${esc(pt.t)}</h1>
   <div class="body g">${pt.body}</div>
-  <div class="bottom"><div><button class="btn y stack2" data-go="quiz" data-arg="pt:${cid}:${k}"><span>${done?"Redo":"Mini-quiz"} · ${pt.q.length} question${pt.q.length>1?"s":""}</span><small>${done?`best ${done}% · `:""}75% to complete the part</small></button></div></div>`;}
+  <div class="endcta"><div><button class="btn y stack2" data-go="quiz" data-arg="pt:${cid}:${k}"><span>${done?"Redo":"Mini-quiz"} · ${pt.q.length} question${pt.q.length>1?"s":""}</span><small>${done?`best ${done}% · `:""}75% to complete the part</small></button></div></div>`;}
 /* ---------- WHO (onboarding / players) ---------- */
 function who(){
   const ps=Object.entries(mem.players);
@@ -515,7 +517,7 @@ function lesson(id){
   <div class="lic">${c.icon}</div><h1 class="h1">${esc(c.title)}</h1>`;
   const nums=`<h2 class="sec">Numbers to know</h2><div class="nums">${c.numbers.map(n=>`<div class="num g"><b>${esc(n[0])}</b><span>${esc(n[1])}</span></div>`).join("")}</div>`;
   const traps=`<h2 class="sec">Exam traps</h2>${c.traps.map(t=>`<div class="trap g"><small>⚠ TRAP</small>${esc(t)}</div>`).join("")}`;
-  const quizBtn=`<div class="bottom"><div><button class="btn y stack2" data-go="quiz" data-arg="ch:${c.id}"><span>Dive in · ${c.qs.length} questions</span><small>up to +${c.qs.length*10} XP</small></button></div></div>`;
+  const quizBtn=`<div class="endcta"><div><button class="btn y stack2" data-go="quiz" data-arg="ch:${c.id}"><span>Dive in · ${c.qs.length} questions</span><small>up to +${c.qs.length*10} XP</small></button></div></div>`;
   if(p0.mode==="standard"&&P.length) return head+`<div class="tldr g"><small>TL;DR</small>${esc(c.tldr)}</div>
     <h2 class="sec">Explained</h2>${P.map((x,k)=>`<div class="expl2 g"><b class="t">${k+1}. ${esc(x.t)}</b><p>${esc(x.sum)}</p></div>`).join("")}${nums}${traps}${quizBtn}`;
   if(p0.mode==="full"&&P.length){const nd=partsDone(p0,c), nx=P.findIndex((x,k)=>!p0.parts[c.id+":"+k]);
@@ -524,7 +526,7 @@ function lesson(id){
     <div class="steps">${P.map((x,k)=>{const d=p0.parts[c.id+":"+k], cls=d?"done":k===nx?"next":"";return `<button class="step g press ${cls}" data-go="part" data-arg="${c.id}:${k}"><span class="n">${d?"✓":k+1}</span><span class="tx"><b>${esc(x.t)}</b><span>${d?`Done · best ${d}%`:`Read + mini-quiz · ${x.q.length} q`}</span></span><span style="color:var(--mute);font-size:22px">›</span></button>`;}).join("")}
     <button class="step g press final" data-go="quiz" data-arg="ch:${c.id}"><span class="n">🏁</span><span class="tx"><b>Chapter test</b><span>All ${c.qs.length} questions · ${v}% mastered</span></span><span style="color:var(--mute);font-size:22px">›</span></button></div>
     ${nums}${traps}
-    <div class="bottom"><div>${nx>=0?`<button class="btn y stack2" data-go="part" data-arg="${c.id}:${nx}"><span>${nd?"Continue":"Start"} · Part ${nx+1} of ${P.length}</span><small>${esc(P[nx].t)}</small></button>`:`<button class="btn y stack2" data-go="quiz" data-arg="ch:${c.id}"><span>Chapter test · ${c.qs.length} questions</span><small>all parts done 📚</small></button>`}</div></div>`;}
+    <div class="endcta"><div>${nx>=0?`<button class="btn y stack2" data-go="part" data-arg="${c.id}:${nx}"><span>${nd?"Continue":"Start"} · Part ${nx+1} of ${P.length}</span><small>${esc(P[nx].t)}</small></button>`:`<button class="btn y stack2" data-go="quiz" data-arg="ch:${c.id}"><span>Chapter test · ${c.qs.length} questions</span><small>all parts done 📚</small></button>`}</div></div>`;}
   return `<div class="ltop"><button class="x g" data-tab="dive" aria-label="Back">‹</button><span class="t">Stop ${i+1} of ${CH.length} · ${esc(c.src)}</span><span class="stars" style="font-size:16px">${[0,1,2].map(k=>`<span class="${k<s?"on":"off"}">★</span>`).join("")}</span></div>
   <div class="lic">${c.icon}</div><h1 class="h1">${esc(c.title)}</h1>
   <div class="tldr g"><small>TL;DR</small>${esc(c.tldr)}</div>
@@ -534,7 +536,7 @@ function lesson(id){
   <ul class="pts">${c.points.map(x=>`<li class="g">${x}</li>`).join("")}</ul>
   <h2 class="sec">Exam traps</h2>
   ${c.traps.map(t=>`<div class="trap g"><small>⚠ TRAP</small>${esc(t)}</div>`).join("")}
-  <div class="bottom"><div><button class="btn y stack2" data-go="quiz" data-arg="ch:${c.id}"><span>Dive in · ${c.qs.length} questions</span><small>up to +${c.qs.length*10} XP</small></button></div></div>`;
+  <div class="endcta"><div><button class="btn y stack2" data-go="quiz" data-arg="ch:${c.id}"><span>Dive in · ${c.qs.length} questions</span><small>up to +${c.qs.length*10} XP</small></button></div></div>`;
 }
 /* ---------- QUIZ ---------- */
 let Q=null;
