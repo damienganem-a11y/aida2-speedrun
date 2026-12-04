@@ -418,13 +418,14 @@ function dive(){
   const R1=56,R2=40,C1=2*Math.PI*R1,C2=2*Math.PI*R2, gp=Math.min(1,tn/GOAL);
   const msg= totalM(p)===0?"Tap the glowing stop to start your first dive." : pct<.35?"Nice start. Keep descending." : pct<.7?"Halfway down. Try a mock exam?" : pct<1?"Almost at the plate." : "Bottom plate reached. Exam-ready.";
   // map geometry
-  const top=30, gap=132, plateY=top+CH.length*gap+20, H=plateY+170;
+  const top=52, gap=132, plateY=top+CH.length*gap+20, H=plateY+170;
   const yOf=i=>top+i*gap, cy=i=>yOf(i)+46, cx=i=>i%2===0?24:76;
   const P=CH.map((c,i)=>[cx(i),cy(i)]).concat([[50,plateY+40]]);
   let dpath=`M${P[0][0]} ${P[0][1]}`; for(let k=1;k<P.length;k++){const [x0,y0]=P[k-1],[x1,y1]=P[k],ym=(y0+y1)/2; dpath+=` C${x0} ${ym},${x1} ${ym},${x1} ${y1}`;}
   const segs=P.length-1, sp=Math.min(pct,0.9999)*segs, sk=Math.floor(sp), t=sp-sk, A=P[sk], Bp=P[sk+1], ymid=(A[1]+Bp[1])/2;
   const bz=(a,b,c,d)=>(1-t)**3*a+3*(1-t)**2*t*b+3*(1-t)*t*t*c+t**3*d;
-  const dX=pct>0?bz(A[0],A[0],Bp[0],Bp[0]):P[0][0], dY=pct>0?bz(A[1],ymid,ymid,Bp[1]):P[0][1]-78;
+  const dX=bz(A[0],A[0],Bp[0],Bp[0]), dY=bz(A[1],ymid,ymid,Bp[1]);
+  const showDiver=pct>0&&!(curI>=0&&Math.abs(dY-cy(curI))<95&&Math.abs(dX-cx(curI))<30);
   const doneUpTo=(()=>{let k=0;while(k<CH.length&&chPct(p,CH[k])===100)k++;return k;})();
   const stops=CH.map((c,i)=>{const v=chPct(p,c), st=stars(v), side=i%2===0?"L":"R", cls=v===100?"done":i===curI?"cur":v>0?"part":"todo";
     const node=`<button class="node ${cls}" data-go="lesson" data-arg="${c.id}" aria-label="${esc(c.title)}">${c.icon}${v===100?'<span class="ok">✓</span>':""}${i===curI?`<span class="go">${v?"CONTINUE":"DIVE"}</span>`:""}</button>`;
@@ -458,7 +459,7 @@ function dive(){
       <path d="${dpath}" stroke="rgba(243,228,184,.55)" stroke-width="5" stroke-dasharray="9 7"/>
       <path d="${dpath}" stroke="url(#pg)" stroke-width="5" pathLength="100" stroke-dasharray="${pct*100} 100"/>
       <defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9ff3ff"/><stop offset="1" stop-color="#43d9e8"/></linearGradient></defs></svg>
-    <div class="diver" style="left:${dX}%;top:${dY}px">🤿</div>
+    ${showDiver?`<div class="diver" style="left:${dX}%;top:${dY}px">🤿</div>`:""}
     ${stops}
     <button class="plate g press" data-tab="exam" style="top:${plateY}px"><div class="disc">🏁</div><b>Bottom plate · 20 m</b><span>The mock exam · ${EXAM_N} questions · pass at 75%</span></button>
   </div>
