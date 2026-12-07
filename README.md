@@ -1,24 +1,25 @@
-# 🤿 AIDA2 Speedrun
+# 🤿 AIDA Speedrun (AIDA2 + AIDA3)
 
 **Freediver theory, minus the 139 pages.**
 
-A fun, mobile-friendly trainer for the AIDA2 Freediver theory exam: short lessons, quick quizzes, a mock exam and a numbers blitz.
+A fun, mobile-friendly trainer for the AIDA2 Freediver and AIDA3 Advanced Freediver theory exams: short lessons, quick quizzes, a mock exam and a numbers blitz.
 
 👉 **Play:** https://damienganem-a11y.github.io/aida2-speedrun/
 
 ## What's inside
 
 - **3 levels, switchable any time**: ⚡ Speedrun (essentials), 📘 Standard (each chapter explained topic by topic), 🎓 Full course (42 parts: read, mini-quiz, next part, then the chapter test)
-- **Dive map**: chapters are stops on a rope down to the 20 m bottom plate (the mock exam)
+- **Two courses**: pick AIDA2 or AIDA3 at the start, switch any time; each keeps its own progress, XP, badges and exam history
+- **Dive map**: chapters are stops on a rope down to the bottom plate (20 m for AIDA2, 30 m for AIDA3) (the mock exam)
 - **Gamification**: XP, 7 diver ranks, 19 badges, day streak, daily goal ring, chapter stars
 
 - **11 lessons**: each chapter as a 2-minute read with a TL;DR, the numbers to know, the must-know points and the classic exam traps
 - **193 multiple-choice questions** with an explanation after every answer
-- **Mock exam**: 30 questions across all chapters, 25 minutes, pass at 75% (like the real AIDA2 theory exam)
+- **Mock exam**: 30 questions across all chapters, 25 minutes, pass at 75% 
 - **Numbers blitz**: 60 seconds of depths, pressures, times and ratios
 - **Fix mistakes**: replays only what you got wrong
 - **Cheat sheet**: every key number and acronym on one page
-- **Depth gauge**: every mastered question takes you deeper, 20 m = everything mastered
+- **Depth gauge**: every mastered question takes you deeper, the plate = everything mastered
 - **Buddy mode**: several players per device, plus challenge links that give your friend the exact same exam
 
 Progress is stored in your browser (localStorage). Nothing is sent anywhere.
@@ -37,4 +38,4 @@ Questions and Speedrun lessons live in `data.js`, Standard/Full course parts in 
 
 ## Disclaimer
 
-Unofficial study companion, written from the AIDA2 Freediver Manual v2.0 (2025). Not affiliated with or endorsed by AIDA International. The official manual and your AIDA instructor are the reference. Never hold your breath in water without a qualified buddy.
+Unofficial study companion, written from the AIDA2 Freediver Manual v2.0 (2025) and the AIDA3 Advanced Freediver Manual v2.0 (2026). Not affiliated with or endorsed by AIDA International. The official manual and your AIDA instructor are the reference. Never hold your breath in water without a qualified buddy.

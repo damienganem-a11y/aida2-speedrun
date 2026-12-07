@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>AIDA2 Speedrun</title>
-<meta name="description" content="Unofficial AIDA2 freediver theory trainer: dive map, quizzes, mock exam, numbers blitz, XP and badges.">
+<title>AIDA Speedrun</title>
+<meta name="description" content="Unofficial AIDA2 & AIDA3 freediver theory trainer: dive map, quizzes, mock exam, numbers blitz, XP and badges.">
 <meta name="theme-color" content="#0a3a5c">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="AIDA2">
+<meta name="apple-mobile-web-app-title" content="AIDA">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -256,6 +256,11 @@ input.name:focus{border-color:var(--ice)}
   .tab{width:64px}
   .right{font-size:16px;padding:14px;gap:12px}.result .expl{font-size:14.5px;padding:14px 16px}.yours{padding:10px 14px;font-size:14px}
 }
+.crs{display:flex;gap:4px;padding:4px;border-radius:20px;margin-bottom:10px}
+.crs button{flex:1;display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:16px;text-align:left;color:var(--mute);min-height:52px;transition:background .25s,color .25s}
+.crs button.on{background:rgba(255,255,255,.22);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 6px 16px -8px rgba(0,0,0,.5)}
+.crs .ce{font-size:22px;flex:none}.crs .ct{min-width:0}.crs b{display:block;font-size:15px;font-weight:800;letter-spacing:-.2px}
+.crs small{display:block;font-size:11.5px;font-weight:700;opacity:.85;white-space:nowrap}
 .modebar{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px;border-radius:22px;margin-bottom:12px}
 .modebar .mi{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,.18);flex:none}
 .modebar .mt{flex:1}.modebar .mt small{display:block;font-size:11.5px;color:var(--ice);font-weight:700}
@@ -310,10 +315,19 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:75}
 <div class="toast" id="toast"></div>
 <script src="data.js"></script>
 <script src="course.js"></script>
+<script src="data3.js"></script>
+<script src="course3.js"></script>
 <script>
 {
 "use strict";
-const CH=window.CHAPTERS, MAXD=20, EXAM_N=30, EXAM_MIN=25, PASS=.75, BLITZ_S=60, GOAL=20;
+const CRS={
+ aida2:{k:"aida2",name:"AIDA2",full:"AIDA2 Freediver",sub:"The basics · max 20 m",icon:"🤿",CH:window.CHAPTERS||[],CO:window.COURSE||{},maxd:20,req:"STA 2:00 · DYNB 40 m · CWTB 12 m",src:"the AIDA2 Freediver Manual v2.0 (2025)",acr:[]},
+ aida3:{k:"aida3",name:"AIDA3",full:"AIDA3 Advanced Freediver",sub:"Train & progress · max 30 m",icon:"🚀",CH:window.CHAPTERS3||[],CO:window.COURSE3||{},maxd:30,req:"STA 2:45 · DYNB 55 m · CWTB 24 m",src:"the AIDA3 Advanced Freediver Manual v2.0 (2026)",acr:[["RV · VC · TLC","Residual volume · Vital capacity · Total lung capacity"],["TV · FRC","Tidal volume · Functional residual capacity"],["NB","Neutral buoyancy"],["MDR","Mammalian dive response"],["AV","Alternobaric vertigo"],["ppO₂","Partial pressure of oxygen"],["AGE","Arterial gas embolism"],["ENT","Ear, nose & throat doctor"]]}};
+Object.values(CRS).forEach(c=>{c.ALLQ=[];c.CH.forEach((ch,ci)=>ch.qs.forEach((q,qi)=>{q.id=ch.id+":"+qi;q.ch=ch.id;q.ci=ci;c.ALLQ.push(q);}));});
+let CUR=CRS.aida2, CH, COURSE, MAXD, ALLQ;
+function useCourse(k){CUR=CRS[k]||CRS.aida2;CH=CUR.CH;COURSE=CUR.CO;MAXD=CUR.maxd;ALLQ=CUR.ALLQ;}
+useCourse("aida2");
+const EXAM_N=30, EXAM_MIN=25, PASS=.75, BLITZ_S=60, GOAL=20;
 const COLORS=["#9ff3ff","#ffd84a","#ff9fc3","#8ff5c4","#c6b4ff","#ffb37a"];
 const RANKS=[[0,"Snorkeler","🫧"],[150,"Duck Diver","🦆"],[400,"Reef Explorer","🐠"],[800,"Blue Diver","🐬"],[1400,"Deep Diver","🐋"],[2200,"Freediver","🤿"],[3200,"Ocean Master","🔱"]];
 const BADGES=[
@@ -332,25 +346,31 @@ const BADGES=[
  ["streak3","📅","3-day streak","Train 3 days in a row"],
  ["streak7","🗓️","Week warrior","Train 7 days in a row"],
  ["goal","🎯","Daily goal","Answer 20 in one day"],
- ["plate","🏁","Bottom plate","Reach 20 m: everything mastered"],
+ ["plate","🏁","Bottom plate","Reach the bottom plate: everything mastered"],
  ["buddy","🤝","Challenger","Send a buddy challenge"],
  ["rank4","🐬","Blue Diver","Reach 800 XP"],
  ["book","📚","Bookworm","Finish every part of a chapter (Full course)"]];
 const MODES={speed:["⚡","Speedrun","The essentials only: TL;DR, key numbers, exam traps, then the chapter quiz.","≈ 2 min / chapter",["Fastest way to exam-ready","Best if you've done a course before"]],
  standard:["📘","Standard","Each chapter explained topic by topic in short paragraphs, plus key numbers and traps, then the chapter quiz.","≈ 5 min / chapter",["Understand the why, not just the what","Good balance of depth and speed"]],
- full:["🎓","Full course","Every chapter split into parts: read a part, mini-quiz, next part… then the full chapter test. The complete AIDA2 theory.","≈ 15 min / chapter",["Every detail of the manual, in plain words","Learn step by step, quiz as you go"]]};
-const COURSE=window.COURSE||{};
+ full:["🎓","Full course","Every chapter split into parts: read a part, mini-quiz, next part… then the full chapter test. The complete course theory.","≈ 15 min / chapter",["Every detail of the manual, in plain words","Learn step by step, quiz as you go"]]};
 const nParts=()=>CH.reduce((a,c)=>a+(COURSE[c.id]||[]).length,0);
 const partsDone=(p,c)=>(COURSE[c.id]||[]).filter((x,k)=>p.parts[c.id+":"+k]).length;
 const allPartsDone=p=>CH.reduce((a,c)=>a+partsDone(p,c),0);
-const ALLQ=[]; CH.forEach((c,ci)=>c.qs.forEach((q,qi)=>{q.id=c.id+":"+qi;q.ch=c.id;q.ci=ci;ALLQ.push(q);}));
 /* ---------- storage ---------- */
 const KEY="aida2speedrun.v1"; let mem=null;
 function load(){ try{mem=JSON.parse(localStorage.getItem(KEY));}catch(e){} if(!mem||!mem.players) mem={players:{},cur:null}; Object.values(mem.players).forEach(fix); }
-function fix(p){ p.q=p.q||{}; p.exams=p.exams||[]; p.blitz=p.blitz||0; p.xp=p.xp||0; p.streak=p.streak||{d:"",n:0}; p.day=p.day||{d:"",n:0}; p.badges=p.badges||{}; p.mast=p.mast||{}; p.mode=p.mode||"speed"; p.parts=p.parts||{}; return p; }
+const PER=["q","exams","blitz","xp","badges","mast","parts"];
+function fix(p){ p.cs=p.cs||{};
+  if(!p.cs.aida2){ const o={}; PER.forEach(k=>{ if(p[k]!==undefined) o[k]=p[k]; delete p[k]; }); p.cs.aida2=o; }
+  Object.keys(CRS).forEach(k=>{const s=p.cs[k]=p.cs[k]||{}; s.q=s.q||{}; s.exams=s.exams||[]; s.blitz=s.blitz||0; s.xp=s.xp||0; s.badges=s.badges||{}; s.mast=s.mast||{}; s.parts=s.parts||{};});
+  if(!CRS[p.course]) p.course="aida2";
+  PER.forEach(k=>Object.defineProperty(p,k,{get(){return this.cs[this.course][k];},set(v){this.cs[this.course][k]=v;},enumerable:false,configurable:true}));
+  p.streak=p.streak||{d:"",n:0}; p.day=p.day||{d:"",n:0}; p.mode=p.mode||"speed"; return p; }
+const cOf=x=>x.cs[CUR.k];
 function save(){ try{localStorage.setItem(KEY,JSON.stringify(mem));}catch(e){} }
 load();
 const me=()=>mem.players[mem.cur];
+if(me()) useCourse(me().course);
 function newPlayer(name){ const id="p"+Date.now().toString(36); const n=Object.keys(mem.players).length;
   mem.players[id]=fix({name:name.trim().slice(0,20),color:COLORS[n%COLORS.length],created:Date.now()}); mem.cur=id; save(); }
 /* ---------- helpers ---------- */
@@ -361,12 +381,12 @@ function shuffle(a,r=Math.random){a=a.slice();for(let i=a.length-1;i>0;i--){cons
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 function dstr(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
 const today=()=>dstr(new Date()); const yday=()=>{const d=new Date();d.setDate(d.getDate()-1);return dstr(d);};
-const mastered=(p,id)=>!!(p&&p.q[id]&&p.q[id].last);
+const mastered=(p,id)=>{const q=p&&cOf(p).q[id];return !!(q&&q.last);};
 const chPct=(p,c)=>Math.round(100*c.qs.filter(q=>mastered(p,q.id)).length/c.qs.length);
 const stars=v=>v>=100?3:v>=80?2:v>=40?1:0;
 const totalM=p=>ALLQ.filter(q=>mastered(p,q.id)).length;
 const depthOf=p=>p?+(MAXD*totalM(p)/ALLQ.length).toFixed(1):0;
-const mistakes=p=>ALLQ.filter(q=>p.q[q.id]&&!p.q[q.id].last);
+const mistakes=p=>ALLQ.filter(q=>cOf(p).q[q.id]&&!cOf(p).q[q.id].last);
 const bestExam=p=>p.exams.length?Math.max(...p.exams.map(e=>Math.round(100*e.s/e.t))):null;
 function rankOf(xp){let i=0;RANKS.forEach((r,k)=>{if(xp>=r[0])i=k;});const nx=RANKS[i+1];return{i,name:RANKS[i][1],e:RANKS[i][2],from:RANKS[i][0],to:nx?nx[0]:null,pct:nx?(xp-RANKS[i][0])/(nx[0]-RANKS[i][0]):1};}
 function av(p,s){return `<span class="av" style="background:${p.color};${s?`width:${s}px;height:${s}px;font-size:${s*.4}px`:""}">${esc((p.name||"?").charAt(0).toUpperCase())}</span>`;}
@@ -404,8 +424,8 @@ function go(name,arg){ clearInterval(timer); timer=null; keyh=null; if(name==="d
 function render(){
   const p=me(); document.documentElement.style.setProperty("--depth",(depthOf(p)/MAXD).toFixed(3));
   if(!p && view.name!=="who") view={name:"who"};
-  const V={dive,who,lesson,quiz,results,exam,blitz,sheet,meView,modes,part}[view.name]||dive;
-  const focus=["lesson","quiz","sheet","who","part","modes"].includes(view.name)||(view.name==="exam"&&E&&!E.done)||(view.name==="blitz"&&B&&!B.done)||!p;
+  const V={dive,who,lesson,quiz,results,exam,blitz,sheet,meView,modes,part,courses}[view.name]||dive;
+  const focus=["lesson","quiz","sheet","who","part","modes","courses"].includes(view.name)||(view.name==="exam"&&E&&!E.done)||(view.name==="blitz"&&B&&!B.done)||!p;
   $("#app").innerHTML=V(view.arg)+(focus?"":tabs());
   bind();
   if(view.name==="dive"&&!scrolled){ scrolled=true; const c=$(".node.cur")||$(".diver"); if(c&&totalM(p)>0) setTimeout(()=>c.scrollIntoView({block:"center",behavior:"smooth"}),350); }
@@ -451,11 +471,12 @@ function dive(){
     const lab=`<button class="lab g press" data-go="lesson" data-arg="${c.id}"><b>${esc(c.title)}</b><span>${p.mode==="full"?`${partsDone(p,c)}/${(COURSE[c.id]||[]).length} parts`:`${c.qs.length} q`} · ${v}%<span class="stars">${[0,1,2].map(k=>`<span class="${k<st?"on":"off"}">★</span>`).join("")}</span></span></button>`;
     return `<div class="stop ${side} ${cls}" style="top:${yOf(i)}px">${lab}${node}</div>`;}).join("");
   return `
-  ${CHAL?`<div class="g banner"><b>🏁 ${esc(CHAL.n)}</b> scored <b>${CHAL.s}/${CHAL.t}</b> and challenged you to the same mock exam.<div class="row" style="margin-top:12px"><button class="btn" style="min-height:48px" data-act="takechal">Accept</button><button class="btn gl" style="min-height:48px" data-act="dropchal">Later</button></div></div>`:""}
+  ${CHAL?`<div class="g banner"><b>🏁 ${esc(CHAL.n)}</b> scored <b>${CHAL.s}/${CHAL.t}</b> and challenged you to the same ${(CRS[CHAL.k]||CRS.aida2).name} mock exam.<div class="row" style="margin-top:12px"><button class="btn" style="min-height:48px" data-act="takechal">Accept</button><button class="btn gl" style="min-height:48px" data-act="dropchal">Later</button></div></div>`:""}
   <div class="status">
     <button class="who" data-tab="me">${av(p)}<div class="rank"><small>${rk.e} ${rk.name}</small><b>${esc(p.name)}</b><div class="xpbar"><i style="width:${rk.pct*100}%"></i></div></div></button>
     <div class="pill g" title="Day streak">🔥 ${st}</div><div class="pill g" title="XP">✦ ${p.xp}</div>
   </div>
+  ${courseBar(p)}
   ${modeBar(p)}
   <div class="hero g">
     <div class="rings"><svg viewBox="0 0 132 132">
@@ -464,7 +485,7 @@ function dive(){
       <circle cx="66" cy="66" r="${R2}" stroke="rgba(255,216,74,.18)" stroke-width="12" fill="none"/>
       <circle cx="66" cy="66" r="${R2}" stroke="#ffd84a" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="${C2}" stroke-dashoffset="${C2*(1-Math.max(gp,.001))}"/>
       <defs><linearGradient id="gc"><stop offset="0" stop-color="#9ff3ff"/><stop offset="1" stop-color="#43d9e8"/></linearGradient></defs></svg>
-      <div class="c"><div><b>${d}</b><span>of 20 m</span></div></div></div>
+      <div class="c"><div><b>${d}</b><span>of ${MAXD} m</span></div></div></div>
     <div class="htx"><small>Your depth</small><h2>${msg}</h2>
       <div class="leg"><span><i style="background:var(--cyan)"></i>${totalM(p)}/${ALLQ.length} mastered</span><span><i style="background:var(--gold)"></i>Today ${tn}/${GOAL} answers</span></div></div>
   </div>
@@ -480,10 +501,16 @@ function dive(){
       <defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9ff3ff"/><stop offset="1" stop-color="#43d9e8"/></linearGradient></defs></svg>
     ${showDiver?`<div class="diver" style="left:${dX}%;top:${dY}px">🤿</div>`:""}
     ${stops}
-    <button class="plate g press" data-tab="exam" style="top:${plateY}px"><div class="disc">🏁</div><b>Bottom plate · 20 m</b><span>The mock exam · ${EXAM_N} questions · pass at 75%</span></button>
+    <button class="plate g press" data-tab="exam" style="top:${plateY}px"><div class="disc">🏁</div><b>Bottom plate · ${MAXD} m</b><span>The mock exam · ${EXAM_N} questions · pass at 75%</span></button>
   </div>
-  <p class="note">Unofficial study companion built from the AIDA2 Freediver Manual v2.0 (2025). Not affiliated with or endorsed by AIDA International. The official manual and your instructor are the reference.</p>`;
+  <p class="note">Unofficial study companion built from ${CUR.src}. Not affiliated with or endorsed by AIDA International. The official manual and your instructor are the reference.</p>`;
 }
+function courseBar(p){return `<div class="crs g">${Object.values(CRS).map(c=>`<button class="${p.course===c.k?"on":""}" data-act="setcourse" data-arg="${c.k}"><span class="ce">${c.icon}</span><span class="ct"><b>${c.name}</b><small>${c.maxd} m · ${c.CH.length} stops</small></span></button>`).join("")}</div>`;}
+function courses(a){const p=me(), first=a&&a.first;
+  return `${first?"":`<div class="ltop"><button class="x g" data-tab="dive" aria-label="Back">‹</button><span class="t">Each course keeps its own progress</span></div>`}
+  <h1 class="h1" style="margin:${first?"30px":"4px"} 0 6px">${first?"Which course<br>are you doing?":"Choose your course"}</h1>
+  <p class="sub" style="margin-bottom:18px">Switch any time from the top of the dive map. Each course has its own dive map, XP, badges and exam.</p>
+  ${Object.values(CRS).map(c=>`<button class="mcard g press ${p.course===c.k&&!first?"on":""}" data-act="pickcourse" data-arg="${c.k}${first?":first":""}"><div class="top"><span class="e">${c.icon}</span><b>${c.full}</b><span class="tag">${c.maxd} m</span></div><p>${c.sub}. ${c.CH.length} chapters, ${c.ALLQ.length} questions.</p><ul><li>Requirements: ${c.req}</li><li>Mock exam: ${EXAM_N} questions · ${EXAM_MIN} min · pass at 75%</li></ul></button>`).join("")}`;}
 function modeBar(p){const m=MODES[p.mode];const sub=p.mode==="full"?`${allPartsDone(p)}/${nParts()} parts done`:p.mode==="standard"?"Explained chapters + quizzes":"Essentials + quizzes";
   return `<button class="modebar g press" data-go="modes"><span class="mi">${m[0]}</span><span class="mt"><small>Your level</small><b>${m[1]}</b><span>${sub}</span></span><span class="ch">Change ›</span></button>`;}
 /* ---------- MODES ---------- */
@@ -503,9 +530,9 @@ function who(){
   const ps=Object.entries(mem.players);
   return `<div style="min-height:70vh;display:flex;flex-direction:column;justify-content:center">
    <div style="font-size:56px">🤿</div>
-   <h1 class="h1" style="margin:10px 0 8px">${ps.length?"Who's diving?":"AIDA2,<br>minus the 139 pages."}</h1>
+   <h1 class="h1" style="margin:10px 0 8px">${ps.length?"Who's diving?":"AIDA2 & AIDA3,<br>minus the 250 pages."}</h1>
    <p class="sub" style="margin-bottom:22px">${ps.length?"Pick a profile or add your buddy.":"Dive chapter by chapter, earn XP and badges, pass the mock exam. What's your name?"}</p>
-   ${ps.length?`<div class="plist" style="margin-bottom:16px">${ps.map(([id,p])=>`<button class="g pl press ${id===mem.cur?"me":""}" data-act="pick" data-arg="${id}">${av(p)}<span class="tx"><b>${esc(p.name)}</b><span>${rankOf(p.xp).e} ${rankOf(p.xp).name} · ${p.xp} XP · ${depthOf(p)} m</span></span>${id===mem.cur?"✓":""}</button>`).join("")}</div>`:""}
+   ${ps.length?`<div class="plist" style="margin-bottom:16px">${ps.map(([id,p])=>`<button class="g pl press ${id===mem.cur?"me":""}" data-act="pick" data-arg="${id}">${av(p)}<span class="tx"><b>${esc(p.name)}</b><span>${CRS[p.course].name} · ${rankOf(p.cs[p.course].xp).e} ${rankOf(p.cs[p.course].xp).name} · ${p.cs[p.course].xp} XP</span></span>${id===mem.cur?"✓":""}</button>`).join("")}</div>`:""}
    <form id="nf" style="display:grid;gap:10px"><input class="name" id="nm" placeholder="${ps.length?"Add a buddy's name":"Your name"}" maxlength="20" autocomplete="off"><button class="btn y" type="submit">${ps.length?"Add diver":"Start diving"}</button></form>
    ${me()?`<button class="btn gl" style="margin-top:10px" data-tab="me">Back to my profile</button>`:""}
   </div>`;
@@ -519,7 +546,7 @@ function lesson(id){
   const traps=`<h2 class="sec">Exam traps</h2>${c.traps.map(t=>`<div class="trap g"><small>⚠ TRAP</small>${esc(t)}</div>`).join("")}`;
   const quizBtn=`<div class="endcta"><div><button class="btn y stack2" data-go="quiz" data-arg="ch:${c.id}"><span>Dive in · ${c.qs.length} questions</span><small>up to +${c.qs.length*10} XP</small></button></div></div>`;
   if(p0.mode==="standard"&&P.length) return head+`<div class="tldr g"><small>TL;DR</small>${esc(c.tldr)}</div>
-    <h2 class="sec">Explained</h2>${P.map((x,k)=>`<div class="expl2 g"><b class="t">${k+1}. ${esc(x.t)}</b><p>${esc(x.sum)}</p></div>`).join("")}${nums}${traps}${quizBtn}`;
+    <h2 class="sec">Explained</h2>${P.map((x,k)=>`<div class="expl2 g"><b class="t">${k+1}. ${esc(x.t)}</b><p>${esc(x.sum)}</p></div>`).join("")}${nums}<h2 class="sec">Must-know checklist</h2><ul class="pts">${c.points.map(x=>`<li class="g">${x}</li>`).join("")}</ul>${traps}${quizBtn}`;
   if(p0.mode==="full"&&P.length){const nd=partsDone(p0,c), nx=P.findIndex((x,k)=>!p0.parts[c.id+":"+k]);
     return head+`<div class="tldr g"><small>IN THIS CHAPTER</small>${esc(c.tldr)}</div>
     <h2 class="sec">Your path · ${nd}/${P.length} parts</h2>
@@ -661,32 +688,32 @@ function blitzAns(k){const it=B.cur;if(it.pick!==null||B.done)return;it.pick=k;c
   setTimeout(()=>{if(B.done)return;B.pi=(B.pi+1)%B.pool.length;if(!B.pi)B.pool=shuffle(B.pool);B.cur=prep(B.pool[B.pi]);render();runTimer();},ok?350:900);}
 function endBlitz(){B.done=true;const p=me();if(B.score>p.blitz){p.blitz=B.score;save();}if(B.score>=10)award("blitz10");if(B.score>=20)award("blitz20");go("blitz");}
 /* ---------- CHEAT SHEET ---------- */
-function sheet(){return `<div class="ltop"><button class="x g" data-tab="dive" aria-label="Back">‹</button><span class="t">Every key number, one scroll</span></div><h1 class="h1">Cheat sheet</h1>
+function sheet(){return `<div class="ltop"><button class="x g" data-tab="dive" aria-label="Back">‹</button><span class="t">Every key number, one scroll</span></div><h1 class="h1">${CUR.name} cheat sheet</h1>
   <div class="sheetg">${CH.map(c=>`<h3>${c.icon} ${esc(c.title)}</h3><div class="nums">${c.numbers.map(n=>`<div class="num g"><b>${esc(n[0])}</b><span>${esc(n[1])}</span></div>`).join("")}</div>`).join("")}
-  <h3>🔤 Acronyms</h3><div class="nums">${[["LMC","Loss of Motor Control ('samba')"],["BO","Blackout"],["SAFE","Surface · Airways · Facial Equipment off"],["BTT","Blow · Tap · Talk"],["STA","Static apnea"],["DYN · DYNB · DNF","Dynamic: monofin · bifins · no fins"],["FIM","Free immersion"],["CWT · CWTB · CNF","Constant weight: monofin · bifins · no fins"],["VWT · NLT","Variable weight · No limits"],["BTV · VTO","Hands-free equalization"],["DCI · DCS","Decompression illness · sickness"]].map(n=>`<div class="num g"><b style="font-size:16px">${n[0]}</b><span>${n[1]}</span></div>`).join("")}</div></div>`;}
+  <h3>🔤 Acronyms</h3><div class="nums">${[["LMC","Loss of Motor Control ('samba')"],["BO","Blackout"],["SAFE","Surface · Airways · Facial Equipment off"],["BTT","Blow · Tap · Talk"],["STA","Static apnea"],["DYN · DYNB · DNF","Dynamic: monofin · bifins · no fins"],["FIM","Free immersion"],["CWT · CWTB · CNF","Constant weight: monofin · bifins · no fins"],["VWT · NLT","Variable weight · No limits"],["BTV · VTO","Hands-free equalization"],["DCI · DCS","Decompression illness · sickness"]].concat(CUR.acr).map(n=>`<div class="num g"><b style="font-size:16px">${n[0]}</b><span>${n[1]}</span></div>`).join("")}</div></div>`;}
 /* ---------- ME ---------- */
 function meView(){
   const p=me(), r=rankOf(p.xp), be=bestExam(p), nb=Object.keys(p.badges).length;
-  const ps=Object.entries(mem.players).map(([id,x])=>({id,x})).sort((a,b)=>b.x.xp-a.x.xp);
+  const ps=Object.entries(mem.players).map(([id,x])=>({id,x})).sort((a,b)=>cOf(b.x).xp-cOf(a.x).xp);
   return `<div class="g prof">${av(p,76)}<h2>${esc(p.name)}</h2><div class="rk">${r.e} ${r.name}</div>${lvlBlock(p)}
     <div class="grid4"><div class="st g"><small>Day streak</small><b>🔥 ${liveStreak(p)}</b></div><div class="st g"><small>Depth</small><b>${depthOf(p)} m</b></div><div class="st g"><small>Best exam</small><b>${be==null?"–":be+"%"}</b></div><div class="st g"><small>Blitz best</small><b>${p.blitz}</b></div></div></div>
-  <div style="margin-top:12px">${modeBar(p)}</div>
+  <div style="margin-top:12px">${courseBar(p)}${modeBar(p)}</div>
   ${installCard()}
   <h2 class="sec">Badges · ${nb}/${BADGES.length}</h2>
   <div class="badges">${BADGES.map(([id,e,n,d])=>`<div class="bd g ${p.badges[id]?"":"lock"}"><div class="e">${e}</div><b>${n}</b><span>${d}</span></div>`).join("")}</div>
-  <h2 class="sec">Buddies</h2>
-  <div class="plist">${ps.map((o,i)=>`<button class="g pl press ${o.id===mem.cur?"me":""}" data-act="pick" data-arg="${o.id}"><span class="rkn">${["🥇","🥈","🥉"][i]||i+1}</span>${av(o.x)}<span class="tx"><b>${esc(o.x.name)}</b><span>${rankOf(o.x.xp).e} ${o.x.xp} XP · ${depthOf(o.x)} m · 🔥${liveStreak(o.x)}</span></span></button>`).join("")}</div>
+  <h2 class="sec">Buddies · ${CUR.name}</h2>
+  <div class="plist">${ps.map((o,i)=>`<button class="g pl press ${o.id===mem.cur?"me":""}" data-act="pick" data-arg="${o.id}"><span class="rkn">${["🥇","🥈","🥉"][i]||i+1}</span>${av(o.x)}<span class="tx"><b>${esc(o.x.name)}</b><span>${rankOf(cOf(o.x).xp).e} ${cOf(o.x).xp} XP · ${depthOf(o.x)} m · 🔥${liveStreak(o.x)}</span></span></button>`).join("")}</div>
   <div class="g" style="padding:18px;margin-top:12px"><b>Buddy on another phone?</b><p class="sub" style="font-size:14px;margin:4px 0 14px">Finish a mock exam and tap “Challenge a buddy”. They get the exact same 30 questions and see your score at the end.</p>
   <button class="btn gl" data-go="who">+ Add a diver on this phone</button></div>
   <button class="btn gl" style="margin-top:12px;min-height:50px;font-size:15px" data-act="reset">Reset my progress</button>
-  <p class="note">Progress, XP and badges are saved on this device only.</p>`;
+  <p class="note">Progress, XP and badges are saved on this device only, separately for each course. Reset only clears your ${CUR.name} progress.</p>`;
 }
 /* ---------- events ---------- */
 function bind(){
   document.querySelectorAll("[data-go]").forEach(el=>el.onclick=()=>{const g=el.dataset.go;if(g==="quiz")Q=null;haptic(8);go(g,el.dataset.arg);});
   document.querySelectorAll("[data-tab]").forEach(el=>el.onclick=()=>{const t=el.dataset.tab;haptic(8);if(t==="exam"&&E&&E.done)E=null;if(t==="blitz")B=null;go(t==="me"?"meView":t);});
   document.querySelectorAll("[data-act]").forEach(el=>el.onclick=()=>act(el.dataset.act,el.dataset.arg));
-  const f=$("#nf"); if(f) f.onsubmit=e=>{e.preventDefault();const v=$("#nm").value.trim();if(!v)return toast("Type a name first");newPlayer(v);toast(`Welcome aboard, ${esc(v)} 🤿`);go("modes",{first:1});};
+  const f=$("#nf"); if(f) f.onsubmit=e=>{e.preventDefault();const v=$("#nm").value.trim();if(!v)return toast("Type a name first");newPlayer(v);toast(`Welcome aboard, ${esc(v)} 🤿`);go("courses",{first:1});};
   keyh=null;
   if(view.name==="quiz") keyh=k=>{const it=Q&&Q.list[Q.i];if(!it)return;const n=ki(k);if(n!=null&&it.pick===null)answer(n);else if(k==="Enter"&&it.pick!==null)nextQ();};
   if(view.name==="exam"&&E&&!E.done){keyh=k=>{const n=ki(k);if(n!=null)act("eans",n);else if(k==="ArrowRight"||k==="Enter")act("enext");else if(k==="ArrowLeft")act("eprev");};runTimer();}
@@ -698,16 +725,16 @@ function runTimer(){clearInterval(timer);timer=setInterval(()=>{const tm=$("#tm"
   if(view.name==="exam"&&E&&!E.done){const l=E.end-Date.now();if(tm){tm.textContent=fmt(Math.max(0,l));tm.classList.toggle("low",l<120000);}if(l<=0){clearInterval(timer);toast("⏱ Time's up!");submitExam(true);}}
   else if(view.name==="blitz"&&B&&!B.done){const l=B.end-Date.now();if(tm)tm.textContent=Math.ceil(Math.max(0,l)/1000)+"s";const bb=$("#bb");if(bb)bb.style.width=Math.max(0,l)/(BLITZ_S*1000)*100+"%";if(l<=0){clearInterval(timer);endBlitz();}}
   else clearInterval(timer);},250);}
-async function share(){const url=chalURL({n:me().name,s:E.score,t:E.list.length,seed:E.seed});const text=`I scored ${E.score}/${E.list.length} on the AIDA2 mock exam 🤿 Same 30 questions. Can you beat me?`;award("buddy");
-  try{if(navigator.share){await navigator.share({title:"AIDA2 challenge",text,url});return;}}catch(e){if(e&&e.name==="AbortError")return;}
+async function share(){const url=chalURL({n:me().name,s:E.score,t:E.list.length,seed:E.seed,k:CUR.k});const text=`I scored ${E.score}/${E.list.length} on the ${CUR.name} mock exam 🤿 Same 30 questions. Can you beat me?`;award("buddy");
+  try{if(navigator.share){await navigator.share({title:CUR.name+" challenge",text,url});return;}}catch(e){if(e&&e.name==="AbortError")return;}
   try{await navigator.clipboard.writeText(text+" "+url);toast("📋 Challenge link copied");}catch(e){toast("Couldn't copy the link here");}}
 function act(a,arg){const p=me();switch(a){
   case "ans":answer(+arg);break;
   case "nextq":nextQ();break;
   case "quitq":{const c=Q&&Q.ch, pt=Q&&Q.part;Q=null;pt?go("part",pt.cid+":"+pt.k):c?go("lesson",c):go("dive");break;}
   case "retrymiss":{const m=Q.list.filter(x=>x.order[x.pick]!==0).map(x=>x.q);Q={arg:"retry",title:"Retry",items:m,list:m.map(q=>prep(q)),i:0,score:0,streak:0,best:0,xp:0,done:false,ch:Q.ch};go("quiz","retry");break;}
-  case "pick":mem.cur=arg;save();go("dive");break;
-  case "reset":if(confirm2("reset","Tap reset again to confirm")){Object.assign(p,{q:{},exams:[],blitz:0,xp:0,streak:{d:"",n:0},day:{d:"",n:0},badges:{},mast:{},parts:{}});save();toast("Back to the surface");go("dive");}break;
+  case "pick":mem.cur=arg;useCourse(me().course);save();go("dive");break;
+  case "reset":if(confirm2("reset","Tap reset again to confirm")){Object.assign(p,{q:{},exams:[],blitz:0,xp:0,badges:{},mast:{},parts:{}});save();toast("Back to the surface");go("dive");}break;
   case "startexam":startExam();go("exam");break;
   case "eans":E.list[E.i].pick=+arg;haptic(10);render();setTimeout(()=>{if(E&&!E.done&&E.i+1<E.list.length){E.i++;render();}},220);break;
   case "enext":if(E.i+1<E.list.length){E.i++;render();}break;
@@ -716,11 +743,13 @@ function act(a,arg){const p=me();switch(a){
   case "esubmit":submitExam();break;
   case "quitexam":if(confirm2("quit","Tap ✕ again to abandon the exam")){E=null;go("exam");}break;
   case "sharechal":share();break;
-  case "takechal":{const c=CHAL;CHAL=null;history.replaceState(null,"",location.pathname+location.search);startExam(c.seed,c);go("exam");break;}
+  case "takechal":{const c=CHAL;CHAL=null;if(c.k&&CRS[c.k]&&p.course!==c.k){p.course=c.k;useCourse(c.k);save();}history.replaceState(null,"",location.pathname+location.search);startExam(c.seed,c);go("exam");break;}
   case "dropchal":CHAL=null;history.replaceState(null,"",location.pathname+location.search);go("dive");break;
   case "startblitz":startBlitz();break;
   case "bans":blitzAns(+arg);break;
   case "quitblitz":clearInterval(timer);B=null;go("blitz");break;
+  case "setcourse":if(p.course!==arg){p.course=arg;useCourse(arg);save();Q=null;E=null;B=null;haptic(10);toast(`${CUR.icon} Switched to <b>${CUR.full}</b>`);}go("dive");break;
+  case "pickcourse":{const [k,f]=String(arg).split(":");p.course=k;useCourse(k);save();Q=null;E=null;B=null;if(f)go("modes",{first:1});else{toast(`${CUR.icon} Course set · <b>${CUR.full}</b>`);go("dive");}break;}
   case "setmode":p.mode=arg;save();toast(`${MODES[arg][0]} Level set · <b>${MODES[arg][1]}</b>`);go("dive");break;
   case "install":if(deferred){deferred.prompt();deferred.userChoice.finally(()=>{deferred=null;render();});}break;
 }}
