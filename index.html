@@ -275,6 +275,19 @@ input.name:focus{border-color:var(--ice)}
 .mcard p{font-size:14.5px;color:var(--mute);line-height:1.5}
 .mcard ul{margin:8px 0 0 18px;font-size:13.5px;color:var(--mute)}
 .expl2{padding:16px 18px;border-radius:22px;margin-bottom:10px}
+.fig{margin:12px 0;padding:12px 12px 14px;border-radius:22px;cursor:zoom-in;position:relative}
+.expl2 .fig,.body .fig{margin:14px -6px 4px;background:rgba(0,20,45,.32)}
+.fig svg{width:100%;height:auto;display:block}
+.fig figcaption{font-size:13.5px;line-height:1.45;color:rgba(242,249,255,.8);margin-top:8px;padding:0 4px}
+.fig figcaption b{display:block;color:#fff;font-size:15px;font-weight:800;letter-spacing:-.2px;margin-bottom:2px}
+.fig .zi{position:absolute;top:10px;right:12px;font-size:13px;opacity:.55}
+.zoom{position:fixed;inset:0;z-index:90;background:#04172c;overflow:auto;-webkit-overflow-scrolling:touch;padding:calc(env(safe-area-inset-top) + 56px) 14px calc(env(safe-area-inset-bottom) + 24px);animation:fadein .2s}
+.zoom svg{display:block;width:100%;max-width:900px;height:auto;margin:0 auto}
+.zoom figcaption{max-width:900px;margin:14px auto 0;font-size:15px;line-height:1.5;color:rgba(242,249,255,.85)}
+.zoom figcaption b{display:block;color:#fff;font-size:18px;margin-bottom:4px}
+.zoom .zx{position:fixed;top:calc(env(safe-area-inset-top) + 10px);right:14px;width:40px;height:40px;border-radius:50%;font-size:20px;color:#fff;background:rgba(255,255,255,.14);border:0}
+.zoom .zh{max-width:900px;margin:10px auto 0;font-size:12.5px;color:rgba(242,249,255,.55)}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
 .expl2 b.t{display:block;font-size:16.5px;font-weight:800;letter-spacing:-.3px;margin-bottom:4px}
 .expl2 p{font-size:15.5px;line-height:1.55;color:rgba(242,249,255,.9)}
 .steps{display:grid;gap:10px}
@@ -317,6 +330,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:75}
 <script src="course.js"></script>
 <script src="data3.js"></script>
 <script src="course3.js"></script>
+<script src="figs.js"></script>
 <script>
 {
 "use strict";
@@ -523,7 +537,7 @@ function modes(a){const p=me(), first=a&&a.first;
 function part(arg){const [cid,ks]=String(arg).split(":"), k=+ks, c=CH.find(x=>x.id===cid), P=COURSE[cid], pt=P[k], p=me(), done=p.parts[cid+":"+k];
   return `<div class="fh"><button class="x g" data-go="lesson" data-arg="${cid}" aria-label="Back">‹</button><div class="prog"><i style="width:${(k+1)/P.length*100}%"></i></div><span class="meta">Part ${k+1}/${P.length}</span></div>
   <div class="cat">${c.icon} ${esc(c.title)}</div><h1 class="h1" style="font-size:30px;margin-bottom:16px">${esc(pt.t)}</h1>
-  <div class="body g">${pt.body}</div>
+  <div class="body g">${pt.body}${figsFor(cid,k)}</div>
   <div class="endcta"><div><button class="btn y stack2" data-go="quiz" data-arg="pt:${cid}:${k}"><span>${done?"Redo":"Mini-quiz"} · ${pt.q.length} question${pt.q.length>1?"s":""}</span><small>${done?`best ${done}% · `:""}75% to complete the part</small></button></div></div>`;}
 /* ---------- WHO (onboarding / players) ---------- */
 function who(){
@@ -537,6 +551,14 @@ function who(){
    ${me()?`<button class="btn gl" style="margin-top:10px" data-tab="me">Back to my profile</button>`:""}
   </div>`;
 }
+/* ---------- FIGURES ---------- */
+const FM=()=>(window.FIGMAP||{})[CUR.k]||{};
+const figIds=(cid,k)=>{const m=FM()[cid]||{};return k==null?[...new Set(Object.keys(m).sort((a,b)=>a-b).flatMap(x=>m[x]))]:(m[k]||[]);};
+const figHTML=id=>{const f=(window.FIGS||{})[id];return f?`<figure class="fig g" data-fig="${id}" role="button" aria-label="Enlarge diagram: ${esc(f.t)}"><span class="zi">⤢</span>${f.s}<figcaption><b>${esc(f.t)}</b>${esc(f.c)}</figcaption></figure>`:"";};
+const figsFor=(cid,k)=>figIds(cid,k).map(figHTML).join("");
+function zoomFig(id){const f=(window.FIGS||{})[id];if(!f)return;const d=document.createElement("div");d.className="zoom";
+  d.innerHTML=`<button class="zx" aria-label="Close">✕</button>${f.s}<figcaption><b>${esc(f.t)}</b>${esc(f.c)}</figcaption><p class="zh">Tip: turn your phone sideways or pinch to zoom.</p>`;
+  d.onclick=e=>{if(e.target===d||e.target.classList.contains("zx")){d.remove();}};document.body.appendChild(d);haptic(8);}
 /* ---------- LESSON ---------- */
 function lesson(id){
   const c=CH.find(x=>x.id===id)||CH[0], i=CH.indexOf(c), p0=me(), v=chPct(p0,c), s=stars(v), P=COURSE[c.id]||[];
@@ -546,7 +568,7 @@ function lesson(id){
   const traps=`<h2 class="sec">Exam traps</h2>${c.traps.map(t=>`<div class="trap g"><small>⚠ TRAP</small>${esc(t)}</div>`).join("")}`;
   const quizBtn=`<div class="endcta"><div><button class="btn y stack2" data-go="quiz" data-arg="ch:${c.id}"><span>Dive in · ${c.qs.length} questions</span><small>up to +${c.qs.length*10} XP</small></button></div></div>`;
   if(p0.mode==="standard"&&P.length) return head+`<div class="tldr g"><small>TL;DR</small>${esc(c.tldr)}</div>
-    <h2 class="sec">Explained</h2>${P.map((x,k)=>`<div class="expl2 g"><b class="t">${k+1}. ${esc(x.t)}</b><p>${esc(x.sum)}</p></div>`).join("")}${nums}<h2 class="sec">Must-know checklist</h2><ul class="pts">${c.points.map(x=>`<li class="g">${x}</li>`).join("")}</ul>${traps}${quizBtn}`;
+    <h2 class="sec">Explained</h2>${P.map((x,k)=>`<div class="expl2 g"><b class="t">${k+1}. ${esc(x.t)}</b><p>${esc(x.sum)}</p>${figsFor(c.id,k)}</div>`).join("")}${nums}<h2 class="sec">Must-know checklist</h2><ul class="pts">${c.points.map(x=>`<li class="g">${x}</li>`).join("")}</ul>${traps}${quizBtn}`;
   if(p0.mode==="full"&&P.length){const nd=partsDone(p0,c), nx=P.findIndex((x,k)=>!p0.parts[c.id+":"+k]);
     return head+`<div class="tldr g"><small>IN THIS CHAPTER</small>${esc(c.tldr)}</div>
     <h2 class="sec">Your path · ${nd}/${P.length} parts</h2>
@@ -557,6 +579,7 @@ function lesson(id){
   return `<div class="ltop"><button class="x g" data-tab="dive" aria-label="Back">‹</button><span class="t">Stop ${i+1} of ${CH.length} · ${esc(c.src)}</span><span class="stars" style="font-size:16px">${[0,1,2].map(k=>`<span class="${k<s?"on":"off"}">★</span>`).join("")}</span></div>
   <div class="lic">${c.icon}</div><h1 class="h1">${esc(c.title)}</h1>
   <div class="tldr g"><small>TL;DR</small>${esc(c.tldr)}</div>
+  ${figIds(c.id).length?`<h2 class="sec">Key diagrams</h2>${figsFor(c.id)}`:""}
   <h2 class="sec">Numbers to know</h2>
   <div class="nums">${c.numbers.map(n=>`<div class="num g"><b>${esc(n[0])}</b><span>${esc(n[1])}</span></div>`).join("")}</div>
   <h2 class="sec">Must-know</h2>
@@ -713,6 +736,7 @@ function bind(){
   document.querySelectorAll("[data-go]").forEach(el=>el.onclick=()=>{const g=el.dataset.go;if(g==="quiz")Q=null;haptic(8);go(g,el.dataset.arg);});
   document.querySelectorAll("[data-tab]").forEach(el=>el.onclick=()=>{const t=el.dataset.tab;haptic(8);if(t==="exam"&&E&&E.done)E=null;if(t==="blitz")B=null;go(t==="me"?"meView":t);});
   document.querySelectorAll("[data-act]").forEach(el=>el.onclick=()=>act(el.dataset.act,el.dataset.arg));
+  document.querySelectorAll("[data-fig]").forEach(el=>el.onclick=()=>zoomFig(el.dataset.fig));
   const f=$("#nf"); if(f) f.onsubmit=e=>{e.preventDefault();const v=$("#nm").value.trim();if(!v)return toast("Type a name first");newPlayer(v);toast(`Welcome aboard, ${esc(v)} 🤿`);go("courses",{first:1});};
   keyh=null;
   if(view.name==="quiz") keyh=k=>{const it=Q&&Q.list[Q.i];if(!it)return;const n=ki(k);if(n!=null&&it.pick===null)answer(n);else if(k==="Enter"&&it.pick!==null)nextQ();};
