@@ -41,3 +41,12 @@ Questions and Speedrun lessons live in `data.js`, Standard/Full course parts in 
 ## Disclaimer
 
 Unofficial study companion, written from the AIDA2 Freediver Manual v2.0 (2025) and the AIDA3 Advanced Freediver Manual v2.0 (2026). Not affiliated with or endorsed by AIDA International. The official manual and your AIDA instructor are the reference. Never hold your breath in water without a qualified buddy.
+
+## Podcast (audio)
+
+Every chapter of both courses has two audio episodes in `audio/`:
+
+- **Lesson**: the full course text read aloud, then the key numbers and exam traps.
+- **Oral quiz**: each question and its 4 answers are read, then a 5-second pause to answer out loud, then the correct answer and why.
+
+Play them from a chapter page (Listen) or from Me › Podcast. Playback continues with the screen locked and moves on to the next episode by itself. Speed: 0.85× to 1.5×. Voices are generated with Kokoro (open-source TTS). `pod.js` lists the episodes and their durations.

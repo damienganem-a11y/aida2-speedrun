@@ -341,6 +341,30 @@ input.name:focus{border-color:var(--ice)}
 .result .expl{margin-top:4px}
 .opt.pop{animation:win .4s cubic-bezier(.3,1.5,.5,1)}
 @keyframes win{from{transform:scale(.85);opacity:0}}
+
+/* ---------- podcast ---------- */
+.listen{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lbtn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:14px 14px 12px;border-radius:22px;text-align:left;color:var(--ink);font:inherit;cursor:pointer}
+.lbtn .e{font-size:24px;line-height:1}.lbtn b{font-size:15px;margin-top:6px}.lbtn span{font-size:12.5px;color:var(--mute)}
+.lbtn.on{box-shadow:inset 0 0 0 2px var(--y,#FFD23F)}
+.lbtn .bar{width:100%;height:4px;border-radius:2px;background:rgba(255,255,255,.14);margin-top:8px;overflow:hidden}.lbtn .bar i{display:block;height:100%;background:#49E39B}
+.podall{display:block;margin:10px 2px 0;font-size:13.5px;color:var(--mute);background:none;border:0;padding:4px 0;text-decoration:underline}
+.podbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 92px);width:min(calc(100% - 24px),460px);z-index:31;border-radius:24px;padding:10px 12px 10px;background:rgba(6,30,56,.9);backdrop-filter:blur(22px) saturate(1.4);-webkit-backdrop-filter:blur(22px) saturate(1.4)}
+body.notabs .podbar{bottom:calc(env(safe-area-inset-bottom) + 12px)}
+body.haspod #app{padding-bottom:calc(env(safe-area-inset-bottom) + 220px)}
+.podbar .r1{display:flex;align-items:center;gap:8px}
+.podbar .tt{flex:1;min-width:0}.podbar .tt b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.podbar .tt span{font-size:12px;color:var(--mute)}.podbar .tt b{font-size:14.5px}
+.podbar button{flex:none;border:0;background:rgba(255,255,255,.12);color:#fff;border-radius:50%;width:40px;height:40px;font:700 13px Inter,sans-serif;display:grid;place-items:center;cursor:pointer}
+.podbar .pp{width:48px;height:48px;background:#FFD23F;color:#04172c;font-size:18px}
+.podbar .sp{border-radius:12px;width:auto;padding:0 9px;height:32px;font-size:12px}
+.podbar .x{background:none;color:var(--mute);width:30px}
+.podbar .r2{display:flex;align-items:center;gap:8px;margin-top:8px}
+.podbar .tt>span{font-variant-numeric:tabular-nums}
+.podbar input[type=range]{flex:1;accent-color:#FFD23F;height:20px}
+.pods .row{display:flex;gap:8px;align-items:stretch;margin-bottom:10px}
+.pods .ch{flex:1;min-width:0;padding:12px 14px;border-radius:20px}.pods .ch b{display:block;font-size:14.5px}.pods .ch span{font-size:12px;color:var(--mute)}
+.pods .row .lbtn{flex:none;width:86px;align-items:center;text-align:center;padding:10px 6px}.pods .row .lbtn b{font-size:12.5px;margin-top:4px}
+
 .endcta{margin-top:26px}.endcta>div{display:flex;gap:10px}
 .endcta .btn{box-shadow:0 14px 30px -10px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.2)}
 canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:75}
@@ -349,13 +373,14 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:75}
 </style>
 <canvas id="fx"></canvas>
 <div id="app"></div>
+<audio id="pod" preload="none" playsinline></audio><div id="podbar" class="podbar g" hidden></div>
 <div class="toast" id="toast"></div>
 <script src="data.js"></script>
 <script src="course.js"></script>
 <script src="data3.js"></script>
 <script src="course3.js"></script>
 <script src="figs.js"></script>
-<script src="figs2.js"></script>
+<script src="figs2.js"></script><script src="pod.js"></script>
 <script>
 {
 "use strict";
@@ -463,9 +488,9 @@ function go(name,arg){ clearInterval(timer); timer=null; keyh=null; if(name==="d
 function render(){
   const p=me(); document.documentElement.style.setProperty("--depth",(depthOf(p)/MAXD).toFixed(3));
   if(!p && view.name!=="who") view={name:"who"};
-  const V={dive,who,lesson,quiz,results,exam,blitz,sheet,meView,modes,part,courses}[view.name]||dive;
-  const focus=["lesson","quiz","sheet","who","part","modes","courses"].includes(view.name)||(view.name==="exam"&&E&&!E.done)||(view.name==="blitz"&&B&&!B.done)||!p;
-  $("#app").innerHTML=V(view.arg)+(focus?"":tabs());
+  const V={dive,who,lesson,quiz,results,exam,blitz,sheet,meView,modes,part,courses,pods}[view.name]||dive;
+  const focus=["lesson","quiz","sheet","who","part","modes","courses","pods"].includes(view.name)||(view.name==="exam"&&E&&!E.done)||(view.name==="blitz"&&B&&!B.done)||!p;
+  $("#app").innerHTML=V(view.arg)+(focus?"":tabs());document.body.classList.toggle("notabs",!!focus);
   bind();
   if(view.name==="dive"&&!scrolled){ scrolled=true; const c=$(".node.cur")||$(".diver"); if(c&&totalM(p)>0) setTimeout(()=>c.scrollIntoView({block:"center",behavior:"smooth"}),350); }
 }
@@ -593,11 +618,12 @@ function lesson(id){
   <div class="lic">${c.icon}</div><h1 class="h1">${esc(c.title)}</h1>`;
   const nums=`<h2 class="sec">Numbers to know</h2><div class="nums">${c.numbers.map(n=>`<div class="num g"><b>${esc(n[0])}</b><span>${esc(n[1])}</span></div>`).join("")}</div>`;
   const traps=`<h2 class="sec">Exam traps</h2>${c.traps.map(t=>`<div class="trap g"><small>⚠ TRAP</small>${esc(t)}</div>`).join("")}`;
+  const lis=listenCard(c,i);
   const quizBtn=`<div class="endcta"><div><button class="btn y stack2" data-go="quiz" data-arg="ch:${c.id}"><span>Dive in · ${c.qs.length} questions</span><small>up to +${c.qs.length*10} XP</small></button></div></div>`;
-  if(p0.mode==="standard"&&P.length) return head+`<div class="tldr g"><small>TL;DR</small>${esc(c.tldr)}</div>
+  if(p0.mode==="standard"&&P.length) return head+`<div class="tldr g"><small>TL;DR</small>${esc(c.tldr)}</div>${lis}
     <h2 class="sec">Explained</h2>${P.map((x,k)=>`<div class="expl2 g"><b class="t">${k+1}. ${esc(x.t)}</b><p>${esc(x.sum)}</p>${figsFor(c.id,k)}</div>`).join("")}${nums}<h2 class="sec">Must-know checklist</h2><ul class="pts">${c.points.map(x=>`<li class="g">${x}</li>`).join("")}</ul>${traps}${quizBtn}`;
   if(p0.mode==="full"&&P.length){const nd=partsDone(p0,c), nx=P.findIndex((x,k)=>!p0.parts[c.id+":"+k]);
-    return head+`<div class="tldr g"><small>IN THIS CHAPTER</small>${esc(c.tldr)}</div>
+    return head+`<div class="tldr g"><small>IN THIS CHAPTER</small>${esc(c.tldr)}</div>${lis}
     <h2 class="sec">Your path · ${nd}/${P.length} parts</h2>
     <div class="steps">${P.map((x,k)=>{const d=p0.parts[c.id+":"+k], cls=d?"done":k===nx?"next":"";return `<button class="step g press ${cls}" data-go="part" data-arg="${c.id}:${k}"><span class="n">${d?"✓":k+1}</span><span class="tx"><b>${esc(x.t)}</b><span>${d?`Done · best ${d}%`:`Read + mini-quiz · ${x.q.length} q`}</span></span><span style="color:var(--mute);font-size:22px">›</span></button>`;}).join("")}
     <button class="step g press final" data-go="quiz" data-arg="ch:${c.id}"><span class="n">🏁</span><span class="tx"><b>Chapter test</b><span>All ${c.qs.length} questions · ${v}% mastered</span></span><span style="color:var(--mute);font-size:22px">›</span></button></div>
@@ -605,7 +631,7 @@ function lesson(id){
     <div class="endcta"><div>${nx>=0?`<button class="btn y stack2" data-go="part" data-arg="${c.id}:${nx}"><span>${nd?"Continue":"Start"} · Part ${nx+1} of ${P.length}</span><small>${esc(P[nx].t)}</small></button>`:`<button class="btn y stack2" data-go="quiz" data-arg="ch:${c.id}"><span>Chapter test · ${c.qs.length} questions</span><small>all parts done 📚</small></button>`}</div></div>`;}
   return `<div class="ltop"><button class="x g" data-tab="dive" aria-label="Back">‹</button><span class="t">Stop ${i+1} of ${CH.length} · ${esc(c.src)}</span><span class="stars" style="font-size:16px">${[0,1,2].map(k=>`<span class="${k<s?"on":"off"}">★</span>`).join("")}</span></div>
   <div class="lic">${c.icon}</div><h1 class="h1">${esc(c.title)}</h1>
-  <div class="tldr g"><small>TL;DR</small>${esc(c.tldr)}</div>
+  <div class="tldr g"><small>TL;DR</small>${esc(c.tldr)}</div>${lis}
   ${heroIds(c.id).length?`<h2 class="sec">Key diagrams</h2>${heroIds(c.id).map(figHTML).join("")}${figIds(c.id).length>heroIds(c.id).length?`<p class="note" style="margin-top:2px">${figIds(c.id).length-heroIds(c.id).length} more diagram${figIds(c.id).length-heroIds(c.id).length>1?"s":""} in the Standard and Full course levels.</p>`:""}`:""}
   <h2 class="sec">Numbers to know</h2>
   <div class="nums">${c.numbers.map(n=>`<div class="num g"><b>${esc(n[0])}</b><span>${esc(n[1])}</span></div>`).join("")}</div>
@@ -748,6 +774,7 @@ function meView(){
   return `<div class="g prof">${av(p,76)}<h2>${esc(p.name)}</h2><div class="rk">${r.e} ${r.name}</div>${lvlBlock(p)}
     <div class="grid4"><div class="st g"><small>Day streak</small><b>🔥 ${liveStreak(p)}</b></div><div class="st g"><small>Depth</small><b>${depthOf(p)} m</b></div><div class="st g"><small>Best exam</small><b>${be==null?"–":be+"%"}</b></div><div class="st g"><small>Blitz best</small><b>${p.blitz}</b></div></div></div>
   <div style="margin-top:12px">${courseBar(p)}${modeBar(p)}</div>
+  <button class="g lbtn press" style="width:100%;margin-top:12px;flex-direction:row;align-items:center;gap:12px" data-go="pods"><span class="e">🎧</span><span style="flex:1"><b style="display:block;margin:0;color:var(--ink)">Podcast · ${CUR.name}</b><span>Every chapter as audio + oral quizzes</span></span><span style="color:var(--mute);font-size:22px">›</span></button>
   ${installCard()}
   <h2 class="sec">Badges · ${nb}/${BADGES.length}</h2>
   <div class="badges">${BADGES.map(([id,e,n,d])=>`<div class="bd g ${p.badges[id]?"":"lock"}"><div class="e">${e}</div><b>${n}</b><span>${d}</span></div>`).join("")}</div>
@@ -758,6 +785,61 @@ function meView(){
   <button class="btn gl" style="margin-top:12px;min-height:50px;font-size:15px" data-act="reset">Reset my progress</button>
   <p class="note">Progress, XP and badges are saved on this device only, separately for each course. Reset only clears your ${CUR.name} progress.</p>`;
 }
+
+/* ---------- podcast ---------- */
+const PODK="aida-pod";let PS={};try{PS=JSON.parse(localStorage.getItem(PODK)||"{}")||{};}catch(e){PS={};}
+const podSave=()=>{try{localStorage.setItem(PODK,JSON.stringify(PS));}catch(e){}};
+const PD=()=>window.POD||{};
+const podId=(k,cid,t)=>`${k}-${cid}-${t}`;
+const mins=s=>Math.max(1,Math.round(s/60))+" min";
+const mmss=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");};
+function podList(k){const c=CRS[k];return c.CH.flatMap(ch=>["lesson","quiz"].map(t=>podId(k,ch.id,t))).filter(id=>PD()[id]);}
+function podInfo(id){const m=id.match(/^(aida\d)-(.+)-(lesson|quiz)$/);if(!m)return null;const c=CRS[m[1]],i=c.CH.findIndex(x=>x.id===m[2]),ch=c.CH[i];
+  return {k:m[1],ch,i,t:m[3],title:(m[3]==="quiz"?"Oral quiz · ":"")+ch.title,sub:`${c.name} · Chapter ${i+1}`+(m[3]==="quiz"?` · ${ch.qs.length} questions`:"")};}
+function podBtn(id,emo,lab,sub){const d=PD()[id];if(!d)return "";const st=PS[id]||{},pct=st.done?100:Math.round(100*(st.t||0)/d);
+  return `<button class="g lbtn press ${PO.id===id?"on":""}" data-act="pod" data-arg="${id}"><span class="e">${emo}</span><b>${lab}</b><span>${st.done?"✓ listened · ":pct>2?mmss(st.t)+" / ":""}${mins(d)}${sub?" · "+sub:""}</span><span class="bar"><i style="width:${pct}%"></i></span></button>`;}
+function listenCard(c,i){const L=podId(CUR.k,c.id,"lesson"),Qz=podId(CUR.k,c.id,"quiz");if(!PD()[L]&&!PD()[Qz])return "";
+  return `<h2 class="sec">Listen</h2><div class="listen">${podBtn(L,"🎧","Audio lesson","")}${podBtn(Qz,"🗣️","Oral quiz",c.qs.length+" q")}</div><button class="podall" data-go="pods">All episodes ›</button>`;}
+function pods(){const n=podList(CUR.k).length;
+  return `<div class="ltop"><button class="x g" data-tab="dive" aria-label="Back">‹</button><span class="t">Podcast · ${CUR.name}</span><span></span></div>
+  <div class="lic">🎧</div><h1 class="h1">Listen & learn</h1>
+  <p class="sub" style="margin:0 2px 14px">Each chapter has an audio lesson and an oral quiz: you hear the question and 4 answers, get 5 seconds to answer out loud, then the correct answer. Keeps playing with the screen locked, and goes on to the next episode by itself.</p>
+  ${n?"":`<p class="note">Audio for ${CUR.name} is coming soon.</p>`}
+  <div class="pods">${CH.map((c,i)=>{const L=podId(CUR.k,c.id,"lesson"),Qz=podId(CUR.k,c.id,"quiz");if(!PD()[L]&&!PD()[Qz])return "";
+    return `<div class="row"><div class="ch g"><b>${i+1}. ${esc(c.title)}</b><span>${[L,Qz].filter(x=>PD()[x]).map(x=>mins(PD()[x])).join(" + ")}</span></div>${podBtn(L,"🎧","Lesson","").replace(/<span>[^<]*<\/span><span class="bar">/,'<span class="bar">')}${podBtn(Qz,"🗣️","Quiz","").replace(/<span>[^<]*<\/span><span class="bar">/,'<span class="bar">')}</div>`;}).join("")}</div>
+  <p class="note">Audio needs a connection the first time. Voices are generated by AI.</p>`;}
+const PO={id:null};const AU=()=>$("#pod");
+function podPlay(id){const a=AU(),inf=podInfo(id);if(!inf)return;
+  if(PO.id===id){a.paused?a.play().catch(()=>{}):a.pause();return;}
+  PO.id=id;a.src=`audio/${id}.mp3`;a.playbackRate=PS.rate||1;const st=PS[id]||{};
+  const start=st.done?0:(st.t||0);a.currentTime=0;
+  const go2=()=>{if(start>3)try{a.currentTime=Math.max(0,start-2);}catch(e){}a.removeEventListener("loadedmetadata",go2);};a.addEventListener("loadedmetadata",go2);
+  a.play().catch(()=>{});document.body.classList.add("haspod");podBar();
+  if("mediaSession" in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title:inf.title,artist:inf.sub,album:"AIDA Speedrun",artwork:[{src:"icon-512.png",sizes:"512x512",type:"image/png"}]});}catch(e){}}
+  if(["lesson","pods"].includes(view.name))render();}
+function podBar(){const b=$("#podbar"),a=AU();if(!PO.id){b.hidden=true;document.body.classList.remove("haspod");return;}const inf=podInfo(PO.id);b.hidden=false;
+  const d=a.duration||PD()[PO.id]||0;
+  b.innerHTML=`<div class="r1"><div class="tt"><b>${esc(inf.title)}</b><span>${esc(inf.sub)} · <span id="pcur">${mmss(a.currentTime)}</span> / ${mmss(d)}</span></div><button class="x" data-p="close" aria-label="Close player">✕</button></div>
+  <div class="r2"><button data-p="back" aria-label="Back 15 seconds">−15</button><button class="pp" data-p="pp" aria-label="${a.paused?"Play":"Pause"}">${a.paused?"▶":"❚❚"}</button><button data-p="fwd" aria-label="Forward 15 seconds">+15</button><input type="range" id="pseek" min="0" max="${Math.max(1,Math.floor(d))}" value="${Math.floor(a.currentTime||0)}" aria-label="Seek"><button class="sp" data-p="rate">${PS.rate||1}×</button></div>`;
+  b.querySelectorAll("[data-p]").forEach(x=>x.onclick=()=>{const k=x.dataset.p;
+    if(k==="pp")a.paused?a.play().catch(()=>{}):a.pause();
+    if(k==="back")a.currentTime=Math.max(0,a.currentTime-15);
+    if(k==="fwd")a.currentTime=Math.min((a.duration||1e9)-1,a.currentTime+15);
+    if(k==="rate"){const R=[1,1.25,1.5,.85];PS.rate=R[(R.indexOf(PS.rate||1)+1)%R.length];a.playbackRate=PS.rate;podSave();podBar();}
+    if(k==="close"){a.pause();podPos();PO.id=null;podBar();if(["lesson","pods"].includes(view.name))render();}});
+  const sk=$("#pseek");sk.oninput=()=>{a.currentTime=+sk.value;$("#pcur").textContent=mmss(+sk.value);};}
+function podPos(){if(!PO.id)return;const a=AU();PS[PO.id]=Object.assign(PS[PO.id]||{},{t:Math.floor(a.currentTime||0)});podSave();}
+(function(){const a=AU();let last=0;
+  a.addEventListener("timeupdate",()=>{const sk=$("#pseek"),pc=$("#pcur");if(sk&&document.activeElement!==sk){sk.value=Math.floor(a.currentTime);if(pc)pc.textContent=mmss(a.currentTime);}
+    if(Date.now()-last>5000){last=Date.now();podPos();}});
+  a.addEventListener("play",podBar);a.addEventListener("pause",()=>{podPos();podBar();});
+  a.addEventListener("loadedmetadata",podBar);
+  a.addEventListener("ended",()=>{const id=PO.id;if(!id)return;PS[id]={t:0,done:1};podSave();const inf=podInfo(id),L=podList(inf.k),nx=L[L.indexOf(id)+1];
+    if(nx){PO.id=null;podPlay(nx);}else{PO.id=null;podBar();}if(["lesson","pods"].includes(view.name))render();});
+  if("mediaSession" in navigator){const ms=navigator.mediaSession;try{ms.setActionHandler("play",()=>a.play());ms.setActionHandler("pause",()=>a.pause());
+    ms.setActionHandler("seekbackward",()=>a.currentTime=Math.max(0,a.currentTime-15));ms.setActionHandler("seekforward",()=>a.currentTime=a.currentTime+15);}catch(e){}}
+})();
+
 /* ---------- events ---------- */
 function bind(){
   document.querySelectorAll("[data-go]").forEach(el=>el.onclick=()=>{const g=el.dataset.go;if(g==="quiz")Q=null;haptic(8);go(g,el.dataset.arg);});
@@ -781,6 +863,7 @@ async function share(){const url=chalURL({n:me().name,s:E.score,t:E.list.length,
   try{if(navigator.share){await navigator.share({title:CUR.name+" challenge",text,url});return;}}catch(e){if(e&&e.name==="AbortError")return;}
   try{await navigator.clipboard.writeText(text+" "+url);toast("📋 Challenge link copied");}catch(e){toast("Couldn't copy the link here");}}
 function act(a,arg){const p=me();switch(a){
+  case "pod":podPlay(arg);break;
   case "ans":answer(+arg);break;
   case "nextq":nextQ();break;
   case "quitq":{const c=Q&&Q.ch, pt=Q&&Q.part;Q=null;pt?go("part",pt.cid+":"+pt.k):c?go("lesson",c):go("dive");break;}
