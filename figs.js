@@ -353,11 +353,6 @@ def("toxins","Toxins climb the food chain","Each step concentrates more. Humans 
   return s;});
 
 window.FIGS=F;
-window.FIGMAP={
- aida2:{intro:{1:["ladder"]},physio:{0:["airway","alveolus","circulation"],1:["diaphragm"],3:["hypervent"]},breath:{0:["cycle"],2:["fullbreath"]},
-   equal:{0:["boyle"],1:["ear","middleear","sinuses"],2:["valfren"]},tech:{0:["duckdive"],2:["tumble"]},buddy:{2:["safety"]},rescue:{0:["safebtt"]},gear:{3:["line"]},disc:{0:["disciplines"]}},
- aida3:{intro:{4:["ladder"]},physio:{0:["blood"],2:["alveolus"],3:["circulation"],4:["hypervent"]},mdr:{0:["mdrmap"],3:["orange"]},lungs:{0:["lungvol"],2:["boyle"]},
-   buoy:{3:["steer"],4:["freefall","wetsuit"]},equal:{0:["ear"],1:["sinuses"],2:["valfren"]},baro:{1:["eardrum"]},hypoxia:{2:["swb"],3:["safety"],4:["surfint"]},
-   train:{1:["wu_sta"],2:["wu_more"],4:["co2_sta","co2_dyn"],6:["contractions"]},green:{1:["toxins"],4:["foodweb"]}}
-};
+window.FIGKIT={C,T,TL,R,L,P,Ci,chip,def,esc};
+
 })();

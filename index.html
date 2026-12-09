@@ -288,6 +288,30 @@ input.name:focus{border-color:var(--ice)}
 .zoom .zx{position:fixed;top:calc(env(safe-area-inset-top) + 10px);right:14px;width:40px;height:40px;border-radius:50%;font-size:20px;color:#fff;background:rgba(255,255,255,.14);border:0}
 .zoom .zh{max-width:900px;margin:10px auto 0;font-size:12.5px;color:rgba(242,249,255,.55)}
 @keyframes fadein{from{opacity:0}to{opacity:1}}
+.ifig{cursor:default}.ifig figcaption{margin:0 0 10px;padding-right:62px}
+.itag{position:absolute;top:12px;right:12px;font-size:10.5px;font-weight:800;letter-spacing:.6px;color:#04172c;background:#FFD23F;border-radius:999px;padding:4px 9px}
+.ifb button{font:inherit;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.isvg{width:100%;height:auto;display:block;margin:6px 0}
+.iseg{display:flex;gap:3px;padding:3px;border-radius:14px;background:rgba(255,255,255,.08);margin:6px 0}
+.iseg button{flex:1;min-height:40px;border-radius:11px;background:none;color:rgba(234,246,255,.72);font-weight:700;font-size:13px;line-height:1.2;padding:4px 6px}
+.iseg button.on{background:rgba(255,255,255,.22);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.irow{display:flex;align-items:center;gap:10px;margin:8px 2px}
+.irow label{font-size:13px;font-weight:700;color:rgba(234,246,255,.8);white-space:nowrap}
+.irow output{font-weight:800;min-width:46px;text-align:right;font-variant-numeric:tabular-nums}
+.irange{flex:1;min-width:0;accent-color:#FFD23F;height:32px}
+.ibtn{min-height:44px;padding:0 16px;border-radius:14px;background:#FFD23F;color:#04172c;font-weight:800;font-size:14.5px;white-space:nowrap}
+.ibtn.gl{background:rgba(255,255,255,.14);color:#fff}.ibtn:disabled{opacity:.5}
+.ictl{display:flex;gap:6px;flex-wrap:wrap;margin:4px 2px 2px}
+.ichip{min-height:36px;padding:0 12px;border-radius:12px;background:rgba(255,255,255,.12);color:#fff;font-weight:700;font-size:13px}
+.ibox{margin-top:8px}.imsg{border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.45;background:rgba(255,255,255,.08)}
+.imsg b{font-weight:800}.imsg>b:first-child{display:block;font-size:14.5px;margin-bottom:3px}
+.imsg.ok{background:rgba(73,227,155,.16)}.imsg.warn{background:rgba(255,210,63,.15)}.imsg.bad{background:rgba(255,107,107,.2)}
+.inote{font-size:12.5px;line-height:1.45;color:rgba(234,246,255,.68);margin:8px 2px 0}.ibox .ibtn{margin-top:10px}
+.iq{font-size:13.5px;font-weight:800;margin:8px 2px 2px;color:rgba(234,246,255,.88)}
+.tlegend{display:flex;gap:14px;font-size:12px;color:rgba(234,246,255,.75);margin:4px 2px}.tlegend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.tbars{display:grid;gap:5px;margin:6px 0}.tr{display:flex;align-items:center;gap:8px}.tn{width:16px;font-size:12px;font-weight:800;color:rgba(234,246,255,.6);text-align:right}
+.tb{flex:1;display:flex;gap:2px;min-width:0}.tb i{display:flex;align-items:center;min-height:24px;min-width:34px;border-radius:7px;overflow:hidden}.tb .rs{background:#4C9BFF}.tb .hd{background:#FFD23F}.tb .hd.var{background:repeating-linear-gradient(135deg,#FFD23F 0 6px,#d9a90f 6px 12px)}
+.tb em{font-style:normal;font-size:11px;font-weight:800;padding:0 5px;white-space:nowrap;color:#04172c}.tb .rs em{color:#fff}
 .expl2 b.t{display:block;font-size:16.5px;font-weight:800;letter-spacing:-.3px;margin-bottom:4px}
 .expl2 p{font-size:15.5px;line-height:1.55;color:rgba(242,249,255,.9)}
 .steps{display:grid;gap:10px}
@@ -331,6 +355,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:75}
 <script src="data3.js"></script>
 <script src="course3.js"></script>
 <script src="figs.js"></script>
+<script src="figs2.js"></script>
 <script>
 {
 "use strict";
@@ -554,7 +579,9 @@ function who(){
 /* ---------- FIGURES ---------- */
 const FM=()=>(window.FIGMAP||{})[CUR.k]||{};
 const figIds=(cid,k)=>{const m=FM()[cid]||{};return k==null?[...new Set(Object.keys(m).sort((a,b)=>a-b).flatMap(x=>m[x]))]:(m[k]||[]);};
-const figHTML=id=>{const f=(window.FIGS||{})[id];return f?`<figure class="fig g" data-fig="${id}" role="button" aria-label="Enlarge diagram: ${esc(f.t)}"><span class="zi">⤢</span>${f.s}<figcaption><b>${esc(f.t)}</b>${esc(f.c)}</figcaption></figure>`:"";};
+const heroIds=cid=>(((window.FIGHERO||{})[CUR.k]||{})[cid])||figIds(cid).slice(0,2);
+const figHTML=id=>{const fi=(window.IFIGS||{})[id];if(fi)return `<figure class="fig g ifig" data-ifig="${id}"><span class="itag">TRY IT</span><figcaption><b>${esc(fi.t)}</b>${esc(fi.c)}</figcaption><div class="ifb"></div></figure>`;
+  const f=(window.FIGS||{})[id];return f?`<figure class="fig g" data-fig="${id}" role="button" aria-label="Enlarge diagram: ${esc(f.t)}"><span class="zi">⤢</span>${f.s}<figcaption><b>${esc(f.t)}</b>${esc(f.c)}</figcaption></figure>`:"";};
 const figsFor=(cid,k)=>figIds(cid,k).map(figHTML).join("");
 function zoomFig(id){const f=(window.FIGS||{})[id];if(!f)return;const d=document.createElement("div");d.className="zoom";
   d.innerHTML=`<button class="zx" aria-label="Close">✕</button>${f.s}<figcaption><b>${esc(f.t)}</b>${esc(f.c)}</figcaption><p class="zh">Tip: turn your phone sideways or pinch to zoom.</p>`;
@@ -579,7 +606,7 @@ function lesson(id){
   return `<div class="ltop"><button class="x g" data-tab="dive" aria-label="Back">‹</button><span class="t">Stop ${i+1} of ${CH.length} · ${esc(c.src)}</span><span class="stars" style="font-size:16px">${[0,1,2].map(k=>`<span class="${k<s?"on":"off"}">★</span>`).join("")}</span></div>
   <div class="lic">${c.icon}</div><h1 class="h1">${esc(c.title)}</h1>
   <div class="tldr g"><small>TL;DR</small>${esc(c.tldr)}</div>
-  ${figIds(c.id).length?`<h2 class="sec">Key diagrams</h2>${figsFor(c.id)}`:""}
+  ${heroIds(c.id).length?`<h2 class="sec">Key diagrams</h2>${heroIds(c.id).map(figHTML).join("")}${figIds(c.id).length>heroIds(c.id).length?`<p class="note" style="margin-top:2px">${figIds(c.id).length-heroIds(c.id).length} more diagram${figIds(c.id).length-heroIds(c.id).length>1?"s":""} in the Standard and Full course levels.</p>`:""}`:""}
   <h2 class="sec">Numbers to know</h2>
   <div class="nums">${c.numbers.map(n=>`<div class="num g"><b>${esc(n[0])}</b><span>${esc(n[1])}</span></div>`).join("")}</div>
   <h2 class="sec">Must-know</h2>
@@ -737,6 +764,7 @@ function bind(){
   document.querySelectorAll("[data-tab]").forEach(el=>el.onclick=()=>{const t=el.dataset.tab;haptic(8);if(t==="exam"&&E&&E.done)E=null;if(t==="blitz")B=null;go(t==="me"?"meView":t);});
   document.querySelectorAll("[data-act]").forEach(el=>el.onclick=()=>act(el.dataset.act,el.dataset.arg));
   document.querySelectorAll("[data-fig]").forEach(el=>el.onclick=()=>zoomFig(el.dataset.fig));
+  document.querySelectorAll("[data-ifig]").forEach(el=>{const f=(window.IFIGS||{})[el.dataset.ifig];if(f)try{f.init(el.querySelector(".ifb"),CUR.k);}catch(e){console.error(e);}});
   const f=$("#nf"); if(f) f.onsubmit=e=>{e.preventDefault();const v=$("#nm").value.trim();if(!v)return toast("Type a name first");newPlayer(v);toast(`Welcome aboard, ${esc(v)} 🤿`);go("courses",{first:1});};
   keyh=null;
   if(view.name==="quiz") keyh=k=>{const it=Q&&Q.list[Q.i];if(!it)return;const n=ki(k);if(n!=null&&it.pick===null)answer(n);else if(k==="Enter"&&it.pick!==null)nextQ();};
