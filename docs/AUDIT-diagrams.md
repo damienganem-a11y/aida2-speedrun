@@ -44,3 +44,6 @@
 
 ## OK as is (content verified)
 airway, circulation, co2_sta, contractions, disciplines, ear, eardrum, foodweb, freefall (content), fullbreath, hypervent, lmcbo, lungvol, mdrmap, middleear, orange, safebtt (BTT ✓), steer, surfint (rules ✓), swb (numbers ✓), toxins (50,000 ✓), valfren (8–10 m ✓), warnsigns, wetsuit, wu_more, wu_sta.
+
+## Status (2026-12-10)
+All 38 diagrams redone in the Ducky pastel style. Code-rendered: co2_sta, co2_dyn, wu_sta, wu_more, surfint (docs/tables-source.html), swb, ladder, toxins (docs/diagrams-source-2.html). Facts flagged as unverified (AIDA1 max 10 m, line 7–10 kg, stopper 1.5–2 m, squeeze 1 week) are in the course content. Weakest image: steer.
