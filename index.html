@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AIDA Speedrun</title>
 <meta name="description" content="Unofficial AIDA2 & AIDA3 freediver theory trainer: dive map, quizzes, mock exam, numbers blitz, XP and badges.">
-<meta name="theme-color" content="#0a3a5c">
+<meta name="theme-color" content="#d6f2f9">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -374,6 +374,112 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:75}
 @media (hover:none){.kb{display:none}}
 .kb{font-size:12px;color:var(--dim);text-align:center;margin-top:14px}
 </style>
+<style>
+/* ===== Lifting Dec 2026: "Deep Ocean" layout, lighter water (Runway mockup A + A2 palette) ===== */
+:root{--ink:#0f2a44;--mute:rgba(15,42,68,.66);--dim:rgba(15,42,68,.46);--cyan:#14a9c9;--ice:#0b8aab;--green:#1aa86b;--coral:#e0504a;--gold:#f6ad2b;--goldt:#c47a00;--line:rgba(15,42,68,.1);--card:rgba(255,255,255,.82);--navy:#0f2a44}
+html{background:#cdeef6}
+.sea{background:linear-gradient(180deg,#d6f2f9 0%,#b8e4f0 30%,#8fcde4 66%,#6aafd4 100%)}
+.sea::after{background:#0b3d63;opacity:calc(var(--depth)*.16)}
+.rays{background:repeating-linear-gradient(100deg,rgba(255,255,255,.4) 0 40px,transparent 40px 110px)}
+.bubbles i{border-color:rgba(255,255,255,.75)}
+.g{background:var(--card);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);border:1px solid rgba(255,255,255,.95);box-shadow:inset 0 1px 0 #fff,0 10px 28px -14px rgba(18,72,110,.38)}
+.g::after{display:none}
+.btn{background:var(--cyan);color:#fff;box-shadow:0 12px 24px -12px rgba(15,130,170,.75)}
+.btn.y{background:linear-gradient(180deg,#ffc552,#f5a524);color:#3a2400;box-shadow:0 12px 24px -12px rgba(220,140,20,.75)}
+.btn.gl{background:rgba(255,255,255,.88);color:var(--navy);border:1px solid rgba(15,42,68,.12);box-shadow:none}
+.endcta .btn{box-shadow:0 14px 28px -12px rgba(200,120,0,.6)}
+.av{box-shadow:0 0 0 3px #fff}
+.xpbar,.prog,.lvl .bar,.brk .b,.lbtn .bar{background:rgba(15,42,68,.1)}
+.xpbar i,.prog i,.lvl .bar i{background:linear-gradient(90deg,#3cc9e0,var(--cyan))}
+.stars .on{color:var(--gold)}.stars .off{color:rgba(15,42,68,.18)}
+.num b,.xpwin,.combo{color:var(--goldt)}
+.float{color:var(--goldt);text-shadow:0 2px 8px #fff}
+.pts b,.body b,.fig figcaption b{color:var(--navy)}
+.expl2 p{color:var(--ink)}
+.fig figcaption{color:var(--mute)}
+.fig img{background:#fff}
+.expl2 .fig,.body .fig{background:rgba(232,246,251,.9)}
+.trap{background:linear-gradient(160deg,#ffe7e3,#fff6f4);border-color:#ffcbc4}.trap small{color:#c23b32}
+.tab{color:var(--mute)}.tab.on{background:rgba(20,169,201,.14);color:var(--ice);box-shadow:none}
+.tab .dot{box-shadow:0 0 0 2px #fff}
+.bottom{background:linear-gradient(180deg,transparent,rgba(106,175,212,.92) 45%)}
+.opt .k{background:rgba(15,42,68,.07)}
+.opt.ok{background:#e4f7ee;border-color:#8fd9b6}.opt.ok .k{color:#fff}
+.opt.bad{background:#fdeceb;border-color:#f2b1ab}
+.opt.sel{background:#e2f5fa;border-color:#7cd0e4}.opt.sel .k{background:var(--cyan);color:#fff}
+.right{background:linear-gradient(160deg,#d9f5e8,#effbf5);border-color:#8fd9b6}.right .k{color:#fff}.right.win small{color:var(--green)}
+.yours{background:#fdeceb;border-color:#f2b1ab}.yours s{text-decoration-color:rgba(224,80,74,.6)}
+.xpb{color:#3a2400}
+.dline{background:rgba(15,42,68,.08)}.dline i{background:linear-gradient(180deg,#3cc9e0,var(--cyan))}.dline b{box-shadow:0 0 0 3px rgba(20,169,201,.25),0 4px 10px rgba(18,72,110,.3)}
+.jump button{background:rgba(15,42,68,.06)}.jump button.a{background:rgba(20,169,201,.25)}.jump button.c{background:var(--navy);color:#fff}
+.miss .my{color:#c23b32}.miss .ma{color:#138356}
+.crs{padding:4px;border-radius:99px}
+.crs button{border-radius:99px;min-height:44px;justify-content:center;padding:6px 10px}
+.crs button.on{background:var(--cyan);color:#fff;box-shadow:0 6px 14px -8px rgba(15,130,170,.8)}
+.crs .ce{font-size:18px}.crs small{opacity:.8}
+.modebar .mi{background:rgba(20,169,201,.12)}
+.mcard .tag{background:rgba(15,42,68,.07)}
+.mcard.on{border-color:var(--gold);box-shadow:0 0 0 2px rgba(246,173,43,.6),0 10px 28px -14px rgba(18,72,110,.38)}
+input.name{background:#fff;border-color:rgba(15,42,68,.15);color:var(--navy)}input.name:focus{border-color:var(--cyan)}
+.banner{background:linear-gradient(160deg,#fff2cf,#fffaf0)}
+.toast{background:rgba(255,255,255,.94);color:var(--navy);border-color:rgba(15,42,68,.1);box-shadow:0 10px 26px -12px rgba(18,72,110,.45)}
+.step .n{background:rgba(15,42,68,.06);border-color:rgba(15,42,68,.16)}
+.step.next .n{box-shadow:0 0 12px rgba(246,173,43,.6)}
+.step.final{background:linear-gradient(160deg,#fff1cc,#fffaf0)}
+.lbtn.on{box-shadow:inset 0 0 0 2px var(--cyan)}
+.lbtn .bar i{background:var(--green)}
+/* dark islands: interactive labs, player, zoom keep the deep-water look */
+.ifig,.podbar,.zoom{--ink:#f2f9ff;--mute:rgba(235,245,255,.72);--dim:rgba(235,245,255,.5);--ice:#9ff3ff;--cyan:#43d9e8;color:#f2f9ff}
+.ifig,.expl2 .ifig,.body .ifig{background:linear-gradient(165deg,#174d74,#0d2f4c);border-color:rgba(255,255,255,.18);box-shadow:0 14px 30px -14px rgba(10,45,75,.6)}
+.ifig figcaption b{color:#fff}
+.podbar{background:linear-gradient(165deg,rgba(18,64,98,.95),rgba(10,38,62,.95));border-color:rgba(255,255,255,.18)}
+/* ----- home: A layout ----- */
+.status .rank b{font-size:18px}
+.status .pill{height:34px;padding:0 12px;font-size:13.5px}
+.status .pill.st{color:#c2410c}.status .pill.xp{color:var(--goldt)}
+.gauge{padding:20px 18px 18px;text-align:center;margin-bottom:12px}
+.gauge .gw{width:min(220px,62vw);aspect-ratio:1;margin:0 auto;position:relative}
+.gauge svg{width:100%;height:100%;display:block;overflow:visible}
+.gauge .gc{position:absolute;inset:0;display:grid;place-items:center;line-height:1}
+.gauge .gc b{display:block;font-size:clamp(40px,13vw,52px);font-weight:800;letter-spacing:-2px}
+.gauge .gc b small{font-size:.5em;letter-spacing:-.5px;margin-left:3px}
+.gauge .gc span{display:block;font-size:14px;color:var(--mute);font-weight:600;margin-top:6px}
+.gauge .gl{font-size:11.5px;font-weight:800;letter-spacing:1.4px;color:var(--ice);margin-top:12px;text-transform:uppercase}
+.gauge .gm{font-size:16px;font-weight:700;letter-spacing:-.2px;margin:4px 0 10px}
+.gpills{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.gpills span{font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:99px;background:rgba(20,169,201,.12);color:var(--ice)}
+.gpills span.t{background:rgba(246,173,43,.16);color:var(--goldt)}
+.qgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:2px 0 12px}
+.qb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:78px;padding:10px 6px;border-radius:20px;font-size:13.5px;font-weight:700;position:relative}
+.qb svg.i{color:var(--cyan);width:24px;height:24px}
+.qb[disabled]{opacity:.5}
+.qb .n{position:absolute;top:8px;right:10px;background:var(--coral);color:#fff;border-radius:99px;font-size:11px;padding:1px 7px;font-weight:800}
+.dp{padding:16px 14px 10px;border-radius:26px}
+.dph{display:flex;align-items:baseline;justify-content:space-between;margin:0 4px 6px}
+.dph b{font-size:18px;font-weight:800;letter-spacing:-.4px}.dph span{font-size:12.5px;color:var(--mute);font-weight:600}
+.dpl{list-style:none;position:relative}
+.dpl::before{content:"";position:absolute;left:19px;top:30px;bottom:30px;width:2px;background:rgba(15,42,68,.12);border-radius:2px}
+.dpl::after{content:"";position:absolute;left:19px;top:30px;width:2px;height:var(--fill,0);background:var(--cyan);border-radius:2px}
+.dr{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 8px 10px 4px;border-radius:18px;position:relative;z-index:1;transition:background .15s}
+.dr:active{background:rgba(20,169,201,.08)}
+.dd{width:32px;height:32px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:15px;background:#fff;border:2px solid rgba(15,42,68,.16);margin-left:0}
+.dr.done .dd{background:var(--cyan);border-color:var(--cyan);color:#fff;font-weight:900;font-size:14px}
+.dr.part .dd{border-color:var(--cyan)}
+.dr.cur .dd{border:0;background:radial-gradient(circle at 35% 30%,#fff6c8,#ffc94a 55%,#f2a020);box-shadow:0 0 0 5px rgba(246,173,43,.2),0 0 16px rgba(246,173,43,.55);animation:pulse2 2.4s ease-in-out infinite}
+@keyframes pulse2{50%{box-shadow:0 0 0 8px rgba(246,173,43,.14),0 0 22px rgba(246,173,43,.7)}}
+.dr.cur{background:rgba(246,173,43,.1)}
+.dt{flex:1;min-width:0}
+.dt small{display:block;font-size:11.5px;color:var(--dim);font-weight:700}
+.dt b{display:block;font-size:15px;font-weight:700;line-height:1.25;letter-spacing:-.2px}
+.dt .ds{display:block;font-size:12px;font-weight:700;color:var(--mute);margin-top:2px}
+.dr.done .ds{color:var(--green)}.dr.cur .ds{color:var(--goldt)}
+.dx{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:2px;color:var(--dim);font-size:20px;line-height:1}
+.dx .stars{font-size:11px;margin:0}
+.dtag{font-size:11px;font-weight:800;background:var(--gold);color:#3a2400;padding:4px 9px;border-radius:99px;letter-spacing:.3px}
+.dr.dexam .dd{background:var(--navy);border:0;font-size:15px}
+.dr.dexam .dt b{font-size:15.5px}
+@media (max-width:374px){.qb{font-size:12px;min-height:70px}.dt b{font-size:14px}.gauge .gw{width:180px}}
+</style>
 <canvas id="fx"></canvas>
 <div id="app"></div>
 <audio id="pod" preload="none" playsinline></audio><div id="podbar" class="podbar g" hidden></div>
@@ -495,7 +601,7 @@ function render(){
   const focus=["lesson","quiz","sheet","who","part","modes","courses","pods"].includes(view.name)||(view.name==="exam"&&E&&!E.done)||(view.name==="blitz"&&B&&!B.done)||!p;
   $("#app").innerHTML=V(view.arg)+(focus?"":tabs());document.body.classList.toggle("notabs",!!focus);
   bind();
-  if(view.name==="dive"&&!scrolled){ scrolled=true; const c=$(".node.cur")||$(".diver"); if(c&&totalM(p)>0) setTimeout(()=>c.scrollIntoView({block:"center",behavior:"smooth"}),350); }
+  if(view.name==="dive"&&!scrolled){ scrolled=true; const c=$(".dr.cur"); if(c&&totalM(p)>0) setTimeout(()=>c.scrollIntoView({block:"center",behavior:"smooth"}),350); }
 }
 const I={
  dive:'<svg class="i" viewBox="0 0 24 24"><path d="M12 3v15M7 13l5 5 5-5"/><path d="M5 21h14"/></svg>',
@@ -521,55 +627,43 @@ function installCard(){ if(standalone()) return "";
 function dive(){
   const p=me(), d=depthOf(p), pct=d/MAXD, rk=rankOf(p.xp), st=liveStreak(p), tn=todayN(p), mk=mistakes(p).length;
   const curI=CH.findIndex(c=>chPct(p,c)<100);
-  const R1=56,R2=40,C1=2*Math.PI*R1,C2=2*Math.PI*R2, gp=Math.min(1,tn/GOAL);
   const msg= totalM(p)===0?"Tap the glowing stop to start your first dive." : pct<.35?"Nice start. Keep descending." : pct<.7?"Halfway down. Try a mock exam?" : pct<1?"Almost at the plate." : "Bottom plate reached. Exam-ready.";
-  // map geometry
-  const top=52, gap=132, plateY=top+CH.length*gap+20, H=plateY+170;
-  const yOf=i=>top+i*gap, cy=i=>yOf(i)+46, cx=i=>i%2===0?24:76;
-  const P=CH.map((c,i)=>[cx(i),cy(i)]).concat([[50,plateY+40]]);
-  let dpath=`M${P[0][0]} ${P[0][1]}`; for(let k=1;k<P.length;k++){const [x0,y0]=P[k-1],[x1,y1]=P[k],ym=(y0+y1)/2; dpath+=` C${x0} ${ym},${x1} ${ym},${x1} ${y1}`;}
-  const segs=P.length-1, sp=Math.min(pct,0.9999)*segs, sk=Math.floor(sp), t=sp-sk, A=P[sk], Bp=P[sk+1], ymid=(A[1]+Bp[1])/2;
-  const bz=(a,b,c,d)=>(1-t)**3*a+3*(1-t)**2*t*b+3*(1-t)*t*t*c+t**3*d;
-  const dX=bz(A[0],A[0],Bp[0],Bp[0]), dY=bz(A[1],ymid,ymid,Bp[1]);
-  const showDiver=pct>0&&!(curI>=0&&Math.abs(dY-cy(curI))<95&&Math.abs(dX-cx(curI))<30);
+  const R=84, C=2*Math.PI*R, ticks=Array.from({length:60},(_,k)=>{const a=k/60*2*Math.PI-Math.PI/2, mj=k%5===0, r1=mj?62:66, r2=71;return `<line x1="${(100+r1*Math.cos(a)).toFixed(1)}" y1="${(100+r1*Math.sin(a)).toFixed(1)}" x2="${(100+r2*Math.cos(a)).toFixed(1)}" y2="${(100+r2*Math.sin(a)).toFixed(1)}" stroke="rgba(15,42,68,${mj?.32:.16})" stroke-width="${mj?2:1.2}" stroke-linecap="round"/>`;}).join("");
+  const ea=pct*2*Math.PI-Math.PI/2, ex=100+R*Math.cos(ea), ey=100+R*Math.sin(ea);
   const doneUpTo=(()=>{let k=0;while(k<CH.length&&chPct(p,CH[k])===100)k++;return k;})();
-  const stops=CH.map((c,i)=>{const v=chPct(p,c), st=stars(v), side=i%2===0?"L":"R", cls=v===100?"done":i===curI?"cur":v>0?"part":"todo";
-    const node=`<button class="node ${cls}" data-go="lesson" data-arg="${c.id}" aria-label="${esc(c.title)}">${c.icon}${v===100?'<span class="ok">✓</span>':""}${i===curI?`<span class="go">${v?"CONTINUE":"DIVE"}</span>`:""}</button>`;
-    const lab=`<button class="lab g press" data-go="lesson" data-arg="${c.id}"><b>${esc(c.title)}</b><span>${p.mode==="full"?`${partsDone(p,c)}/${(COURSE[c.id]||[]).length} parts`:`${c.qs.length} q`} · ${v}%<span class="stars">${[0,1,2].map(k=>`<span class="${k<st?"on":"off"}">★</span>`).join("")}</span></span></button>`;
-    return `<div class="stop ${side} ${cls}" style="top:${yOf(i)}px">${lab}${node}</div>`;}).join("");
+  const QI={quick:'<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M10 2h4M12 2v3"/></svg>',fix:'<svg class="i" viewBox="0 0 24 24"><path d="M4 20l10-10M14 4l1 2.5L17.5 7.5 15 8.5 14 11l-1-2.5L10.5 7.5 13 6.5z"/><path d="M19 13l.6 1.4L21 15l-1.4.6L19 17l-.6-1.4L17 15l1.4-.6z"/></svg>',sheet:'<svg class="i" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/></svg>'};
+  const rows=CH.map((c,i)=>{const v=chPct(p,c), s=stars(v), cls=v===100?"done":i===curI?"cur":v>0?"part":"todo";
+    const sub=p.mode==="full"?`${partsDone(p,c)}/${(COURSE[c.id]||[]).length} parts`:`${c.qs.length} questions`;
+    const ds=v===100?"Mastered ✓":i===curI?(v?`In progress · ${v}%`:"Next dive"):v>0?`${v}% · ${sub}`:sub;
+    return `<li><button class="dr ${cls}" data-go="lesson" data-arg="${c.id}"><span class="dd">${v===100?"✓":c.icon}</span><span class="dt"><small>Stop ${i+1}</small><b>${esc(c.title)}</b><span class="ds">${ds}</span></span><span class="dx">${i===curI?`<span class="dtag">${v?"CONTINUE":"DIVE"}</span>`:"›"}${v>0?`<span class="stars">${[0,1,2].map(k=>`<span class="${k<s?"on":"off"}">★</span>`).join("")}</span>`:""}</span></button></li>`;}).join("");
   return `
   ${CHAL?`<div class="g banner"><b>🏁 ${esc(CHAL.n)}</b> scored <b>${CHAL.s}/${CHAL.t}</b> and challenged you to the same ${(CRS[CHAL.k]||CRS.aida2).name} mock exam.<div class="row" style="margin-top:12px"><button class="btn" style="min-height:48px" data-act="takechal">Accept</button><button class="btn gl" style="min-height:48px" data-act="dropchal">Later</button></div></div>`:""}
   <div class="status">
-    <button class="who" data-tab="me">${av(p)}<div class="rank"><small>${rk.e} ${rk.name}</small><b>${esc(p.name)}</b><div class="xpbar"><i style="width:${rk.pct*100}%"></i></div></div></button>
-    <div class="pill g" title="Day streak">🔥 ${st}</div><div class="pill g" title="XP">✦ ${p.xp}</div>
+    <button class="who" data-tab="me">${av(p)}<div class="rank"><small>${rk.e} ${rk.name}</small><b>Hi ${esc(p.name)} 👋</b><div class="xpbar"><i style="width:${rk.pct*100}%"></i></div></div></button>
+    <div class="pill g st" title="Day streak">🔥 ${st}</div><div class="pill g xp" title="XP">⚡ ${p.xp}</div>
   </div>
   ${courseBar(p)}
+  <div class="gauge g">
+    <div class="gw"><svg viewBox="0 0 200 200">
+      ${ticks}
+      <circle cx="100" cy="100" r="${R}" stroke="rgba(15,42,68,.08)" stroke-width="9" fill="none"/>
+      <circle cx="100" cy="100" r="${R}" stroke="url(#gg)" stroke-width="9" fill="none" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-Math.max(pct,.001))}" transform="rotate(-90 100 100)"/>
+      ${pct>0?`<circle cx="${ex.toFixed(1)}" cy="${ey.toFixed(1)}" r="7" fill="#fff" stroke="#f6ad2b" stroke-width="3.5"/>`:""}
+      <defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2cc4de"/><stop offset=".6" stop-color="#14a9c9"/><stop offset="1" stop-color="#f6ad2b"/></linearGradient></defs></svg>
+      <div class="gc"><div><b>${d}<small>m</small></b><span>of ${MAXD} m</span></div></div></div>
+    <div class="gl">Your depth</div>
+    <div class="gm">${msg}</div>
+    <div class="gpills"><span>${totalM(p)}/${ALLQ.length} mastered</span><span class="t">Today ${tn}/${GOAL}</span></div>
+  </div>
+  <div class="qgrid">
+    <button class="qb g press" data-go="quiz" data-arg="random">${QI.quick}Quick 10</button>
+    <button class="qb g press" data-go="quiz" data-arg="mistakes" ${mk?"":"disabled"}>${QI.fix}Fix mistakes${mk?`<span class="n">${mk}</span>`:""}</button>
+    <button class="qb g press" data-go="sheet">${QI.sheet}Cheat sheet</button>
+  </div>
   ${modeBar(p)}
-  <div class="hero g">
-    <div class="rings"><svg viewBox="0 0 132 132">
-      <circle cx="66" cy="66" r="${R1}" stroke="rgba(255,255,255,.16)" stroke-width="12" fill="none"/>
-      <circle cx="66" cy="66" r="${R1}" stroke="url(#gc)" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="${C1}" stroke-dashoffset="${C1*(1-Math.max(pct,.001))}"/>
-      <circle cx="66" cy="66" r="${R2}" stroke="rgba(255,216,74,.18)" stroke-width="12" fill="none"/>
-      <circle cx="66" cy="66" r="${R2}" stroke="#ffd84a" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="${C2}" stroke-dashoffset="${C2*(1-Math.max(gp,.001))}"/>
-      <defs><linearGradient id="gc"><stop offset="0" stop-color="#9ff3ff"/><stop offset="1" stop-color="#43d9e8"/></linearGradient></defs></svg>
-      <div class="c"><div><b>${d}</b><span>of ${MAXD} m</span></div></div></div>
-    <div class="htx"><small>Your depth</small><h2>${msg}</h2>
-      <div class="leg"><span><i style="background:var(--cyan)"></i>${totalM(p)}/${ALLQ.length} mastered</span><span><i style="background:var(--gold)"></i>Today ${tn}/${GOAL} answers</span></div></div>
-  </div>
-  <div class="chips">
-    <button class="chip g" data-go="quiz" data-arg="mistakes" ${mk?"":"disabled"}>🎯 Fix mistakes ${mk?`<span class="n">${mk}</span>`:""}</button>
-    <button class="chip g" data-go="quiz" data-arg="random">🎲 Quick 10</button>
-    <button class="chip g" data-go="sheet">📋 Cheat sheet</button>
-  </div>
-  <div class="map" style="height:${H}px">
-    <svg class="path" style="height:${H}px" viewBox="0 0 100 ${H}" preserveAspectRatio="none">
-      <path d="${dpath}" stroke="rgba(243,228,184,.55)" stroke-width="5" stroke-dasharray="9 7"/>
-      <path d="${dpath}" stroke="url(#pg)" stroke-width="5" pathLength="100" stroke-dasharray="${pct*100} 100"/>
-      <defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9ff3ff"/><stop offset="1" stop-color="#43d9e8"/></linearGradient></defs></svg>
-    ${showDiver?`<div class="diver" style="left:${dX}%;top:${dY}px">🤿</div>`:""}
-    ${stops}
-    <button class="plate g press" data-tab="exam" style="top:${plateY}px"><div class="disc">🏁</div><b>Bottom plate · ${MAXD} m</b><span>The mock exam · ${EXAM_N} questions · pass at 75%</span></button>
-  </div>
+  <div class="dp g"><div class="dph"><b>Dive path</b><span>${MAXD} m · ${CH.length} stops</span></div>
+  <ol class="dpl" style="--fill:calc((100% - 60px) * ${(doneUpTo/CH.length).toFixed(3)})">${rows}
+    <li><button class="dr dexam" data-tab="exam"><span class="dd">🏁</span><span class="dt"><small>Bottom plate · ${MAXD} m</small><b>Mock exam</b><span class="ds">${EXAM_N} questions · pass at 75%</span></span><span class="dx">›</span></button></li></ol></div>
   <p class="note">Unofficial study companion built from ${CUR.src}. Not affiliated with or endorsed by AIDA International. The official manual and your instructor are the reference.</p>`;
 }
 function courseBar(p){return `<div class="crs g">${Object.values(CRS).map(c=>`<button class="${p.course===c.k?"on":""}" data-act="setcourse" data-arg="${c.k}"><span class="ce">${c.icon}</span><span class="ct"><b>${c.name}</b><small>${c.maxd} m · ${c.CH.length} stops</small></span></button>`).join("")}</div>`;}

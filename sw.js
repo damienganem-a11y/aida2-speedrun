@@ -1,5 +1,5 @@
 // Network-first, cache fallback: always fresh when online, works offline.
-const C = "aida-v9";
+const C = "aida-v10";
 const FILES = ["./", "index.html", "data.js", "course.js", "data3.js", "course3.js", "figs.js", "figs2.js", "pod.js", "imgs.js", "manifest.json", "icon-192.png", "icon-512.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(C).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
