@@ -1,7 +1,7 @@
 {
   "name": "Ducky Dive",
   "short_name": "Ducky Dive",
-  "description": "AIDA2 & AIDA3 freediver theory trainer: lessons, quizzes, mock exam, numbers blitz.",
+  "description": "Freediving theory trainer (AIDA2 & AIDA3): lessons, quizzes, mock exam, numbers blitz.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
