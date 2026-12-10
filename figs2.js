@@ -210,7 +210,7 @@ def("warnsigns","Spot a diver in trouble","Hypoxia builds gradually: an attentiv
   let s="";t.forEach(([e,a,b],i)=>{const x=4+(i%2)*168, y=4+Math.floor(i/2)*72;s+=R(x,y,164,66,{f:C.re+"14",st:C.re+"aa",r:14})+T(x+12,y+38,e,{s:22,raw:1})+T(x+46,y+29,a,{s:11.5,w:800})+T(x+46,y+45,b,{s:10,f:C.mu});});
   s+=T(170,230,"Anything unusual in a buddy you know well? Trust your gut.",{a:"middle",s:10.5,w:700,f:C.ye});
   return s;});
-def("squeezeflow","Suspected lung squeeze: what to do","A serious injury. Never treat it like a pulled muscle.",312,()=>{
+def("squeezeflow","Suspected lung squeeze: what to do","A serious injury, never treat it like a pulled muscle. Signs after surfacing: chest tightness, wheezing, lasting breathlessness, cough, pink foamy fluid. Back in the water: at least 1 week, and only with medical clearance.",312,()=>{
   let s=R(4,4,332,62,{f:C.or+"18",st:C.or,r:14})+T(16,24,"SIGNS AFTER SURFACING",{s:10,w:800,f:C.or})+TL(16,42,["Chest tightness that stays · wheezing · breathless","Cough · pink, foamy fluid · lasting fatigue"],{s:11,w:600});
   s+=L(170,66,170,80,{st:C.mu,ar:"w"});
   const steps=[["1","Stop diving now","including buddying, no pulling ropes or carrying weights"],["2","Gentle cough only","spit into your palm, look for blood or pink foam"],["3","Calm, shallow breaths","tell your buddy, move slowly"],["4","Oxygen if available","it helps the lungs exchange gas"],["5","See a doctor","every time"]];
