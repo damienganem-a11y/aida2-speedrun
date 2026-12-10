@@ -570,6 +570,44 @@ body{color:var(--ink)}
 .ifig,.expl2 .ifig,.body .ifig{background:linear-gradient(165deg,#23456f,#172f52)}
 .podbar{background:linear-gradient(165deg,rgba(35,69,111,.94),rgba(23,47,82,.94))}
 .tsug{background:linear-gradient(150deg,rgba(255,236,170,.85),rgba(255,255,255,.6))!important}
+
+/* v24: header level chip, emoji tabs, inline figures */
+.status .rank{flex:1;min-width:0}.status .rank small,.status .rank b{max-width:none}
+.lvl{flex:none;display:flex;align-items:center;gap:8px;padding:6px 10px 6px 6px;border-radius:18px;border:0;cursor:pointer;color:var(--ink);font:inherit;text-align:left}
+.lvl .li{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:19px;background:rgba(31,176,207,.13)}
+.lvl .lt small{display:block;font-size:11px;font-weight:700;color:var(--ice);text-transform:uppercase;letter-spacing:.6px}
+.lvl .lt b{display:block;font-size:15px;font-weight:800;letter-spacing:-.2px;white-space:nowrap}
+.lvl .lc{color:var(--mute);font-size:20px;margin-left:2px}
+.gpills span.s{background:rgba(255,107,90,.13);color:#c2410c}
+.tab .te{font-size:23px;line-height:24px;height:24px;display:grid;place-items:center;filter:saturate(.9)}
+.tab:not(.on) .te,.tab:not(.on) img.ti{opacity:.85;transform:scale(.92)}
+.tab .tav .av{width:24px!important;height:24px!important;font-size:12px!important;box-shadow:none}
+.pts li.figli{padding:0;background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.pts li.figli::before{display:none}
+.pts li.figli>.fig{margin:0}
+
+/* v24b: readability */
+html .body{font-size:calc(16.5px*var(--rs,1))}
+html .expl2 p{font-size:calc(15.5px*var(--rs,1))}
+html .tldr{font-size:calc(16.5px*var(--rs,1))}
+html .trap{font-size:calc(15.5px*var(--rs,1))}
+html .pts li{font-size:calc(16px*var(--rs,1))}
+.nm{font-weight:700;color:#0d7d99;white-space:nowrap}
+.trap .nm{color:#b3261e}
+.expl2 p b{color:var(--navy,#13294b);font-weight:700}
+.ltop .hr{display:flex;align-items:center;gap:8px}
+.aa{flex:none;height:34px;min-width:44px;padding:0 9px;border-radius:12px;border:0;display:flex;align-items:baseline;justify-content:center;gap:1px;cursor:pointer;color:var(--ink);font-family:inherit;font-weight:800}
+.aa span:first-child{font-size:12px}.aa span:last-child{font-size:17px}
+.fh .aa{margin-left:8px}
+.zoom{background:radial-gradient(700px 500px at 0% 0%,#e4fbf4,transparent 60%),radial-gradient(700px 600px at 100% 100%,#e3ecff,transparent 60%),linear-gradient(160deg,#eefaf8,#e6f2fb);--ink:#13294b;--mute:#3d5878;--dim:#6b7f99;--ice:#1189a8;--cyan:#1fb0cf;color:#13294b}
+.zoom figcaption{color:#3d5878}
+.zoom figcaption b{color:#13294b}
+.zoom .zx{background:rgba(255,255,255,.85);color:#13294b;box-shadow:0 6px 16px -8px rgba(19,41,75,.4)}
+.zoom .zh{color:#6b7f99}
+.zoom .zimg{border-radius:18px;box-shadow:0 12px 30px -12px rgba(19,41,75,.25)}
+.zl{display:flex;align-items:center;gap:10px;margin:16px auto 0;max-width:900px;width:100%;justify-content:center;min-height:52px;border-radius:18px;border:0;cursor:pointer;font:800 16px Inter,system-ui,sans-serif;color:#3a2600;background:linear-gradient(180deg,#ffe08a,#ffc93c);box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 10px 22px -12px rgba(168,108,0,.6)}
+.zl .zli{font-size:18px}
+.zl.on{background:linear-gradient(180deg,#ffffff,#e9f3fb);color:#13294b}
 </style>
 <canvas id="fx"></canvas>
 <div id="app"></div>
@@ -580,7 +618,7 @@ body{color:var(--ink)}
 <script src="data3.js"></script>
 <script src="course3.js"></script>
 <script src="figs.js"></script>
-<script src="figs2.js"></script><script src="imgs.js"></script><script src="pod.js"></script><script src="train.js"></script>
+<script src="figs2.js"></script><script src="imgs.js"></script><script src="desc.js"></script><script src="pod.js"></script><script src="train.js"></script>
 <script>
 {
 "use strict";
@@ -692,7 +730,7 @@ function render(){
   const V={dive,who,lesson,quiz,results,exam,blitz,sheet,meView,modes,part,courses,pods,train:()=>Train.home(),tsetup:a=>Train.setup(a),trun:()=>Train.runView(),tdone:()=>Train.doneView()}[view.name]||dive;
   const focus=["lesson","quiz","sheet","who","part","modes","courses","pods","tsetup","trun","tdone"].includes(view.name)||(view.name==="exam"&&E&&!E.done)||(view.name==="blitz"&&B&&!B.done)||!p;
   $("#app").innerHTML=V(view.arg)+(focus?"":tabs());document.body.classList.toggle("notabs",!!focus);
-  bind();
+  bind();if(["lesson","part","sheet"].includes(view.name))hlNums($("#app"));
   if(view.name==="dive"&&!scrolled){ scrolled=true; const c=$(".dr.cur"); if(c&&totalM(p)>0) setTimeout(()=>c.scrollIntoView({block:"center",behavior:"smooth"}),350); }
 }
 const I={
@@ -701,9 +739,10 @@ const I={
  blitz:'<svg class="i" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>',
  train:'<svg class="i" viewBox="0 0 24 24"><path d="M12 4v7"/><path d="M12 11c-1.5 1-3 1-4-1-1.5-3-3.5-3-4.5 0-1 3 0 8 3 9.5 2 1 4 0 4.5-2.5"/><path d="M12 11c1.5 1 3 1 4-1 1.5-3 3.5-3 4.5 0 1 3 0 8-3 9.5-2 1-4 0-4.5-2.5"/></svg>',
  me:'<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>'};
+const TI=k=>k==="dive"?I.dive:k==="me"?`<span class="te tav">${av(me(),26)}</span>`:`<span class="te" aria-hidden="true">${{train:"🫁",exam:"🎓",blitz:"⚡"}[k]}</span>`;
 function tabs(){const cur={dive:"dive",train:"train",exam:"exam",blitz:"blitz",meView:"me",who:"me",results:view.arg&&view.arg.mode==="exam"?"exam":"dive"}[view.name]||"dive";
   const nb=Object.keys(me().badges).length;
-  return `<nav class="tabs g">${[["dive","Dive"],["train","Train"],["exam","Exam"],["blitz","Blitz"],["me","Me"]].map(([k,l])=>`<button class="tab ${cur===k?"on":""}" data-tab="${k}">${I[k]}${l}${k==="dive"&&mistakes(me()).length?'<span class="dot"></span>':""}</button>`).join("")}</nav>`;}
+  return `<nav class="tabs g">${[["dive","Dive"],["train","Train"],["exam","Exam"],["blitz","Blitz"],["me","Me"]].map(([k,l])=>`<button class="tab ${cur===k?"on":""}" data-tab="${k}">${TI(k)}${l}${k==="dive"&&mistakes(me()).length?'<span class="dot"></span>':""}</button>`).join("")}</nav>`;}
 /* ---------- challenge links ---------- */
 function readChal(){const m=location.hash.match(/c=([^&]+)/);if(!m)return null;try{const o=JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/-/g,"+").replace(/_/g,"/")))));if(o&&o.seed&&o.t)return o;}catch(e){}return null;}
 function chalURL(o){return location.href.split("#")[0]+"#c="+btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");}
@@ -733,8 +772,8 @@ function dive(){
   ${CHAL?`<div class="g banner"><b>🏁 ${esc(CHAL.n)}</b> scored <b>${CHAL.s}/${CHAL.t}</b> and challenged you to the same ${(CRS[CHAL.k]||CRS.aida2).name} mock exam.<div class="row" style="margin-top:12px"><button class="btn" style="min-height:48px" data-act="takechal">Accept</button><button class="btn gl" style="min-height:48px" data-act="dropchal">Later</button></div></div>`:""}
   <div class="brand"><img src="icon-192.png" alt=""><span class="wm">Ducky Dive</span><button class="who" data-tab="me" aria-label="Profile">${av(p,40)}</button></div>
   <div class="status">
-    <button class="who" data-tab="me"><div class="rank"><small>${rk.e} ${rk.name}</small><b>Hi ${esc(p.name)} 👋</b><div class="xpbar"><i style="width:${rk.pct*100}%"></i></div></div></button>
-    <div class="pill g st" title="Day streak">🔥 ${st}</div><div class="pill g xp" title="XP">⚡ ${p.xp}</div>
+    <div class="rank"><small>${rk.e} ${rk.name} · ${p.xp} XP</small><b>Hi ${esc(p.name)} 👋</b><div class="xpbar"><i style="width:${rk.pct*100}%"></i></div></div>
+    <button class="lvl g press" data-go="modes" aria-label="Change level"><span class="li">${MODES[p.mode][0]}</span><span class="lt"><small>Level</small><b>${MODES[p.mode][1]}</b></span><span class="lc">›</span></button>
   </div>
   ${courseBar(p)}
   <div class="gauge g">
@@ -747,14 +786,13 @@ function dive(){
       <div class="gc"><div><b>${d}<small>m</small></b><span>of ${MAXD} m</span></div></div><img class="duck" src="img/duck.webp" alt="" style="left:${(ex/2).toFixed(1)}%;top:${(ey/2).toFixed(1)}%"></div>
     <div class="gl">Your depth</div>
     <div class="gm">${msg}</div>
-    <div class="gpills"><span>${totalM(p)}/${ALLQ.length} mastered</span><span class="t">Today ${tn}/${GOAL}</span></div>
+    <div class="gpills"><span>${totalM(p)}/${ALLQ.length} mastered</span><span class="t">Today ${tn}/${GOAL}</span><span class="s">🔥 ${st} day${st===1?"":"s"}</span></div>
   </div>
   <div class="qgrid">
     <button class="qb g press" data-go="quiz" data-arg="random">${QI.quick}Quick 10</button>
     <button class="qb g press" data-go="quiz" data-arg="mistakes" ${mk?"":"disabled"}>${QI.fix}Fix mistakes${mk?`<span class="n">${mk}</span>`:""}</button>
     <button class="qb g press" data-go="sheet">${QI.sheet}Cheat sheet</button>
   </div>
-  ${modeBar(p)}
   <div class="dp g"><div class="dph"><b>Dive path</b><span>${MAXD} m · ${CH.length} stops</span></div>
   <ol class="dpl" style="--fill:calc((100% - 60px) * ${(doneUpTo/CH.length).toFixed(3)})">${rows}
     <li><button class="dr dexam" data-tab="exam"><span class="dd">🏁</span><span class="dt"><small>Bottom plate · ${MAXD} m</small><b>Mock exam</b><span class="ds">${EXAM_N} questions · pass at 75%</span></span><span class="dx">›</span></button></li></ol></div>
@@ -776,7 +814,7 @@ function modes(a){const p=me(), first=a&&a.first;
   ${Object.entries(MODES).map(([k,m])=>`<button class="mcard g press ${p.mode===k?"on":""}" data-act="setmode" data-arg="${k}"><div class="top"><span class="e">${m[0]}</span><b>${m[1]}</b><span class="tag">${p.mode===k&&!first?"Current":m[3]}</span></div><p>${m[2]}</p><ul>${m[4].map(x=>`<li>${x}</li>`).join("")}</ul></button>`).join("")}`;}
 /* ---------- PART (Full course) ---------- */
 function part(arg){const [cid,ks]=String(arg).split(":"), k=+ks, c=CH.find(x=>x.id===cid), P=COURSE[cid], pt=P[k], p=me(), done=p.parts[cid+":"+k];
-  return `<div class="fh"><button class="x g" data-go="lesson" data-arg="${cid}" aria-label="Back">‹</button><div class="prog"><i style="width:${(k+1)/P.length*100}%"></i></div><span class="meta">Part ${k+1}/${P.length}</span></div>
+  return `<div class="fh"><button class="x g" data-go="lesson" data-arg="${cid}" aria-label="Back">‹</button><div class="prog"><i style="width:${(k+1)/P.length*100}%"></i></div><span class="meta">Part ${k+1}/${P.length}</span>${AA}</div>
   <div class="cat">${c.icon} ${esc(c.title)}</div><h1 class="h1" style="font-size:30px;margin-bottom:16px">${esc(pt.t)}</h1>
   <div class="body g">${pt.body}${figsFor(cid,k)}</div>
   <div class="endcta"><div><button class="btn y stack2" data-go="quiz" data-arg="pt:${cid}:${k}"><span>${done?"Redo":"Mini-quiz"} · ${pt.q.length} question${pt.q.length>1?"s":""}</span><small>${done?`best ${done}% · `:""}75% to complete the part</small></button></div></div>`;}
@@ -802,19 +840,42 @@ const figHTML=id=>{const fi=(window.IFIGS||{})[id];if(fi)return `<figure class="
   return `<figure class="fig g" data-fig="${id}" role="button" aria-label="Enlarge diagram: ${esc(f.t)}"><span class="zi">⤢</span>${f.s}<figcaption><b>${esc(f.t)}</b>${esc(f.c)}</figcaption></figure>`;};
 const figsFor=(cid,k)=>figIds(cid,k).map(figHTML).join("");
 function zoomFig(id){const f=(window.FIGS||{})[id];if(!f)return;const d=document.createElement("div");d.className="zoom";
-  const im=(window.FIGIMG||{})[id];d.innerHTML=`<button class="zx" aria-label="Close">✕</button>${im?`<img class="zimg" src="img/${id}.webp" alt="${esc(f.t)}">`:f.s}<figcaption><b>${esc(f.t)}</b>${esc(f.c)}</figcaption><p class="zh">Tip: turn your phone sideways or pinch to zoom.</p>`;
-  d.onclick=e=>{if(e.target===d||e.target.classList.contains("zx")){d.remove();}};document.body.appendChild(d);haptic(8);}
+  const im=(window.FIGIMG||{})[id];d.innerHTML=`<button class="zx" aria-label="Close">✕</button>${im?`<img class="zimg" src="img/${id}.webp" alt="${esc(f.t)}">`:f.s}<figcaption><b>${esc(f.t)}</b>${esc(f.c)}</figcaption>${(window.FIGDESC||{})[id]&&"speechSynthesis" in window?`<button class="zl press" data-say="${id}"><span class="zli">🔊</span><span>Listen to this diagram</span></button>`:""}<p class="zh">Tip: turn your phone sideways or pinch to zoom.</p>`;
+  d.onclick=e=>{if(e.target===d||e.target.closest(".zx")){sayStop();d.remove();return;}const b=e.target.closest("[data-say]");if(b)sayFig(b.dataset.say,b);};document.body.appendChild(d);haptic(8);}
+const SAY={on:false,resume:false,btn:null};
+function sayUI(on){if(!SAY.btn)return;SAY.btn.classList.toggle("on",on);SAY.btn.querySelector("span:last-child").textContent=on?"Stop":"Listen to this diagram";SAY.btn.querySelector(".zli").textContent=on?"■":"🔊";}
+function sayStop(){try{speechSynthesis.cancel();}catch(e){}if(SAY.on){SAY.on=false;sayUI(false);if(SAY.resume){SAY.resume=false;AU().play().catch(()=>{});}}}
+function sayFig(id,btn){if(SAY.on){sayStop();return;}const t=(window.FIGDESC||{})[id];if(!t)return;
+  const a=AU();SAY.resume=!!(PO.id&&!a.paused);if(SAY.resume)a.pause();
+  const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.98;
+  try{const vs=speechSynthesis.getVoices().filter(v=>/^en[-_]/i.test(v.lang));const pick=vs.find(v=>/Samantha|Ava|Allison|Google US English|Premium|Enhanced/i.test(v.name))||vs.find(v=>/en[-_]US/i.test(v.lang))||vs[0];if(pick)u.voice=pick;}catch(e){}
+  u.onend=u.onerror=()=>{if(SAY.btn===btn)sayStop();};
+  SAY.on=true;SAY.btn=btn;sayUI(true);speechSynthesis.cancel();speechSynthesis.speak(u);haptic(8);}
+function boldSum(x){let h=esc(x.sum);const T=[...new Set([...(x.body||"").matchAll(/<b>(.*?)<\/b>/g)].map(m=>m[1].replace(/<[^>]+>/g,"").replace(/[:.,;]+$/,"").trim()).filter(t=>t.length>=3&&t.length<=30))].sort((a,b)=>b.length-a.length);
+  let n=0;for(const t of T){if(n>=4)break;const e=esc(t).replace(/[.*+?^${}()|[\]\\]/g,"\\$&");const re=new RegExp(`(^|[^\\w>])(${e})(?![\\w<])`,"i");
+    const parts=h.split(/(<b>.*?<\/b>)/);let done=false;h=parts.map(p=>{if(done||p.startsWith("<b>"))return p;const r=p.replace(re,(m,a,b)=>{done=true;return a+"<b>"+b+"</b>";});return r;}).join("");if(done)n++;}
+  return h;}
+/* number highlight: wrap values with units in reading text */
+const NUMRE=/(\d+(?:[.,]\d+)?(?:\s?[–-]\s?\d+(?:[.,]\d+)?)?\s?(?:%|×|x(?=\s)|m(?![A-Za-z])|kg\b|L\b|l\b|bar\b|s\b|sec\b|min\b|mm\b|cm\b|h\b|ml\b|°C)|\b\d{1,2}:\d{2}\b|≈\s?\d+(?:[.,]\d+)?\s?%?)/g;
+function hlNums(root){if(!root)return;root.querySelectorAll(".body,.expl2 p,.pts li:not(.figli),.tldr,.trap").forEach(el=>{
+  const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest(".nm,small,figure,button,svg")?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});const L=[];while(w.nextNode())L.push(w.currentNode);
+  L.forEach(t=>{if(!NUMRE.test(t.nodeValue)){NUMRE.lastIndex=0;return;}NUMRE.lastIndex=0;const f=document.createElement("span");f.innerHTML=esc(t.nodeValue).replace(NUMRE,'<span class="nm">$1</span>');t.replaceWith(...f.childNodes);});});}
+/* reading text size */
+const FS=[1,1.12,1.25];let fsI=+(localStorage.getItem("dd.fs")||0)||0;
+function applyFS(){document.documentElement.style.setProperty("--rs",FS[fsI]);}
+applyFS();
+const AA=`<button class="aa g" data-act="fs" aria-label="Text size"><span>A</span><span>A</span></button>`;
 /* ---------- LESSON ---------- */
 function lesson(id){
   const c=CH.find(x=>x.id===id)||CH[0], i=CH.indexOf(c), p0=me(), v=chPct(p0,c), s=stars(v), P=COURSE[c.id]||[];
-  const head=`<div class="ltop"><button class="x g" data-tab="dive" aria-label="Back">‹</button><span class="t">${MODES[p0.mode][0]} ${MODES[p0.mode][1]} · Stop ${i+1} of ${CH.length}</span><span class="stars" style="font-size:16px">${[0,1,2].map(k=>`<span class="${k<s?"on":"off"}">★</span>`).join("")}</span></div>
+  const head=`<div class="ltop"><button class="x g" data-tab="dive" aria-label="Back">‹</button><span class="t">${MODES[p0.mode][0]} ${MODES[p0.mode][1]} · Stop ${i+1} of ${CH.length}</span><span class="hr">${AA}<span class="stars" style="font-size:16px">${[0,1,2].map(k=>`<span class="${k<s?"on":"off"}">★</span>`).join("")}</span></span></div>
   <div class="lic">${c.icon}</div><h1 class="h1">${esc(c.title)}</h1>`;
   const nums=`<h2 class="sec">Numbers to know</h2><div class="nums">${c.numbers.map(n=>`<div class="num g"><b>${esc(n[0])}</b><span>${esc(n[1])}</span></div>`).join("")}</div>`;
   const traps=`<h2 class="sec">Exam traps</h2>${c.traps.map(t=>`<div class="trap g"><small>⚠ TRAP</small>${esc(t)}</div>`).join("")}`;
   const lis=listenCard(c,i);
   const quizBtn=`<div class="endcta"><div><button class="btn y stack2" data-go="quiz" data-arg="ch:${c.id}"><span>Dive in · ${c.qs.length} questions</span><small>up to +${c.qs.length*10} XP</small></button></div></div>`;
   if(p0.mode==="standard"&&P.length) return head+`<div class="tldr g"><small>TL;DR</small>${esc(c.tldr)}</div>${lis}
-    <h2 class="sec">Explained</h2>${P.map((x,k)=>`<div class="expl2 g"><b class="t">${k+1}. ${esc(x.t)}</b><p>${esc(x.sum)}</p>${figsFor(c.id,k)}</div>`).join("")}${nums}<h2 class="sec">Must-know checklist</h2><ul class="pts">${c.points.map(x=>`<li class="g">${x}</li>`).join("")}</ul>${traps}${quizBtn}`;
+    <h2 class="sec">Explained</h2>${P.map((x,k)=>`<div class="expl2 g"><b class="t">${k+1}. ${esc(x.t)}</b><p>${boldSum(x)}</p>${figsFor(c.id,k)}</div>`).join("")}${nums}<h2 class="sec">Must-know checklist</h2><ul class="pts">${c.points.map(x=>`<li class="g">${x}</li>`).join("")}</ul>${traps}${quizBtn}`;
   if(p0.mode==="full"&&P.length){const nd=partsDone(p0,c), nx=P.findIndex((x,k)=>!p0.parts[c.id+":"+k]);
     return head+`<div class="tldr g"><small>IN THIS CHAPTER</small>${esc(c.tldr)}</div>${lis}
     <h2 class="sec">Your path · ${nd}/${P.length} parts</h2>
@@ -822,18 +883,25 @@ function lesson(id){
     <button class="step g press final" data-go="quiz" data-arg="ch:${c.id}"><span class="n">🏁</span><span class="tx"><b>Chapter test</b><span>All ${c.qs.length} questions · ${v}% mastered</span></span><span style="color:var(--mute);font-size:22px">›</span></button></div>
     ${nums}${traps}
     <div class="endcta"><div>${nx>=0?`<button class="btn y stack2" data-go="part" data-arg="${c.id}:${nx}"><span>${nd?"Continue":"Start"} · Part ${nx+1} of ${P.length}</span><small>${esc(P[nx].t)}</small></button>`:`<button class="btn y stack2" data-go="quiz" data-arg="ch:${c.id}"><span>Chapter test · ${c.qs.length} questions</span><small>all parts done 📚</small></button>`}</div></div>`;}
-  return `<div class="ltop"><button class="x g" data-tab="dive" aria-label="Back">‹</button><span class="t">Stop ${i+1} of ${CH.length} · ${esc(c.src)}</span><span class="stars" style="font-size:16px">${[0,1,2].map(k=>`<span class="${k<s?"on":"off"}">★</span>`).join("")}</span></div>
+  return `<div class="ltop"><button class="x g" data-tab="dive" aria-label="Back">‹</button><span class="t">Stop ${i+1} of ${CH.length} · ${esc(c.src)}</span><span class="hr">${AA}<span class="stars" style="font-size:16px">${[0,1,2].map(k=>`<span class="${k<s?"on":"off"}">★</span>`).join("")}</span></span></div>
   <div class="lic">${c.icon}</div><h1 class="h1">${esc(c.title)}</h1>
   <div class="tldr g"><small>TL;DR</small>${esc(c.tldr)}</div>${lis}
-  ${heroIds(c.id).length?`<h2 class="sec">Key diagrams</h2>${heroIds(c.id).map(figHTML).join("")}${figIds(c.id).length>heroIds(c.id).length?`<p class="note" style="margin-top:2px">${figIds(c.id).length-heroIds(c.id).length} more diagram${figIds(c.id).length-heroIds(c.id).length>1?"s":""} in the Standard and Full course levels.</p>`:""}`:""}
   <h2 class="sec">Numbers to know</h2>
   <div class="nums">${c.numbers.map(n=>`<div class="num g"><b>${esc(n[0])}</b><span>${esc(n[1])}</span></div>`).join("")}</div>
   <h2 class="sec">Must-know</h2>
-  <ul class="pts">${c.points.map(x=>`<li class="g">${x}</li>`).join("")}</ul>
+  ${(()=>{const H=heroIds(c.id),M=figPlace(c,H),more=figIds(c.id).length-H.length;
+    return `<ul class="pts">${c.points.map((x,i)=>`<li class="g">${x}</li>${(M[i]||[]).map(id=>`<li class="figli">${figHTML(id)}</li>`).join("")}`).join("")}${(M[-1]||[]).map(id=>`<li class="figli">${figHTML(id)}</li>`).join("")}</ul>${more>0?`<p class="note" style="margin-top:10px">${more} more diagram${more>1?"s":""} in the Standard and Full course levels.</p>`:""}`;})()}
   <h2 class="sec">Exam traps</h2>
   ${c.traps.map(t=>`<div class="trap g"><small>⚠ TRAP</small>${esc(t)}</div>`).join("")}
   <div class="endcta"><div><button class="btn y stack2" data-go="quiz" data-arg="ch:${c.id}"><span>Dive in · ${c.qs.length} questions</span><small>up to +${c.qs.length*10} XP</small></button></div></div>`;
 }
+const FIGPIN={aida2:{breath:{holdsim:4,recovery:7}},aida3:{physio:{holdsim:15},lungs:{boylei:9}}};
+function figPlace(c,ids){const SW=new Set("with that this from your when then them they their have more less into only than what will just over each very also some much does about which there here after before being because while where these those dont cant".split(" "));
+ const W=t=>new Set(String(t).toLowerCase().replace(/<[^>]+>/g," ").replace(/[^a-z0-9₂ ]+/g," ").split(/\s+/).filter(w=>w.length>=4&&!SW.has(w)).map(w=>w.replace(/(ing|ed|es|s)$/,"")));
+ const P=c.points.map(W),out={},pin=(FIGPIN[CUR.k]||{})[c.id]||{};
+ ids.forEach(id=>{let best=-1;if(id in pin)best=pin[id];else{const f=(window.IFIGS||{})[id]||(window.FIGS||{})[id];if(!f)return;const fw=W(f.t+" "+f.c);let bs=0;P.forEach((pw,i)=>{let n=0;pw.forEach(w=>{if(fw.has(w))n++;});if(n>bs){bs=n;best=i;}});}
+   (out[best]=out[best]||[]).push(id);});
+ return out;}
 /* ---------- QUIZ ---------- */
 let Q=null;
 function buildSet(arg){const p=me();
@@ -1080,6 +1148,7 @@ async function share(){const url=chalURL({n:me().name,s:E.score,t:E.list.length,
   try{await navigator.clipboard.writeText(text+" "+url);toast("📋 Challenge link copied");}catch(e){toast("Couldn't copy the link here");}}
 function act(a,arg){const p=me();switch(a){
   case "pod":podPlay(arg);break;
+  case "fs":fsI=(fsI+1)%FS.length;try{localStorage.setItem("dd.fs",fsI);}catch(e){}applyFS();toast("Text size: "+["normal","large","extra large"][fsI]);break;
   case "ans":answer(+arg);break;
   case "nextq":nextQ();break;
   case "quitq":{const c=Q&&Q.ch, pt=Q&&Q.part;Q=null;pt?go("part",pt.cid+":"+pt.k):c?go("lesson",c):go("dive");break;}
