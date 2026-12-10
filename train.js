@@ -1,0 +1,201 @@
+// Breath-hold & breathing training module. No course content: reusable as-is in another app.
+// Host calls Train.init(host) once. host = {store()->object (persisted), save(), toast(html), haptic(ms), confetti(), go(view,arg), esc(s)}
+(function(){
+let H=null;
+const S=()=>{const t=H.store();t.pb=t.pb||0;t.pbHist=t.pbHist||[];t.log=t.log||[];t.tro=t.tro||{};t.lvl=t.lvl||{co2:1,o2:1};if(t.voice===undefined)t.voice=true;return t;};
+const fmt=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");};
+const r5=x=>Math.max(5,Math.round(x/5)*5);
+const day=ts=>{const d=new Date(ts);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");};
+const today=()=>day(Date.now());
+const e=s=>H.esc(String(s));
+
+/* ---------- catalogue ---------- */
+// phase: {k:"breathe"|"in"|"out"|"hold"|"empty"|"rest"|"move"|"stretch", d:seconds or 0 = open (tap to end), t:title, s:subtitle}
+const P=(k,d,t,s)=>({k,d,t,s});
+function cyc(n,parts){const a=[];for(let i=0;i<n;i++)parts.forEach(p=>a.push(Object.assign({},p,{c:i+1,n})));return a;}
+const EX={
+ box:{g:"relax",e:"🟦",n:"Box breathing",d:"Inhale 4 · hold 4 · exhale 4 · hold 4. Calms the mind before training or a dive day.",min:5,
+   ph:()=>cyc(18,[P("in",4,"Inhale","through the nose, belly first"),P("hold",4,"Hold","soft, no tension"),P("out",4,"Exhale","slow and passive"),P("empty",4,"Pause","lungs relaxed")]),noApnea:true},
+ calm:{g:"relax",e:"🌊",n:"Calm breathing 1:2",d:"Inhale 4, exhale 8. The long exhale slows the heart: the classic relaxation breathe-up.",min:5,
+   ph:()=>cyc(25,[P("in",4,"Inhale","belly, then ribs"),P("out",8,"Exhale","long, passive, let it go")])},
+ full:{g:"relax",e:"🫁",n:"Full breath practice",d:"Learn the 3-stage full breath: belly, ribs, chest. Short comfortable holds only.",min:4,
+   ph:()=>cyc(6,[P("out",6,"Exhale","passive, a bit more than usual"),P("in",3,"Belly","fill the belly"),P("in",3,"Ribs","expand the sides"),P("in",3,"Chest","top up, shoulders soft"),P("hold",4,"Hold","relax everything"),P("out",8,"Exhale","slow"),P("rest",14,"Breathe normally","")]),noApnea:true},
+ recov:{g:"relax",e:"👌",n:"Recovery breathing drill",d:"Make the post-dive hook breaths automatic: passive exhale, quick full inhale, short hold. 3 sets with normal breathing between.",min:3,
+   ph:()=>{const a=[];for(let s=0;s<3;s++){for(let i=0;i<3;i++)a.push(P("out",2,"Passive exhale","open airways"),P("in",1,"Quick full inhale","“hope”"),P("hold",2,"Brief hold",""));a.push(P("rest",s<2?50:5,s<2?"Breathe normally":"OK sign + smile",s<2?"no extra breaths":"👌"));}return a;},noApnea:true},
+ max:{g:"hold",e:"⏱️",n:"Max test (dry)",d:"Two easy warm-up holds, then your maximum. Sets your PB and builds your tables. Every 2 weeks is enough.",min:12,
+   ph:t=>[P("breathe",120,"Breathe-up","relaxed, normal volume, long exhales"),P("hold",0,"Warm-up hold 1","easy · stop at the first contraction"),P("rest",120,"Recover","recovery breaths, then calm breathing"),P("hold",0,"Warm-up hold 2","a little longer, still easy"),P("rest",150,"Breathe-up","longer rest before the max"),P("hold",0,"MAX","relax, observe, stop while you still feel in control")],max:true},
+ co2:{g:"hold",e:"🟡",n:"CO₂ table",d:"Same hold every round, rest shrinks by 15 s. Builds tolerance to the urge to breathe. No low O₂.",min:20,table:true},
+ o2:{g:"hold",e:"🔵",n:"O₂ table",d:"Full 2:00 rest each round, hold grows. Gets you used to longer holds. Never past 80% of your PB.",min:22,table:true},
+ wu:{g:"hold",e:"🌅",n:"Dive-day warm-up",d:"Three progressive holds to wake up the dive response before a pool or sea session.",min:8,
+   ph:t=>[P("breathe",90,"Breathe-up","relaxed, normal volume"),P("hold",r5(t.pb*.3)||30,"Hold 1","easy"),P("rest",90,"Recover",""),P("hold",r5(t.pb*.4)||40,"Hold 2","relax the face and shoulders"),P("rest",120,"Recover",""),P("hold",r5(t.pb*.5)||50,"Hold 3","you're ready")],needPB:false},
+ walk:{g:"hold",e:"🚶",n:"Apnea walk",d:"Hold and walk slowly. Advanced, with a buddy at your side, on soft ground, far from roads, stairs and water.",min:12,buddy:true,
+   ph:t=>cyc(5,[P("breathe",90,"Breathe-up","standing, relaxed"),P("move",0,"Walk on a breath hold","slow steps · stop at strong contractions")])},
+ uddi:{g:"flex",e:"🌀",n:"Uddiyana bandha",d:"Diaphragm flexibility for depth. Empty stomach, seated or standing. Gentle: never force it.",min:4,
+   ph:()=>cyc(5,[P("breathe",12,"Breathe calmly",""),P("out",4,"Exhale fully","relaxed"),P("empty",8,"Pull the belly in & up","fake inhale, glottis closed"),P("in",4,"Release, then inhale","soft"),P("rest",15,"Recover","normal breathing")]),noApnea:true},
+ stretch:{g:"flex",e:"🧘",n:"Rib & chest stretch",d:"Open the ribcage for a fuller breath: side bends and twists, breathing slowly.",min:4,
+   ph:()=>[P("stretch",25,"Side bend left","arms overhead, breathe into the right ribs"),P("stretch",25,"Side bend right","breathe into the left ribs"),P("stretch",25,"Twist left","lengthen the spine"),P("stretch",25,"Twist right",""),P("stretch",30,"Chest opener","hands behind, lift the chest"),P("stretch",30,"Child's pose","breathe into the back"),P("stretch",30,"Side bend left","deeper"),P("stretch",30,"Side bend right","deeper")],noApnea:true}
+};
+const GROUPS=[["relax","Breathe & relax","No breath holds beyond a few seconds. Do them any day."],["hold","Breath-hold training","Dry only, lying down or seated, with someone nearby."],["flex","Flexibility","Diaphragm and ribcage. Great on rest days."]];
+const LV=8;
+function table(kind,t){const pb=t.pb,l=Math.min(LV,Math.max(1,t.lvl[kind]||1)),a=[P("breathe",120,"Breathe-up","relaxed, normal volume, long exhales")];
+  if(kind==="co2"){const h=r5(pb*Math.min(.6,.45+.02*(l-1)));const rests=[105,90,75,60,45,30,15];for(let i=0;i<8;i++){a.push(Object.assign(P("hold",h,"Hold "+(i+1)+"/8","same hold, relax into it"),{c:i+1,n:8}));if(i<7)a.push(P("breathe",rests[i],"Breathe","recovery breaths, then calm"));}}
+  else{const top=Math.min(.8,.62+.025*(l-1)),lo=.4;for(let i=0;i<8;i++){a.push(Object.assign(P("hold",r5(pb*(lo+(top-lo)*i/7)),"Hold "+(i+1)+"/8","a little longer each round"),{c:i+1,n:8}));if(i<7)a.push(P("breathe",120,"Breathe","full recovery"));}}
+  a.push(P("rest",30,"Recovery breathing","you're done · stay lying down a moment"));return a;}
+function phasesOf(id){const t=S(),x=EX[id];return x.table?table(id,t):x.ph(t);}
+const totalOf=ph=>ph.reduce((s,p)=>s+(p.d||0),0);
+
+/* ---------- stats ---------- */
+function weekStart(){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.getTime();}
+function monthStart(){const d=new Date();return new Date(d.getFullYear(),d.getMonth(),1).getTime();}
+const holdSum=(from)=>S().log.filter(x=>x.t>=from).reduce((a,x)=>a+(x.hold||0),0);
+function streak(){const ds=new Set(S().log.map(x=>day(x.t)));let n=0;const d=new Date();if(!ds.has(day(d.getTime())))d.setDate(d.getDate()-1);while(ds.has(day(d.getTime()))){n++;d.setDate(d.getDate()-1);}return n;}
+function bestStreak(){const ds=[...new Set(S().log.map(x=>day(x.t)))].sort();let b=0,c=0,prev=null;ds.forEach(s=>{const t=new Date(s+"T12:00").getTime();c=prev&&t-prev<36*3600e3?c+1:1;b=Math.max(b,c);prev=t;});return b;}
+const count=k=>S().log.filter(x=>x.k===k&&x.full!==false).length;
+const tableToday=()=>S().log.some(x=>(x.k==="co2"||x.k==="o2"||x.k==="max")&&day(x.t)===today());
+
+/* ---------- trophies ---------- */
+const TRO=[
+ ["t_first","First table","Finish your first CO₂ or O₂ table"],
+ ["t_pb","New PB","Beat your personal best"],
+ ["t_sta2","2-minute club","Static PB of 2:00"],
+ ["t_sta3","3-minute club","Static PB of 3:00"],
+ ["t_sta4","4-minute club","Static PB of 4:00"],
+ ["t_sta5","5:00 legend","Static PB of 5:00"],
+ ["t_co2","CO₂ tamer","Finish 5 CO₂ tables"],
+ ["t_o2","Cool under low O₂","Finish 5 O₂ tables"],
+ ["t_s3","3 days in a row","Train 3 days in a row"],
+ ["t_s7","Week of breath","Train 7 days in a row"],
+ ["t_s30","Month of breath","Train 30 days in a row"],
+ ["t_wk3","Consistent","3 sessions in one week"],
+ ["t_10m","10 minutes under","10 min of breath holds in a week"],
+ ["t_60m","Hour of silence","60 min of breath holds in a month"],
+ ["t_zen","Zen master","10 breathing or flexibility sessions"],
+ ["t_surf","Contraction surfer","Stay relaxed 30 s after the first contraction"]];
+const TROI={};TRO.forEach((x,i)=>TROI[x[0]]=i);
+function check(extra){const t=S(),got=[];const give=id=>{if(!t.tro[id]){t.tro[id]=Date.now();got.push(id);}};
+  if(count("co2")+count("o2")>=1)give("t_first");
+  [[120,"t_sta2"],[180,"t_sta3"],[240,"t_sta4"],[300,"t_sta5"]].forEach(([s,id])=>{if(t.pb>=s)give(id);});
+  if(count("co2")>=5)give("t_co2");if(count("o2")>=5)give("t_o2");
+  const st=streak();if(st>=3)give("t_s3");if(st>=7)give("t_s7");if(st>=30)give("t_s30");
+  if(t.log.filter(x=>x.t>=weekStart()).length>=3)give("t_wk3");
+  if(holdSum(weekStart())>=600)give("t_10m");if(holdSum(monthStart())>=3600)give("t_60m");
+  if(t.log.filter(x=>EX[x.k]&&EX[x.k].g!=="hold").length>=10)give("t_zen");
+  (extra||[]).forEach(give);
+  return got;}
+const troImg=id=>`img/tro/${id}.webp`;
+
+/* ---------- plan ---------- */
+function suggest(){const t=S();
+  if(!t.pb)return["max","Start with a max test","It sets your PB and builds your CO₂ and O₂ tables."];
+  const lastMax=Math.max(0,...t.log.filter(x=>x.k==="max").map(x=>x.t));
+  if(tableToday())return[t.log.some(x=>x.k==="stretch"&&day(x.t)===today())?"calm":"stretch","Table done today","One breath-hold session a day is enough. Stretch or relax instead."];
+  if(Date.now()-lastMax>14*864e5)return["max","Time to re-test your max","Every 2 weeks: your tables follow your new PB."];
+  const last=t.log.filter(x=>x.k==="co2"||x.k==="o2").pop();
+  const yest=last&&Date.now()-last.t<30*3600e3&&last.k==="o2";
+  if(yest)return["uddi","Easy day after an O₂ table","Give your body a day: flexibility or relaxation."];
+  const k=count("o2")*2>=count("co2")?"co2":"o2";
+  return[k,k==="co2"?"CO₂ table today":"O₂ table today",k==="co2"?"Beginners progress fastest with CO₂ work.":"Alternate with your CO₂ tables, never on the same day."];}
+
+/* ---------- views ---------- */
+const SAFE=["Dry only. Never practise breath holds in water alone: not in the bath, the pool or the sea.","Lie down or sit somewhere safe. Never standing near hard edges, and never while driving.","No hyperventilation: normal volume, long relaxed exhales.","Stop at any dizziness, tingling or unusual feeling. Blackouts can happen on land too.","Tell someone nearby what you're doing. Apnea walks: only with a buddy at your side."];
+function home(){const t=S(),sg=suggest(),wk=holdSum(weekStart()),mo=holdSum(monthStart()),st=streak(),ns=t.log.filter(x=>x.t>=weekStart()).length,goal=3,ng=Object.keys(t.tro).length;
+  const days=[];for(let i=34;i>=0;i--){const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-i);days.push(d);}
+  const per={};t.log.forEach(x=>{const k=day(x.t);per[k]=(per[k]||0)+(x.hold||0)+1;});
+  const bars=[];const ws=weekStart();for(let i=0;i<7;i++){const a=ws+i*864e5,b=a+864e5;bars.push(t.log.filter(x=>x.t>=a&&x.t<b).reduce((s,x)=>s+(x.hold||0),0));}const bm=Math.max(60,...bars);
+  const C=2*Math.PI*30;
+  return `<div class="ltop" style="margin-bottom:6px"><span class="t" style="font-size:15px">Train your breath</span><button class="tvoice g" data-tact="voice" aria-label="Voice coach">${t.voice?"🔊":"🔇"}</button></div>
+  <h1 class="h1" style="margin-bottom:14px">Breath training</h1>
+  <div class="thero g"><div class="tpb"><small>Static PB</small><b>${t.pb?fmt(t.pb):"–"}</b><span>${t.pbHist.length>1?`from ${fmt(t.pbHist[0][1])} on ${new Date(t.pbHist[0][0]).toLocaleDateString(undefined,{day:"numeric",month:"short"})}`:"dry static"}</span></div>
+    <div class="tring"><svg viewBox="0 0 72 72"><circle cx="36" cy="36" r="30" fill="none" stroke="rgba(15,42,68,.1)" stroke-width="7"/><circle cx="36" cy="36" r="30" fill="none" stroke="var(--cyan)" stroke-width="7" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-Math.min(1,ns/goal))}" transform="rotate(-90 36 36)"/></svg><div><b>${ns}/${goal}</b><span>this week</span></div></div></div>
+  <div class="tstats"><div class="g"><small>🔥 Streak</small><b>${st} day${st===1?"":"s"}</b></div><div class="g"><small>Holds this week</small><b>${fmt(wk)}</b></div><div class="g"><small>This month</small><b>${fmt(mo)}</b></div></div>
+  <button class="tsug g press" data-tact="open" data-arg="${sg[0]}"><span class="e">${EX[sg[0]].e}</span><span class="tx"><small>TODAY</small><b>${sg[1]}</b><span>${sg[2]}</span></span><span class="go2">Go ›</span></button>
+  ${GROUPS.map(([g,n,d])=>`<h2 class="sec">${n}</h2><p class="tgd">${d}</p><div class="tex">${Object.entries(EX).filter(([,x])=>x.g===g).map(([id,x])=>`<button class="tx1 g press" data-tact="open" data-arg="${id}"><span class="e">${x.e}</span><b>${x.n}</b><span>≈ ${x.min} min${x.table&&t.pb?` · level ${t.lvl[id]}`:""}${x.buddy?" · buddy":""}</span></button>`).join("")}</div>`).join("")}
+  <h2 class="sec">This week</h2>
+  <div class="g tweek">${bars.map((v,i)=>`<div class="tb1"><i style="height:${Math.max(3,v/bm*100)}%"></i><span>${"MTWTFSS"[i]}</span></div>`).join("")}</div>
+  <h2 class="sec">Last 5 weeks</h2>
+  <div class="g tcal">${days.map(d=>{const v=per[day(d.getTime())]||0;return `<i class="${v?v>300?"l3":v>90?"l2":"l1":""} ${day(d.getTime())===today()?"td":""}" title="${day(d.getTime())}"></i>`;}).join("")}</div>
+  ${t.pbHist.length>1?pbChart(t.pbHist):""}
+  <h2 class="sec">Trophies · ${ng}/${TRO.length}</h2>
+  <div class="badges">${TRO.map(([id,n,d])=>`<div class="bd g ${t.tro[id]?"":"lock"}"><img class="bimg" src="${troImg(id)}" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'e',textContent:'🏅'}))"><b>${n}</b><span>${d}</span></div>`).join("")}</div>
+  <h2 class="sec">History</h2>
+  ${t.log.length?`<div class="tlog">${t.log.slice(-12).reverse().map(x=>`<div class="g"><span class="e">${(EX[x.k]||{}).e||"•"}</span><span class="tx"><b>${e((EX[x.k]||{}).n||x.k)}${x.full===false?" · stopped early":""}</b><span>${new Date(x.t).toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short"})} · ${fmt(x.dur||0)}${x.hold?` · holds ${fmt(x.hold)}`:""}${x.max?` · best ${fmt(x.max)}`:""}</span></span></div>`).join("")}</div>`:`<p class="tgd">Your sessions will show up here.</p>`}
+  <p class="note">Training is saved on this device. Breath-hold training carries real risks: follow your instructor, never train in water alone.</p>`;}
+function pbChart(h){const w=300,ht=90,mx=Math.max(...h.map(x=>x[1])),mn=Math.min(...h.map(x=>x[1]))*.9,x0=h[0][0],x1=Math.max(h[h.length-1][0],x0+1);
+  const pts=h.map(([t,v])=>[(t-x0)/(x1-x0)*w,ht-(v-mn)/(mx-mn||1)*(ht-16)-6]);
+  return `<h2 class="sec">PB progress</h2><div class="g" style="padding:14px"><svg viewBox="-6 -4 ${w+12} ${ht+8}" style="width:100%;height:auto;display:block"><path d="M${pts.map(p=>p.join(",")).join(" L")}" fill="none" stroke="var(--cyan)" stroke-width="2.5" stroke-linejoin="round"/>${pts.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="#fff" stroke="var(--cyan)" stroke-width="2"/>${i===pts.length-1?`<text x="${p[0]-4}" y="${p[1]-8}" text-anchor="end" font-size="11" font-weight="800" fill="var(--ink)">${fmt(h[i][1])}</text>`:""}`).join("")}</svg></div>`;}
+function setup(id){const t=S(),x=EX[id];
+  if(x.g==="hold"&&!t.safe)return safety(id);
+  if(x.table&&!t.pb)return `${back()}<h1 class="h1">${x.e} ${x.n}</h1><div class="g tcard"><p>Your tables are built from your static PB. Do a max test first.</p><button class="btn y" data-tact="open" data-arg="max">⏱️ Max test</button></div>`;
+  const ph=phasesOf(id),tot=totalOf(ph);
+  const rows=x.table?ph.filter(p=>p.k==="hold").map((p,i)=>{const r=ph[ph.indexOf(p)+1];return `<div class="tr"><span class="tn">${i+1}</span><span class="tb"><i class="hd" style="flex:${p.d}"><em>${fmt(p.d)}</em></i>${r&&r.k==="breathe"?`<i class="rs" style="flex:${r.d}"><em>${fmt(r.d)}</em></i>`:""}</span></div>`;}).join(""):"";
+  const lvl=x.table?`<div class="g tlv"><button class="ibtn gl" data-tact="lvl" data-arg="${id}:-1" ${t.lvl[id]<=1?"disabled":""}>−</button><div><small>Level</small><b>${t.lvl[id]} / ${LV}</b><span>${id==="co2"?"hold "+fmt(ph[1].d)+" · rests 2:00 → 0:15":"holds "+fmt(ph[1].d)+" → "+fmt(ph[ph.length-2].d)+" · rest 2:00"}</span></div><button class="ibtn gl" data-tact="lvl" data-arg="${id}:1" ${t.lvl[id]>=LV?"disabled":""}>+</button></div><p class="tgd">Finish a table without stopping early and it levels up next time. PB ${fmt(t.pb)}.</p>`:"";
+  return `${back()}<div class="lic">${x.e}</div><h1 class="h1">${x.n}</h1><p class="sub" style="margin:6px 0 14px">${x.d}</p>
+  ${lvl}${x.table?`<div class="tlight"><div class="tlegend"><span><i style="background:#f6ad2b"></i>hold</span><span><i style="background:#4C9BFF"></i>breathe</span></div><div class="tbars ttab">${rows}</div></div>`:`<div class="g tcard"><b>${ph.length} steps · ${tot?fmt(tot):"open"}${ph.some(p=>!p.d)?" + your holds":""}</b><ol class="tsteps">${[...new Map(ph.map(p=>[p.t,p])).values()].slice(0,7).map(p=>`<li><b>${e(p.t)}</b>${p.d?` · ${p.d}s`:" · until you stop"}${p.s?`<span>${e(p.s)}</span>`:""}</li>`).join("")}</ol></div>`}
+  ${x.buddy?`<div class="trap g"><small>⚠ BUDDY REQUIRED</small>Someone walks right beside you, ready to catch you. Soft ground only.</div>`:""}
+  ${x.g==="hold"&&tableToday()&&!x.noApnea?`<div class="trap g"><small>⚠ ALREADY DONE TODAY</small>You already did a breath-hold session today. Never do a CO₂ and an O₂ table on the same day.</div>`:""}
+  <div class="endcta"><div><button class="btn y" data-tact="start" data-arg="${id}">▶ Start · ${tot?"≈ "+Math.ceil(tot/60)+" min":"open"}</button></div></div>`;}
+const back=()=>`<div class="ltop"><button class="x g" data-tab="train" aria-label="Back">‹</button><span class="t">Breath training</span></div>`;
+function safety(id){return `${back()}<div class="lic">🛟</div><h1 class="h1">Before your first hold</h1><p class="sub" style="margin:6px 0 14px">Breath-hold training is safe when you respect a few rules. Read them once.</p>
+  <div class="g tcard"><ol class="tsafe">${SAFE.map(s=>`<li>${s}</li>`).join("")}</ol></div>
+  <div class="endcta"><div><button class="btn y" data-tact="agree" data-arg="${id}">I understand · continue</button></div></div>`;}
+
+/* ---------- runner ---------- */
+let R=null,tk=0,wl=null;
+const say=(s)=>{if(!S().voice||!window.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s);u.lang="en-US";u.rate=1;speechSynthesis.speak(u);}catch(err){}};
+let AC=null;const beep=(f,ms)=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;g.gain.value=.08;o.connect(g);g.connect(AC.destination);o.start();g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+ms/1000);o.stop(AC.currentTime+ms/1000);}catch(err){}};
+const COL={breathe:"#14a9c9",in:"#14a9c9",out:"#3cc9e0",hold:"#f6ad2b",empty:"#a98bff",rest:"#1aa86b",move:"#f6ad2b",stretch:"#1aa86b"};
+const isHold=p=>p.k==="hold"||p.k==="move";
+const hUI=p=>R&&isHold(p)&&!EX[R.id].noApnea;
+function start(id){const ph=phasesOf(id);R={id,ph,i:0,t0:performance.now(),off:0,paused:false,holds:[],contr:[],start:Date.now(),early:false,surf:false};
+  try{navigator.wakeLock&&navigator.wakeLock.request("screen").then(w=>wl=w).catch(()=>{});}catch(err){}
+  H.go("trun");enter();}
+function enter(){const p=R.ph[R.i];R.t0=performance.now();R.off=0;R.c1=null;R.cue={};H.haptic(isHold(p)?[60,40,60]:40);beep(isHold(p)?660:440,160);
+  say(p.k==="hold"?(p.d?"Hold":"Hold. Tap breathe when you stop"):p.k==="move"?"Hold and walk":p.k==="in"?"Inhale":p.k==="out"?"Exhale":p.k==="empty"?(R.id==="box"?"Pause":"Hold empty"):p.k==="stretch"?p.t:p.k==="rest"?p.t:"Breathe");}
+const el=()=>(performance.now()-R.t0)/1000+R.off;
+function runView(){if(!R)return home();const x=EX[R.id],p=R.ph[R.i],nx=R.ph[R.i+1],holdsN=R.ph.filter(isHold).length,hi=R.ph.slice(0,R.i+1).filter(isHold).length;
+  return `<div class="fh"><button class="x g" data-tact="quit" aria-label="Stop">✕</button><div class="prog"><i id="tpg" style="width:${R.i/R.ph.length*100}%"></i></div><span class="meta">${x.e} ${holdsN&&!x.noApnea?`hold ${Math.min(hi,holdsN)}/${holdsN}`:`${R.i+1}/${R.ph.length}`}</span></div>
+  <div class="trun"><div class="tcirc" id="tcirc" style="--c:${COL[p.k]}"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="88" fill="none" stroke="rgba(15,42,68,.08)" stroke-width="10"/><circle id="tarc" cx="100" cy="100" r="88" fill="none" stroke="var(--c)" stroke-width="10" stroke-linecap="round" stroke-dasharray="553" stroke-dashoffset="553" transform="rotate(-90 100 100)"/></svg><div class="tin"><small id="tph">${e(p.t)}</small><b id="ttm">${p.d?fmt(p.d):"0:00"}</b><span>${e(p.s||"")}</span></div><div class="tblob" id="tblob"></div></div>
+  <div class="tnext">${nx?`Next: <b>${e(nx.t)}</b>${nx.d?" · "+fmt(nx.d):""}`:"Last step"}</div>
+  <div class="row tctl">${hUI(p)?`<button class="btn gl" data-tact="contr" id="tcb">${R.c1!=null?"Contraction ✓ "+fmt(R.c1):"First contraction"}</button><button class="btn y" data-tact="breath">Breathe</button>`:`<button class="btn gl" data-tact="pause">${R.paused?"▶ Resume":"❚❚ Pause"}</button><button class="btn gl" data-tact="skip">Skip ›</button>`}</div>
+  ${x.g==="hold"?`<p class="tgd" style="text-align:center;margin-top:14px">Stop at any unusual feeling. Recovery breaths after every hold.</p>`:""}</div>`;}
+function tick(){if(!R||!document.getElementById("tcirc")){return;}if(R.paused)return;const p=R.ph[R.i],t=el();
+  const tm=document.getElementById("ttm"),arc=document.getElementById("tarc"),bl=document.getElementById("tblob");
+  if(p.d){const left=p.d-t;tm.textContent=fmt(Math.ceil(left));arc.setAttribute("stroke-dashoffset",553*(1-Math.min(1,t/p.d)));
+    const L=Math.ceil(left);if(p.d>=20&&L===10&&!R.cue[10]){R.cue[10]=1;say("Ten seconds");}if(L<=3&&L>=1&&!R.cue[L]&&p.d>=6){R.cue[L]=1;beep(880,90);}
+    if(left<=0){if(isHold(p)&&!EX[R.id].noApnea)R.holds.push(p.d);if(isHold(p)&&R.c1!=null&&p.d-R.c1>=30)R.surf=true;next();return;}}
+  else{tm.textContent=fmt(t);arc.setAttribute("stroke-dashoffset",553*(1-((t%60)/60)));if(p.k==="hold"||p.k==="move"){const m=Math.floor(t/30);if(m>0&&!R.cue["m"+m]){R.cue["m"+m]=1;beep(520,70);}}}
+  if(bl){const k=p.k,f=p.d?Math.min(1,t/p.d):0;const sc=k==="in"?.55+.45*f:k==="out"?1-.45*f:k==="hold"||k==="move"?1:k==="empty"?.55:.75;bl.style.transform=`scale(${sc.toFixed(3)})`;}}
+function next(){if(R.i+1>=R.ph.length)return finish(!R.early);R.i++;H.go("trun");enter();}
+function finish(full){const t=S(),x=EX[R.id],dur=Math.round((Date.now()-R.start)/1000),hold=x.noApnea?0:Math.round(R.holds.reduce((a,b)=>a+b,0)),mx=R.holds.length?Math.round(Math.max(...R.holds)):0;
+  try{wl&&wl.release();}catch(err){}wl=null;
+  if(!full&&dur<20){R=null;H.go("train");return;}
+  const rec={t:Date.now(),k:R.id,dur,hold,max:x.noApnea?0:mx,full,contr:R.contr.length?Math.round(R.contr[0]):null};t.log.push(rec);if(t.log.length>800)t.log.splice(0,t.log.length-800);
+  const extra=[];let newPB=false;const cand=R.id==="max"?(R.holds[R.holds.length-1]||0):0;
+  if(R.id==="max"&&cand>t.pb&&R.holds.length>=3){newPB=!!t.pb;t.pb=Math.round(cand);t.pbHist.push([Date.now(),t.pb]);if(newPB)extra.push("t_pb");}
+  if(x.table&&full){t.lvl[R.id]=Math.min(LV,(t.lvl[R.id]||1)+1);}
+  if(R.surf)extra.push("t_surf");
+  const got=check(extra);H.save();
+  R={done:true,rec,got,newPB,firstPB:R.id==="max"&&t.pbHist.length===1&&R.holds.length>=3,id:R.id};H.go("tdone");
+  if(got.length||newPB)setTimeout(()=>H.confetti(),200);}
+function doneView(){if(!R||!R.done)return home();const t=S(),x=EX[R.id],r=R.rec;
+  return `<div class="g res"><div style="font-size:48px">${R.newPB||R.firstPB?"🏆":r.full?"🫧":"👍"}</div>
+  <div class="verdict">${R.newPB?"New personal best!":R.firstPB?"PB saved":r.full?"Session complete":"Stopped early: that's fine"}</div>
+  ${R.id==="max"&&r.max?`<div class="big">${fmt(R.newPB||R.firstPB?t.pb:r.max)}</div><p class="sub">${R.newPB||R.firstPB?"Your tables now follow this PB.":"PB stays "+fmt(t.pb)+". Holds vary day to day: totally normal."}</p>`:""}
+  <div class="grid4" style="margin-top:14px"><div class="st g"><small>Time</small><b>${fmt(r.dur)}</b></div><div class="st g"><small>${x.noApnea?"Streak":"Breath holds"}</small><b>${x.noApnea?"🔥 "+streak():fmt(r.hold)}</b></div>${r.contr!=null?`<div class="st g"><small>1st contraction</small><b>${fmt(r.contr)}</b></div>`:""}${x.table&&r.full?`<div class="st g"><small>Next time</small><b>Level ${t.lvl[R.id]}</b></div>`:""}</div>
+  ${R.got.length?`<h2 class="sec" style="text-align:left">New trophies</h2><div class="badges">${R.got.map(id=>{const z=TRO[TROI[id]];return `<div class="bd g"><img class="bimg" src="${troImg(id)}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'e',textContent:'🏅'}))"><b>${z[1]}</b><span>${z[2]}</span></div>`;}).join("")}</div>`:""}
+  <div class="endcta"><div><button class="btn y" data-tab="train">Back to training</button></div></div></div>`;}
+function act(a,arg){const t=S();switch(a){
+  case "open":H.go("tsetup",arg);break;
+  case "agree":t.safe=Date.now();H.save();H.go("tsetup",arg);break;
+  case "lvl":{const [id,d]=arg.split(":");t.lvl[id]=Math.min(LV,Math.max(1,(t.lvl[id]||1)+(+d)));H.save();H.go("tsetup",id);break;}
+  case "voice":t.voice=!t.voice;H.save();H.toast(t.voice?"🔊 Voice coach on":"🔇 Voice coach off");H.go("train");break;
+  case "start":start(arg);break;
+  case "contr":if(R&&R.c1==null){R.c1=el();R.contr.push(R.c1);H.haptic(30);const b=document.getElementById("tcb");if(b)b.textContent="Contraction ✓ "+fmt(R.c1);}break;
+  case "breath":{const p=R.ph[R.i],tt=el();R.holds.push(tt);if(R.c1!=null&&tt-R.c1>=30)R.surf=true;if(p.d&&tt<p.d-1)R.early=true;
+    next();break;}
+  case "pause":if(R.paused){R.t0=performance.now();R.paused=false;}else{R.off=el();R.paused=true;}H.go("trun");break;
+  case "skip":next();break;
+  case "quit":if(R&&!R.done){const p=R.ph[R.i];if(isHold(p))R.holds.push(el());finish(false);}else H.go("train");break;}}
+setInterval(()=>{if(R&&!R.done)tick();},100);
+window.Train={init(h){H=h;},home,setup,runView,doneView,act,trophies:TRO,running:()=>!!(R&&!R.done),stats:()=>({pb:S().pb,streak:streak(),week:holdSum(weekStart())})};
+})();
