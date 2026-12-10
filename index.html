@@ -433,6 +433,9 @@ input.name{background:#fff;border-color:rgba(15,42,68,.15);color:var(--navy)}inp
 .ifig,.expl2 .ifig,.body .ifig{background:linear-gradient(165deg,#174d74,#0d2f4c);border-color:rgba(255,255,255,.18);box-shadow:0 14px 30px -14px rgba(10,45,75,.6)}
 .ifig figcaption b{color:#fff}
 .podbar{background:linear-gradient(165deg,rgba(18,64,98,.95),rgba(10,38,62,.95));border-color:rgba(255,255,255,.18)}
+html,body{overscroll-behavior-x:none}
+.swb{position:fixed;left:0;top:50%;z-index:60;width:44px;height:44px;margin-left:4px;border-radius:50%;display:grid;place-items:center;font-size:26px;font-weight:800;line-height:1;color:var(--navy);background:rgba(255,255,255,.92);box-shadow:0 6px 18px -6px rgba(18,72,110,.5);opacity:0;transform:translate(-30px,-50%);pointer-events:none;transition:background .15s,color .15s}
+.swb.arm{background:var(--cyan);color:#fff}
 /* ----- home: A layout ----- */
 .status .rank b{font-size:18px}
 .status .pill{height:34px;padding:0 12px;font-size:13.5px}
@@ -940,6 +943,28 @@ function podPos(){if(!PO.id)return;const a=AU();PS[PO.id]=Object.assign(PS[PO.id
 })();
 
 /* ---------- events ---------- */
+/* ---------- swipe right = back ---------- */
+function backBtn(){if(document.querySelector(".zoom"))return null;
+  if(view.name==="exam"&&E&&!E.done)return null; if(view.name==="blitz"&&B&&!B.done)return null;
+  const b=document.querySelector("#app .ltop .x, #app .fh .x"); if(b)return b;
+  return view.name!=="dive"&&view.name!=="who"&&me()?"dive":null;}
+(function(){let sx=0,sy=0,dx=0,on=false,lock=0,tgt=null;const app=()=>$("#app"),W=()=>innerWidth;
+  const hint=document.createElement("div");hint.className="swb";hint.textContent="‹";document.body.appendChild(hint);
+  const reset=anim=>{const a=app();a.style.transition=anim?"transform .25s cubic-bezier(.3,1.2,.5,1)":"";a.style.transform="";hint.style.opacity=0;hint.style.transform="translate(-30px,-50%)";};
+  addEventListener("touchstart",e=>{on=false;lock=0;if(e.touches.length!==1)return;const t=e.target;
+    if(t.closest&&t.closest("input,textarea,select,.ifig,.podbar,.zoom,.chips,.toast"))return;
+    tgt=backBtn();if(!tgt)return;sx=e.touches[0].clientX;sy=e.touches[0].clientY;dx=0;on=true;},{passive:true});
+  addEventListener("touchmove",e=>{if(!on)return;const x=e.touches[0].clientX-sx,y=e.touches[0].clientY-sy;
+    if(!lock){if(Math.abs(x)<10&&Math.abs(y)<10)return;lock=(x>0&&Math.abs(x)>Math.abs(y)*1.4)?1:-1;if(lock<0){on=false;return;}app().style.transition="none";}
+    dx=Math.max(0,x);const a=app();a.style.transform=`translateX(${dx*.55}px)`;
+    const k=Math.min(1,dx/(W()*.28));hint.style.opacity=k;hint.style.transform=`translate(${-30+k*46}px,-50%) scale(${.7+.3*k})`;hint.classList.toggle("arm",k>=1);},{passive:true});
+  const end=()=>{if(!on)return;on=false;if(lock!==1)return;
+    if(dx>=W()*.28){haptic(10);const a=app();a.style.transition="transform .18s ease-in,opacity .18s";a.style.transform=`translateX(${W()*.5}px)`;a.style.opacity=".3";
+      setTimeout(()=>{a.style.transition="";a.style.transform="";a.style.opacity="";hint.style.opacity=0;
+        if(typeof tgt==="string")go(tgt);else tgt&&tgt.click();},170);}
+    else reset(true);};
+  addEventListener("touchend",end,{passive:true});addEventListener("touchcancel",()=>{if(on){on=false;reset(true);}},{passive:true});
+})();
 function bind(){
   document.querySelectorAll("[data-go]").forEach(el=>el.onclick=()=>{const g=el.dataset.go;if(g==="quiz")Q=null;haptic(8);go(g,el.dataset.arg);});
   document.querySelectorAll("[data-tab]").forEach(el=>el.onclick=()=>{const t=el.dataset.tab;haptic(8);if(t==="exam"&&E&&E.done)E=null;if(t==="blitz")B=null;go(t==="me"?"meView":t);});
