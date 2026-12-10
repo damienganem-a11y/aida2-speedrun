@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ducky Dive</title>
-<meta name="description" content="Unofficial AIDA2 & AIDA3 freediver theory trainer: dive map, quizzes, mock exam, numbers blitz, XP and badges.">
-<meta name="theme-color" content="#d6f2f9">
+<meta name="description" content="Ducky Dive: freediving theory and breath training. Dive map, quizzes, mock exam, CO2/O2 tables, XP and trophies.">
+<meta name="theme-color" content="#e2fbf5">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -523,6 +523,54 @@ html,body{overscroll-behavior-x:none}
 .dr.dexam .dt b{font-size:15.5px}
 @media (max-width:374px){.qb{font-size:12px;min-height:70px}.dt b{font-size:14px}.gauge .gw{width:180px}}
 </style>
+<style>
+/* ===== Ducky Dive · liquid glass (pastel + aurora) ===== */
+:root{--ink:#13294b;--navy:#13294b;--mute:rgba(19,41,75,.62);--dim:rgba(19,41,75,.42);--cyan:#1fb0cf;--ice:#1189a8;--gold:#ffc93c;--goldt:#a86c00;--peri:#9aa6ff;--rose:#ffc4dc}
+html{background:#e6f8f7}
+body{color:var(--ink)}
+.sea{background:linear-gradient(170deg,#e2fbf5 0%,#d5f0fb 34%,#dfe5ff 68%,#f5e4f3 100%)}
+.sea::after{opacity:calc(var(--depth)*.07)}
+.rays{inset:-25% -25% auto -25%;height:150vh;background:radial-gradient(38% 26% at 18% 18%,rgba(154,166,255,.5),transparent 70%),radial-gradient(34% 26% at 88% 32%,rgba(255,196,220,.5),transparent 70%),radial-gradient(44% 30% at 45% 78%,rgba(110,228,214,.45),transparent 70%),radial-gradient(30% 22% at 80% 85%,rgba(154,166,255,.35),transparent 70%);filter:blur(28px);-webkit-mask-image:none;mask-image:none;animation:aur 26s ease-in-out infinite alternate}
+@keyframes aur{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(4%,3%) rotate(4deg)}100%{transform:translate(-3%,5%) rotate(-3deg)}}
+.bubbles i{border-color:rgba(255,255,255,.95);box-shadow:inset 0 0 4px rgba(255,255,255,.9)}
+.g{background:linear-gradient(150deg,rgba(255,255,255,.8),rgba(255,255,255,.5));backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6);border:1px solid rgba(255,255,255,.95);box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(255,255,255,.55),0 14px 32px -18px rgba(70,80,170,.4),0 2px 8px -4px rgba(70,80,170,.16)}
+.btn{background:linear-gradient(180deg,#45cbe4,#1fa8c7);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 12px 24px -12px rgba(25,150,190,.8)}
+.btn.y{background:linear-gradient(180deg,#ffdb6a,#ffbd2e);color:#432b00;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 12px 24px -12px rgba(230,150,20,.7)}
+.btn.gl{background:rgba(255,255,255,.7);color:var(--ink);border:1px solid #fff;box-shadow:inset 0 1px 0 #fff,0 8px 18px -12px rgba(70,80,170,.45);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.h1{color:var(--ink)}
+/* brand bar */
+.brand{display:flex;align-items:center;gap:10px;margin:2px 0 12px}
+.brand img{width:40px;height:40px;border-radius:11px;box-shadow:0 6px 14px -6px rgba(30,120,170,.6)}
+.brand .wm{flex:1;font-family:ui-rounded,"SF Pro Rounded","Nunito","Varela Round","Arial Rounded MT Bold",system-ui,sans-serif;font-weight:800;font-size:27px;letter-spacing:-.6px;color:var(--ink)}
+.brand .who{flex:none}
+.status{margin-bottom:12px}.status .rank b{font-size:16px}
+/* segmented course toggle */
+.crs{background:rgba(255,255,255,.45)!important;padding:4px}
+.crs button{color:var(--mute)}
+.crs button.on{background:rgba(255,255,255,.95);color:var(--ink);box-shadow:inset 0 1px 0 #fff,0 6px 14px -8px rgba(70,80,170,.55)}
+/* gauge */
+.gauge .gw{width:min(230px,64vw)}
+.gauge .duck{position:absolute;width:44px;height:44px;margin:-26px 0 0 -22px;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(30,90,140,.35))}
+.gpills span{background:rgba(31,176,207,.13)}
+.qb svg.i{color:var(--ink);opacity:.8}
+.dr{background:rgba(255,255,255,.35);margin:6px 0;border:1px solid rgba(255,255,255,.8)}
+.dr.cur{background:linear-gradient(150deg,rgba(255,236,170,.75),rgba(255,255,255,.55))}
+.dpl::before{left:23px}.dpl::after{left:23px}.dr .dd{margin-left:4px}
+/* tab bar */
+.tabs{background:rgba(255,255,255,.62)!important}
+.tab.on{background:rgba(255,255,255,.95);color:var(--ice);box-shadow:inset 0 1px 0 #fff,0 6px 14px -8px rgba(70,80,170,.5)}
+.tab img.ti{width:24px;height:24px;object-fit:contain}
+/* breathing orb */
+.tblob{background:radial-gradient(circle at 30% 24%,#fff 0 5%,rgba(255,255,255,0) 26%),radial-gradient(circle at 72% 78%,rgba(255,196,220,.55),transparent 42%),radial-gradient(circle at 25% 75%,rgba(154,166,255,.35),transparent 40%),radial-gradient(circle,rgba(255,255,255,.3) 0 58%,color-mix(in srgb,var(--c) 42%,#cfd6ff) 86%,rgba(255,255,255,.95) 100%);box-shadow:inset 0 0 34px rgba(255,255,255,.85),0 24px 60px -14px color-mix(in srgb,var(--c) 50%,transparent)}
+.tcirc svg circle:first-child{stroke:rgba(255,255,255,.75)}
+/* trophies */
+.bimg{width:76px;height:76px;filter:drop-shadow(0 6px 10px rgba(60,90,170,.25))}
+.bd.lock .bimg{filter:grayscale(1) brightness(1.15);opacity:.45}
+/* labs: softer deep islands */
+.ifig,.expl2 .ifig,.body .ifig{background:linear-gradient(165deg,#23456f,#172f52)}
+.podbar{background:linear-gradient(165deg,rgba(35,69,111,.94),rgba(23,47,82,.94))}
+.tsug{background:linear-gradient(150deg,rgba(255,236,170,.85),rgba(255,255,255,.6))!important}
+</style>
 <canvas id="fx"></canvas>
 <div id="app"></div>
 <audio id="pod" preload="none" playsinline></audio><div id="podbar" class="podbar g" hidden></div>
@@ -537,8 +585,8 @@ html,body{overscroll-behavior-x:none}
 {
 "use strict";
 const CRS={
- aida2:{k:"aida2",name:"AIDA2",full:"AIDA2 Freediver",sub:"The basics · max 20 m",icon:"🤿",CH:window.CHAPTERS||[],CO:window.COURSE||{},maxd:20,req:"STA 2:00 · DYNB 40 m · CWTB 12 m",src:"the AIDA2 Freediver Manual v2.0 (2025)",acr:[]},
- aida3:{k:"aida3",name:"AIDA3",full:"AIDA3 Advanced Freediver",sub:"Train & progress · max 30 m",icon:"🚀",CH:window.CHAPTERS3||[],CO:window.COURSE3||{},maxd:30,req:"STA 2:45 · DYNB 55 m · CWTB 24 m",src:"the AIDA3 Advanced Freediver Manual v2.0 (2026)",acr:[["RV · VC · TLC","Residual volume · Vital capacity · Total lung capacity"],["TV · FRC","Tidal volume · Functional residual capacity"],["NB","Neutral buoyancy"],["MDR","Mammalian dive response"],["AV","Alternobaric vertigo"],["ppO₂","Partial pressure of oxygen"],["AGE","Arterial gas embolism"],["ENT","Ear, nose & throat doctor"]]}};
+ aida2:{k:"aida2",name:"Freediver",full:"Freediver course",sub:"The basics · max 20 m",icon:"🤿",CH:window.CHAPTERS||[],CO:window.COURSE||{},maxd:20,req:"STA 2:00 · DYNB 40 m · CWTB 12 m",src:"the AIDA2 Freediver Manual v2.0 (2025)",acr:[]},
+ aida3:{k:"aida3",name:"Advanced",full:"Advanced course",sub:"Train & progress · max 30 m",icon:"🚀",CH:window.CHAPTERS3||[],CO:window.COURSE3||{},maxd:30,req:"STA 2:45 · DYNB 55 m · CWTB 24 m",src:"the AIDA3 Advanced Freediver Manual v2.0 (2026)",acr:[["RV · VC · TLC","Residual volume · Vital capacity · Total lung capacity"],["TV · FRC","Tidal volume · Functional residual capacity"],["NB","Neutral buoyancy"],["MDR","Mammalian dive response"],["AV","Alternobaric vertigo"],["ppO₂","Partial pressure of oxygen"],["AGE","Arterial gas embolism"],["ENT","Ear, nose & throat doctor"]]}};
 Object.values(CRS).forEach(c=>{c.ALLQ=[];c.CH.forEach((ch,ci)=>ch.qs.forEach((q,qi)=>{q.id=ch.id+":"+qi;q.ch=ch.id;q.ci=ci;c.ALLQ.push(q);}));});
 let CUR=CRS.aida2, CH, COURSE, MAXD, ALLQ;
 function useCourse(k){CUR=CRS[k]||CRS.aida2;CH=CUR.CH;COURSE=CUR.CO;MAXD=CUR.maxd;ALLQ=CUR.ALLQ;}
@@ -648,7 +696,7 @@ function render(){
   if(view.name==="dive"&&!scrolled){ scrolled=true; const c=$(".dr.cur"); if(c&&totalM(p)>0) setTimeout(()=>c.scrollIntoView({block:"center",behavior:"smooth"}),350); }
 }
 const I={
- dive:'<svg class="i" viewBox="0 0 24 24"><path d="M12 3v15M7 13l5 5 5-5"/><path d="M5 21h14"/></svg>',
+ dive:'<img class="ti" src="img/duck.webp" alt="">',
  exam:'<svg class="i" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/><path d="M22 9v6"/></svg>',
  blitz:'<svg class="i" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>',
  train:'<svg class="i" viewBox="0 0 24 24"><path d="M12 4v7"/><path d="M12 11c-1.5 1-3 1-4-1-1.5-3-3.5-3-4.5 0-1 3 0 8 3 9.5 2 1 4 0 4.5-2.5"/><path d="M12 11c1.5 1 3 1 4-1 1.5-3 3.5-3 4.5 0 1 3 0 8-3 9.5-2 1-4 0-4.5-2.5"/></svg>',
@@ -683,19 +731,20 @@ function dive(){
     return `<li><button class="dr ${cls}" data-go="lesson" data-arg="${c.id}"><span class="dd">${v===100?"✓":c.icon}</span><span class="dt"><small>Stop ${i+1}</small><b>${esc(c.title)}</b><span class="ds">${ds}</span></span><span class="dx">${i===curI?`<span class="dtag">${v?"CONTINUE":"DIVE"}</span>`:"›"}${v>0?`<span class="stars">${[0,1,2].map(k=>`<span class="${k<s?"on":"off"}">★</span>`).join("")}</span>`:""}</span></button></li>`;}).join("");
   return `
   ${CHAL?`<div class="g banner"><b>🏁 ${esc(CHAL.n)}</b> scored <b>${CHAL.s}/${CHAL.t}</b> and challenged you to the same ${(CRS[CHAL.k]||CRS.aida2).name} mock exam.<div class="row" style="margin-top:12px"><button class="btn" style="min-height:48px" data-act="takechal">Accept</button><button class="btn gl" style="min-height:48px" data-act="dropchal">Later</button></div></div>`:""}
+  <div class="brand"><img src="icon-192.png" alt=""><span class="wm">Ducky Dive</span><button class="who" data-tab="me" aria-label="Profile">${av(p,40)}</button></div>
   <div class="status">
-    <button class="who" data-tab="me">${av(p)}<div class="rank"><small>${rk.e} ${rk.name}</small><b>Hi ${esc(p.name)} 👋</b><div class="xpbar"><i style="width:${rk.pct*100}%"></i></div></div></button>
+    <button class="who" data-tab="me"><div class="rank"><small>${rk.e} ${rk.name}</small><b>Hi ${esc(p.name)} 👋</b><div class="xpbar"><i style="width:${rk.pct*100}%"></i></div></div></button>
     <div class="pill g st" title="Day streak">🔥 ${st}</div><div class="pill g xp" title="XP">⚡ ${p.xp}</div>
   </div>
   ${courseBar(p)}
   <div class="gauge g">
     <div class="gw"><svg viewBox="0 0 200 200">
       ${ticks}
-      <circle cx="100" cy="100" r="${R}" stroke="rgba(15,42,68,.08)" stroke-width="9" fill="none"/>
+      <circle cx="100" cy="100" r="${R}" stroke="rgba(255,255,255,.9)" stroke-width="13" fill="none"/><circle cx="100" cy="100" r="${R}" stroke="rgba(19,41,75,.06)" stroke-width="9" fill="none"/>
       <circle cx="100" cy="100" r="${R}" stroke="url(#gg)" stroke-width="9" fill="none" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-Math.max(pct,.001))}" transform="rotate(-90 100 100)"/>
-      ${pct>0?`<circle cx="${ex.toFixed(1)}" cy="${ey.toFixed(1)}" r="7" fill="#fff" stroke="#f6ad2b" stroke-width="3.5"/>`:""}
+
       <defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2cc4de"/><stop offset=".6" stop-color="#14a9c9"/><stop offset="1" stop-color="#f6ad2b"/></linearGradient></defs></svg>
-      <div class="gc"><div><b>${d}<small>m</small></b><span>of ${MAXD} m</span></div></div></div>
+      <div class="gc"><div><b>${d}<small>m</small></b><span>of ${MAXD} m</span></div></div><img class="duck" src="img/duck.webp" alt="" style="left:${(ex/2).toFixed(1)}%;top:${(ey/2).toFixed(1)}%"></div>
     <div class="gl">Your depth</div>
     <div class="gm">${msg}</div>
     <div class="gpills"><span>${totalM(p)}/${ALLQ.length} mastered</span><span class="t">Today ${tn}/${GOAL}</span></div>
@@ -736,7 +785,7 @@ function who(){
   const ps=Object.entries(mem.players);
   return `<div style="min-height:70vh;display:flex;flex-direction:column;justify-content:center">
    <div style="font-size:56px">🤿</div>
-   <h1 class="h1" style="margin:10px 0 8px">${ps.length?"Who's diving?":"AIDA2 & AIDA3,<br>minus the 250 pages."}</h1>
+   <h1 class="h1" style="margin:10px 0 8px">${ps.length?"Who's diving?":"Freediving theory,<br>minus the 250 pages."}</h1>
    <p class="sub" style="margin-bottom:22px">${ps.length?"Pick a profile or add your buddy.":"Dive chapter by chapter, earn XP and badges, pass the mock exam. What's your name?"}</p>
    ${ps.length?`<div class="plist" style="margin-bottom:16px">${ps.map(([id,p])=>`<button class="g pl press ${id===mem.cur?"me":""}" data-act="pick" data-arg="${id}">${av(p)}<span class="tx"><b>${esc(p.name)}</b><span>${CRS[p.course].name} · ${rankOf(p.cs[p.course].xp).e} ${rankOf(p.cs[p.course].xp).name} · ${p.cs[p.course].xp} XP</span></span>${id===mem.cur?"✓":""}</button>`).join("")}</div>`:""}
    <form id="nf" style="display:grid;gap:10px"><input class="name" id="nm" placeholder="${ps.length?"Add a buddy's name":"Your name"}" maxlength="20" autocomplete="off"><button class="btn y" type="submit">${ps.length?"Add diver":"Start diving"}</button></form>
