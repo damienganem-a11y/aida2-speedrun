@@ -608,6 +608,20 @@ html .pts li{font-size:calc(16px*var(--rs,1))}
 .zl{display:flex;align-items:center;gap:10px;margin:16px auto 0;max-width:900px;width:100%;justify-content:center;min-height:52px;border-radius:18px;border:0;cursor:pointer;font:800 16px Inter,system-ui,sans-serif;color:#3a2600;background:linear-gradient(180deg,#ffe08a,#ffc93c);box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 10px 22px -12px rgba(168,108,0,.6)}
 .zl .zli{font-size:18px}
 .zl.on{background:linear-gradient(180deg,#ffffff,#e9f3fb);color:#13294b}
+
+/* v25: compact audio entry */
+.hp{flex:none;width:40px;height:34px;border-radius:12px;border:0;font-size:18px;display:grid;place-items:center;cursor:pointer}
+.hp.on{background:linear-gradient(180deg,#ffe08a,#ffc93c)!important;box-shadow:0 0 0 3px rgba(255,201,60,.3)}
+.psheet{position:fixed;inset:0;z-index:80;background:rgba(19,41,75,.25);display:flex;align-items:flex-end;justify-content:center;animation:fadein .18s}
+.psheet.out{opacity:0;transition:opacity .18s}
+.psheet .pin{width:min(100%,480px);margin:0 10px calc(env(safe-area-inset-bottom) + 10px);padding:16px 16px 14px;border-radius:28px;background:rgba(255,255,255,.92)!important;animation:sheetup .22s ease-out}
+@keyframes sheetup{from{transform:translateY(30px);opacity:.4}to{transform:none;opacity:1}}
+.psheet .ph{display:flex;align-items:center;justify-content:space-between;margin:2px 4px 12px}
+.psheet .ph b{font-size:17px;font-weight:800}
+.psheet .px{width:34px;height:34px;border-radius:50%;border:0;background:rgba(19,41,75,.07);color:var(--ink);font-size:16px;cursor:pointer}
+.psheet .podall{display:block;margin:12px auto 2px}
+.ltop .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+@media (max-width:360px){.ltop{gap:8px}.ltop .hr{gap:5px}.hp{width:36px}.aa{min-width:38px;padding:0 6px}.ltop .stars{font-size:12px!important;letter-spacing:-1px}}
 </style>
 <canvas id="fx"></canvas>
 <div id="app"></div>
@@ -840,17 +854,16 @@ const figHTML=id=>{const fi=(window.IFIGS||{})[id];if(fi)return `<figure class="
   return `<figure class="fig g" data-fig="${id}" role="button" aria-label="Enlarge diagram: ${esc(f.t)}"><span class="zi">⤢</span>${f.s}<figcaption><b>${esc(f.t)}</b>${esc(f.c)}</figcaption></figure>`;};
 const figsFor=(cid,k)=>figIds(cid,k).map(figHTML).join("");
 function zoomFig(id){const f=(window.FIGS||{})[id];if(!f)return;const d=document.createElement("div");d.className="zoom";
-  const im=(window.FIGIMG||{})[id];d.innerHTML=`<button class="zx" aria-label="Close">✕</button>${im?`<img class="zimg" src="img/${id}.webp" alt="${esc(f.t)}">`:f.s}<figcaption><b>${esc(f.t)}</b>${esc(f.c)}</figcaption>${(window.FIGDESC||{})[id]&&"speechSynthesis" in window?`<button class="zl press" data-say="${id}"><span class="zli">🔊</span><span>Listen to this diagram</span></button>`:""}<p class="zh">Tip: turn your phone sideways or pinch to zoom.</p>`;
+  const im=(window.FIGIMG||{})[id];d.innerHTML=`<button class="zx" aria-label="Close">✕</button>${im?`<img class="zimg" src="img/${id}.webp" alt="${esc(f.t)}">`:f.s}<figcaption><b>${esc(f.t)}</b>${esc(f.c)}</figcaption>${(window.FIGDESC||{})[id]?`<button class="zl press" data-say="${id}"><span class="zli">🔊</span><span>Listen to this diagram</span></button>`:""}<p class="zh">Tip: turn your phone sideways or pinch to zoom.</p>`;
   d.onclick=e=>{if(e.target===d||e.target.closest(".zx")){sayStop();d.remove();return;}const b=e.target.closest("[data-say]");if(b)sayFig(b.dataset.say,b);};document.body.appendChild(d);haptic(8);}
 const SAY={on:false,resume:false,btn:null};
 function sayUI(on){if(!SAY.btn)return;SAY.btn.classList.toggle("on",on);SAY.btn.querySelector("span:last-child").textContent=on?"Stop":"Listen to this diagram";SAY.btn.querySelector(".zli").textContent=on?"■":"🔊";}
-function sayStop(){try{speechSynthesis.cancel();}catch(e){}if(SAY.on){SAY.on=false;sayUI(false);if(SAY.resume){SAY.resume=false;AU().play().catch(()=>{});}}}
-function sayFig(id,btn){if(SAY.on){sayStop();return;}const t=(window.FIGDESC||{})[id];if(!t)return;
+function sayStop(){try{FA.pause();}catch(e){}if(SAY.on){SAY.on=false;sayUI(false);if(SAY.resume){SAY.resume=false;AU().play().catch(()=>{});}}}
+const FA=new Audio();FA.preload="none";
+function sayFig(id,btn){if(SAY.on){sayStop();return;}
   const a=AU();SAY.resume=!!(PO.id&&!a.paused);if(SAY.resume)a.pause();
-  const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.98;
-  try{const vs=speechSynthesis.getVoices().filter(v=>/^en[-_]/i.test(v.lang));const pick=vs.find(v=>/Samantha|Ava|Allison|Google US English|Premium|Enhanced/i.test(v.name))||vs.find(v=>/en[-_]US/i.test(v.lang))||vs[0];if(pick)u.voice=pick;}catch(e){}
-  u.onend=u.onerror=()=>{if(SAY.btn===btn)sayStop();};
-  SAY.on=true;SAY.btn=btn;sayUI(true);speechSynthesis.cancel();speechSynthesis.speak(u);haptic(8);}
+  FA.src=`audio/fig/${id}.mp3`;FA.currentTime=0;FA.onended=FA.onerror=()=>{if(SAY.btn===btn)sayStop();};
+  SAY.on=true;SAY.btn=btn;sayUI(true);FA.play().catch(()=>sayStop());haptic(8);}
 function boldSum(x){let h=esc(x.sum);const T=[...new Set([...(x.body||"").matchAll(/<b>(.*?)<\/b>/g)].map(m=>m[1].replace(/<[^>]+>/g,"").replace(/[:.,;]+$/,"").trim()).filter(t=>t.length>=3&&t.length<=30))].sort((a,b)=>b.length-a.length);
   let n=0;for(const t of T){if(n>=4)break;const e=esc(t).replace(/[.*+?^${}()|[\]\\]/g,"\\$&");const re=new RegExp(`(^|[^\\w>])(${e})(?![\\w<])`,"i");
     const parts=h.split(/(<b>.*?<\/b>)/);let done=false;h=parts.map(p=>{if(done||p.startsWith("<b>"))return p;const r=p.replace(re,(m,a,b)=>{done=true;return a+"<b>"+b+"</b>";});return r;}).join("");if(done)n++;}
@@ -868,11 +881,11 @@ const AA=`<button class="aa g" data-act="fs" aria-label="Text size"><span>A</spa
 /* ---------- LESSON ---------- */
 function lesson(id){
   const c=CH.find(x=>x.id===id)||CH[0], i=CH.indexOf(c), p0=me(), v=chPct(p0,c), s=stars(v), P=COURSE[c.id]||[];
-  const head=`<div class="ltop"><button class="x g" data-tab="dive" aria-label="Back">‹</button><span class="t">${MODES[p0.mode][0]} ${MODES[p0.mode][1]} · Stop ${i+1} of ${CH.length}</span><span class="hr">${AA}<span class="stars" style="font-size:16px">${[0,1,2].map(k=>`<span class="${k<s?"on":"off"}">★</span>`).join("")}</span></span></div>
+  const head=`<div class="ltop"><button class="x g" data-tab="dive" aria-label="Back">‹</button><span class="t">${MODES[p0.mode][0]} Stop ${i+1}/${CH.length}</span><span class="hr">${podHdr(c)}${AA}<span class="stars" style="font-size:16px">${[0,1,2].map(k=>`<span class="${k<s?"on":"off"}">★</span>`).join("")}</span></span></div>
   <div class="lic">${c.icon}</div><h1 class="h1">${esc(c.title)}</h1>`;
   const nums=`<h2 class="sec">Numbers to know</h2><div class="nums">${c.numbers.map(n=>`<div class="num g"><b>${esc(n[0])}</b><span>${esc(n[1])}</span></div>`).join("")}</div>`;
   const traps=`<h2 class="sec">Exam traps</h2>${c.traps.map(t=>`<div class="trap g"><small>⚠ TRAP</small>${esc(t)}</div>`).join("")}`;
-  const lis=listenCard(c,i);
+  const lis="";
   const quizBtn=`<div class="endcta"><div><button class="btn y stack2" data-go="quiz" data-arg="ch:${c.id}"><span>Dive in · ${c.qs.length} questions</span><small>up to +${c.qs.length*10} XP</small></button></div></div>`;
   if(p0.mode==="standard"&&P.length) return head+`<div class="tldr g"><small>TL;DR</small>${esc(c.tldr)}</div>${lis}
     <h2 class="sec">Explained</h2>${P.map((x,k)=>`<div class="expl2 g"><b class="t">${k+1}. ${esc(x.t)}</b><p>${boldSum(x)}</p>${figsFor(c.id,k)}</div>`).join("")}${nums}<h2 class="sec">Must-know checklist</h2><ul class="pts">${c.points.map(x=>`<li class="g">${x}</li>`).join("")}</ul>${traps}${quizBtn}`;
@@ -883,7 +896,7 @@ function lesson(id){
     <button class="step g press final" data-go="quiz" data-arg="ch:${c.id}"><span class="n">🏁</span><span class="tx"><b>Chapter test</b><span>All ${c.qs.length} questions · ${v}% mastered</span></span><span style="color:var(--mute);font-size:22px">›</span></button></div>
     ${nums}${traps}
     <div class="endcta"><div>${nx>=0?`<button class="btn y stack2" data-go="part" data-arg="${c.id}:${nx}"><span>${nd?"Continue":"Start"} · Part ${nx+1} of ${P.length}</span><small>${esc(P[nx].t)}</small></button>`:`<button class="btn y stack2" data-go="quiz" data-arg="ch:${c.id}"><span>Chapter test · ${c.qs.length} questions</span><small>all parts done 📚</small></button>`}</div></div>`;}
-  return `<div class="ltop"><button class="x g" data-tab="dive" aria-label="Back">‹</button><span class="t">Stop ${i+1} of ${CH.length} · ${esc(c.src)}</span><span class="hr">${AA}<span class="stars" style="font-size:16px">${[0,1,2].map(k=>`<span class="${k<s?"on":"off"}">★</span>`).join("")}</span></span></div>
+  return `<div class="ltop"><button class="x g" data-tab="dive" aria-label="Back">‹</button><span class="t">${MODES[p0.mode][0]} Stop ${i+1}/${CH.length}</span><span class="hr">${podHdr(c)}${AA}<span class="stars" style="font-size:16px">${[0,1,2].map(k=>`<span class="${k<s?"on":"off"}">★</span>`).join("")}</span></span></div>
   <div class="lic">${c.icon}</div><h1 class="h1">${esc(c.title)}</h1>
   <div class="tldr g"><small>TL;DR</small>${esc(c.tldr)}</div>${lis}
   <h2 class="sec">Numbers to know</h2>
@@ -1061,6 +1074,14 @@ function podBtn(id,emo,lab,sub){const d=PD()[id];if(!d)return "";const st=PS[id]
   return `<button class="g lbtn press ${PO.id===id?"on":""}" data-act="pod" data-arg="${id}"><span class="e">${emo}</span><b>${lab}</b><span>${st.done?"✓ listened · ":pct>2?mmss(st.t)+" / ":""}${mins(d)}${sub?" · "+sub:""}</span><span class="bar"><i style="width:${pct}%"></i></span></button>`;}
 function listenCard(c,i){const L=podId(CUR.k,c.id,"lesson"),Qz=podId(CUR.k,c.id,"quiz");if(!PD()[L]&&!PD()[Qz])return "";
   return `<h2 class="sec">Listen</h2><div class="listen">${podBtn(L,"🎧","Audio lesson","")}${podBtn(Qz,"🗣️","Oral quiz",c.qs.length+" q")}</div><button class="podall" data-go="pods">All episodes ›</button>`;}
+function podHdr(c){const L=podId(CUR.k,c.id,"lesson"),Qz=podId(CUR.k,c.id,"quiz");if(!PD()[L]&&!PD()[Qz])return "";const on=PO.id===L||PO.id===Qz;
+  return `<button class="hp g ${on?"on":""}" data-act="podmenu" data-arg="${c.id}" aria-label="Listen to this chapter">🎧</button>`;}
+function podMenu(cid){const c=CH.find(x=>x.id===cid);if(!c)return;const L=podId(CUR.k,c.id,"lesson"),Qz=podId(CUR.k,c.id,"quiz");
+  const d=document.createElement("div");d.className="psheet";
+  d.innerHTML=`<div class="pin g"><div class="ph"><b>Listen to this chapter</b><button class="px" aria-label="Close">✕</button></div><div class="listen">${podBtn(L,"🎧","Audio lesson","")}${podBtn(Qz,"🗣️","Oral quiz",c.qs.length+" q")}</div><button class="podall" data-all>All episodes ›</button></div>`;
+  const close=()=>{d.classList.add("out");setTimeout(()=>d.remove(),180);};
+  d.onclick=e=>{const t=e.target;if(t===d||t.closest(".px")){close();return;}const b=t.closest("[data-act=pod]");if(b){podPlay(b.dataset.arg);close();return;}if(t.closest("[data-all]")){close();go("pods");}};
+  document.body.appendChild(d);haptic(8);}
 function pods(){const n=podList(CUR.k).length;
   return `<div class="ltop"><button class="x g" data-tab="dive" aria-label="Back">‹</button><span class="t">Podcast · ${CUR.name}</span><span></span></div>
   <div class="lic">🎧</div><h1 class="h1">Listen & learn</h1>
@@ -1148,6 +1169,7 @@ async function share(){const url=chalURL({n:me().name,s:E.score,t:E.list.length,
   try{await navigator.clipboard.writeText(text+" "+url);toast("📋 Challenge link copied");}catch(e){toast("Couldn't copy the link here");}}
 function act(a,arg){const p=me();switch(a){
   case "pod":podPlay(arg);break;
+  case "podmenu":podMenu(arg);break;
   case "fs":fsI=(fsI+1)%FS.length;try{localStorage.setItem("dd.fs",fsI);}catch(e){}applyFS();toast("Text size: "+["normal","large","extra large"][fsI]);break;
   case "ans":answer(+arg);break;
   case "nextq":nextQ();break;

@@ -49,4 +49,4 @@ Every chapter of both courses has two audio episodes in `audio/`:
 - **Lesson**: the full course text read aloud, then the key numbers and exam traps.
 - **Oral quiz**: each question and its 4 answers are read, then a 5-second pause to answer out loud, then the correct answer and why.
 
-Play them from a chapter page (Listen) or from Me › Podcast. Playback continues with the screen locked and moves on to the next episode by itself. Speed: 0.85× to 1.5×. Voices are generated with Kokoro (open-source TTS). `pod.js` lists the episodes and their durations.
+Play them from a chapter page (Listen) or from Me › Podcast. Playback continues with the screen locked and moves on to the next episode by itself. Speed: 0.85× to 1.5×. Voices are generated with Kokoro (open-source TTS), including the short diagram descriptions in audio/fig/ `pod.js` lists the episodes and their durations.
