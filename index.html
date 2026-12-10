@@ -432,6 +432,13 @@ input.name{background:#fff;border-color:rgba(15,42,68,.15);color:var(--navy)}inp
 .ifig,.podbar,.zoom{--ink:#f2f9ff;--mute:rgba(235,245,255,.72);--dim:rgba(235,245,255,.5);--ice:#9ff3ff;--cyan:#43d9e8;color:#f2f9ff}
 .ifig,.expl2 .ifig,.body .ifig{background:linear-gradient(165deg,#174d74,#0d2f4c);border-color:rgba(255,255,255,.18);box-shadow:0 14px 30px -14px rgba(10,45,75,.6)}
 .ifig figcaption b{color:#fff}
+.istage{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;margin:6px 0;background:#0d2f4c}
+.istage .ibg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:opacity .12s linear}
+.istage .isvg{position:absolute;inset:0;width:100%;height:100%;margin:0}
+.ibanw{position:relative;border-radius:14px;overflow:hidden;margin:2px 0 8px;--red:0}
+.iban{display:block;width:100%;aspect-ratio:21/9;object-fit:cover;transition:filter .5s}
+.ibanw::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 35%,rgba(224,40,40,.75));opacity:var(--red);transition:opacity .3s}
+.ibanw.bo .iban{filter:grayscale(1) brightness(.55)}
 .podbar{background:linear-gradient(165deg,rgba(18,64,98,.95),rgba(10,38,62,.95));border-color:rgba(255,255,255,.18)}
 html,body{overscroll-behavior-x:none}
 .swb{position:fixed;left:0;top:50%;z-index:60;width:44px;height:44px;margin-left:4px;border-radius:50%;display:grid;place-items:center;font-size:26px;font-weight:800;line-height:1;color:var(--navy);background:rgba(255,255,255,.92);box-shadow:0 6px 18px -6px rgba(18,72,110,.5);opacity:0;transform:translate(-30px,-50%);pointer-events:none;transition:background .15s,color .15s}
