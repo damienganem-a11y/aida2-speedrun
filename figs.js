@@ -220,7 +220,7 @@ def("line","The dive line setup","Every part has a safety job: the stopper keeps
   s+=R(106,240,28,26,{f:C.mu,r:6})+L(136,254,196,262,{st:C.mu,sw:1,da:"2 2"})+TL(200,262,["bottom weight 7–10 kg","keeps the line vertical"],{s:10.5,w:700,f:C.tx});
   return s;});
 
-def("disciplines","The freediving disciplines","Pool disciplines on the left, depth disciplines on the right.",280,()=>{
+def("disciplines","The freediving disciplines","Pool disciplines on the left, depth disciplines on the right. AIDA recognises VWT records but holds no sled competitions, and has abandoned No Limits for safety reasons.",280,()=>{
   const tile=(x,y,t,sub,col,draw)=>R(x,y,160,82,{f:col+"16",st:col,r:14})+T(x+10,y+20,t,{s:12.5,w:800,f:col})+T(x+10,y+35,sub,{s:9.5,f:C.mu})+draw(x,y);
   let s=T(84,14,"POOL",{a:"middle",s:10.5,w:800,f:C.mu})+T(256,14,"DEPTH",{a:"middle",s:10.5,w:800,f:C.mu});
   s+=tile(4,22,"STA","static, face down",C.cy,(x,y)=>P(`M${x+40},${y+62} L${x+110},${y+62}`,{st:C.tx,sw:2.4})+Ci(x+114,y+62,4,{st:C.tx,sw:2})+T(x+76,y+76,"time",{a:"middle",s:9.5,f:C.mu}));
@@ -253,7 +253,7 @@ def("lungvol","Lung volumes","VC = IRV + TV + ERV · FRC = ERV + RV · TLC = VC 
   s+=T(170,224,"VC = IRV + TV + ERV   ·   TLC = VC + RV",{a:"middle",s:10.5,w:700})+T(170,240,"FRC = ERV + RV (after a relaxed exhale)",{a:"middle",s:10,f:C.mu});
   return s;});
 
-def("mdrmap","The mammalian dive response","Several triggers, several adaptations: a response, not a single reflex.",270,()=>{
+def("mdrmap","The mammalian dive response","Several triggers (breath-hold, cold water on the face, pressure), several adaptations: slower heart, blood shift, spleen effect, less blood to the limbs and a lower metabolism. A response, not a single reflex.",270,()=>{
   let s=T(66,14,"TRIGGERS",{a:"middle",s:10.5,w:800,f:C.ye})+T(272,14,"ADAPTATIONS",{a:"middle",s:10.5,w:800,f:C.cy});
   const tr=["Apnea (CO₂ ↑)","Immersion","Pressure (< RV)","Cold"], ad=["Vasoconstriction (limbs)","Bradycardia","Spleen effect","Blood shift","Hypometabolism"];
   tr.forEach((t,k)=>{const y=24+k*40;s+=R(4,y,124,30,{f:C.ye+"1c",st:C.ye,r:15})+T(66,y+19,t,{a:"middle",s:11,w:700})+L(128,y+15,146,108,{st:C.ye+"88",sw:1.2});});
@@ -290,7 +290,7 @@ def("wetsuit","Wetsuit thickness changes the whole dive","Same neutral depth, bu
   s+=R(30,136,8,3,{f:C.cy,r:1})+T(42,140,"thin suit: smaller swing",{s:10.5,f:C.cy,w:700})+R(30,156,8,3,{f:C.or,r:1})+TL(42,160,["thick suit: harder start,","faster freefall"],{s:10.5,f:C.or,w:700});
   return s;});
 
-def("steer","Steering your freefall","Two ways to drift off the line, two different fixes.",214,()=>{
+def("steer","Steering your freefall","Forward or back drift comes from weight placement or leg tension: small head moves, eyes on the rope. Side drift comes from uneven weight or tension: fix the cause early, and in FIM or CNF use a foot as a rudder.",214,()=>{
   let s=T(84,14,"FORWARD / BACK",{a:"middle",s:11,w:800,f:C.cy})+T(256,14,"SIDE TO SIDE",{a:"middle",s:11,w:800,f:C.or});
   s+=L(84,24,84,150,{st:C.ye,sw:1.5})+P("M70,40 L56,120",{st:C.tx,sw:2.4})+Ci(55,126,5,{st:C.tx,sw:2})+P("M98,40 L112,120",{st:C.tx,sw:2.4,da:"3 3"})+Ci(113,126,5,{st:C.tx,sw:2,da:"2 2"});
   s+=TL(8,170,["Weight front/back or leg tension.","Fix: small head moves,","eyes on the rope, neck weight."],{s:10.5,f:C.mu});
