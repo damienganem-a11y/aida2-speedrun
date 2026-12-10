@@ -1,6 +1,6 @@
 {
-  "name": "AIDA Speedrun",
-  "short_name": "AIDA",
+  "name": "Ducky Dive",
+  "short_name": "Ducky Dive",
   "description": "AIDA2 & AIDA3 freediver theory trainer: lessons, quizzes, mock exam, numbers blitz.",
   "start_url": "./",
   "scope": "./",

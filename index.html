@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>AIDA Speedrun</title>
+<title>Ducky Dive</title>
 <meta name="description" content="Unofficial AIDA2 & AIDA3 freediver theory trainer: dive map, quizzes, mock exam, numbers blitz, XP and badges.">
 <meta name="theme-color" content="#d6f2f9">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -959,7 +959,7 @@ function podPlay(id){const a=AU(),inf=podInfo(id);if(!inf)return;
   const start=st.done?0:(st.t||0);a.currentTime=0;
   const go2=()=>{if(start>3)try{a.currentTime=Math.max(0,start-2);}catch(e){}a.removeEventListener("loadedmetadata",go2);};a.addEventListener("loadedmetadata",go2);
   a.play().catch(()=>{});document.body.classList.add("haspod");podBar();
-  if("mediaSession" in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title:inf.title,artist:inf.sub,album:"AIDA Speedrun",artwork:[{src:"icon-512.png",sizes:"512x512",type:"image/png"}]});}catch(e){}}
+  if("mediaSession" in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title:inf.title,artist:inf.sub,album:"Ducky Dive",artwork:[{src:"icon-512.png",sizes:"512x512",type:"image/png"}]});}catch(e){}}
   if(["lesson","pods"].includes(view.name))render();}
 function podBar(){const b=$("#podbar"),a=AU();if(!PO.id){b.hidden=true;document.body.classList.remove("haspod");return;}const inf=podInfo(PO.id);b.hidden=false;
   const d=a.duration||PD()[PO.id]||0;
