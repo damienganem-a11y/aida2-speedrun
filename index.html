@@ -278,6 +278,9 @@ input.name:focus{border-color:var(--ice)}
 .fig{margin:12px 0;padding:12px 12px 14px;border-radius:22px;cursor:zoom-in;position:relative}
 .expl2 .fig,.body .fig{margin:14px -6px 4px;background:rgba(0,20,45,.32)}
 .fig svg{width:100%;height:auto;display:block}
+.fig img{width:100%;height:auto;display:block;border-radius:14px;background:#0b1a33}
+.figimg{padding:8px 8px 12px}
+.zoom .zimg{width:100%;max-width:1200px;height:auto;display:block;margin:0 auto;border-radius:12px}
 .fig figcaption{font-size:13.5px;line-height:1.45;color:rgba(242,249,255,.8);margin-top:8px;padding:0 4px}
 .fig figcaption b{display:block;color:#fff;font-size:15px;font-weight:800;letter-spacing:-.2px;margin-bottom:2px}
 .fig .zi{position:absolute;top:10px;right:12px;font-size:13px;opacity:.55}
@@ -380,7 +383,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:75}
 <script src="data3.js"></script>
 <script src="course3.js"></script>
 <script src="figs.js"></script>
-<script src="figs2.js"></script><script src="pod.js"></script>
+<script src="figs2.js"></script><script src="imgs.js"></script><script src="pod.js"></script>
 <script>
 {
 "use strict";
@@ -606,10 +609,12 @@ const FM=()=>(window.FIGMAP||{})[CUR.k]||{};
 const figIds=(cid,k)=>{const m=FM()[cid]||{};return k==null?[...new Set(Object.keys(m).sort((a,b)=>a-b).flatMap(x=>m[x]))]:(m[k]||[]);};
 const heroIds=cid=>(((window.FIGHERO||{})[CUR.k]||{})[cid])||figIds(cid).slice(0,2);
 const figHTML=id=>{const fi=(window.IFIGS||{})[id];if(fi)return `<figure class="fig g ifig" data-ifig="${id}"><span class="itag">TRY IT</span><figcaption><b>${esc(fi.t)}</b>${esc(fi.c)}</figcaption><div class="ifb"></div></figure>`;
-  const f=(window.FIGS||{})[id];return f?`<figure class="fig g" data-fig="${id}" role="button" aria-label="Enlarge diagram: ${esc(f.t)}"><span class="zi">⤢</span>${f.s}<figcaption><b>${esc(f.t)}</b>${esc(f.c)}</figcaption></figure>`:"";};
+  const f=(window.FIGS||{})[id];if(!f)return "";const im=(window.FIGIMG||{})[id];
+  if(im)return `<figure class="fig g figimg" data-fig="${id}" role="button" aria-label="Enlarge diagram: ${esc(f.t)}"><span class="zi">⤢</span><img src="img/${id}.webp" width="${im[0]}" height="${im[1]}" loading="lazy" decoding="async" alt="${esc(f.t)}"><figcaption>${esc(f.c)}</figcaption></figure>`;
+  return `<figure class="fig g" data-fig="${id}" role="button" aria-label="Enlarge diagram: ${esc(f.t)}"><span class="zi">⤢</span>${f.s}<figcaption><b>${esc(f.t)}</b>${esc(f.c)}</figcaption></figure>`;};
 const figsFor=(cid,k)=>figIds(cid,k).map(figHTML).join("");
 function zoomFig(id){const f=(window.FIGS||{})[id];if(!f)return;const d=document.createElement("div");d.className="zoom";
-  d.innerHTML=`<button class="zx" aria-label="Close">✕</button>${f.s}<figcaption><b>${esc(f.t)}</b>${esc(f.c)}</figcaption><p class="zh">Tip: turn your phone sideways or pinch to zoom.</p>`;
+  const im=(window.FIGIMG||{})[id];d.innerHTML=`<button class="zx" aria-label="Close">✕</button>${im?`<img class="zimg" src="img/${id}.webp" alt="${esc(f.t)}">`:f.s}<figcaption><b>${esc(f.t)}</b>${esc(f.c)}</figcaption><p class="zh">Tip: turn your phone sideways or pinch to zoom.</p>`;
   d.onclick=e=>{if(e.target===d||e.target.classList.contains("zx")){d.remove();}};document.body.appendChild(d);haptic(8);}
 /* ---------- LESSON ---------- */
 function lesson(id){
