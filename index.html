@@ -798,7 +798,7 @@ const figIds=(cid,k)=>{const m=FM()[cid]||{};return k==null?[...new Set(Object.k
 const heroIds=cid=>(((window.FIGHERO||{})[CUR.k]||{})[cid])||figIds(cid).slice(0,2);
 const figHTML=id=>{const fi=(window.IFIGS||{})[id];if(fi)return `<figure class="fig g ifig" data-ifig="${id}"><span class="itag">TRY IT</span><figcaption><b>${esc(fi.t)}</b>${esc(fi.c)}</figcaption><div class="ifb"></div></figure>`;
   const f=(window.FIGS||{})[id];if(!f)return "";const im=(window.FIGIMG||{})[id];
-  if(im)return `<figure class="fig g figimg" data-fig="${id}" role="button" aria-label="Enlarge diagram: ${esc(f.t)}"><span class="zi">⤢</span><img src="img/${id}.webp" width="${im[0]}" height="${im[1]}" loading="lazy" decoding="async" alt="${esc(f.t)}"><figcaption>${esc(f.c)}</figcaption></figure>`;
+  if(im)return `<figure class="fig g figimg" data-fig="${id}" role="button" aria-label="Enlarge diagram: ${esc(f.t)}"><span class="zi">⤢</span><img src="img/${id}.webp" width="${im[0]}" height="${im[1]}" loading="lazy" decoding="async" alt="${esc(f.t)}"><figcaption>${(window.FIGNEW||{})[id]?`<b>${esc(f.t)}</b>`:""}${esc(f.c)}</figcaption></figure>`;
   return `<figure class="fig g" data-fig="${id}" role="button" aria-label="Enlarge diagram: ${esc(f.t)}"><span class="zi">⤢</span>${f.s}<figcaption><b>${esc(f.t)}</b>${esc(f.c)}</figcaption></figure>`;};
 const figsFor=(cid,k)=>figIds(cid,k).map(figHTML).join("");
 function zoomFig(id){const f=(window.FIGS||{})[id];if(!f)return;const d=document.createElement("div");d.className="zoom";
