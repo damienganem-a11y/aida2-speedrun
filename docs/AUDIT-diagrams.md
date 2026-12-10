@@ -5,6 +5,7 @@
 - Title and caption live in the app, NOT in the image. Image labels: 1 to 3 words, max 6 per image, 10% safe margin on every edge, large enough to read on a phone.
 - Same diver everywhere: black wetsuit with one accent colour, same low-volume mask, no snorkel underwater, bi-fins unless the topic says monofin.
 - Direction: the main diver always moves left to right (descents: head-down to the right, ascents: head-up to the right). Side views of heads always face right.
+- Ducky the mascot only where it adds something (intro, certification ladder, gear, green/eco topics, motivational screens). Never on physiology, injuries, rescue or safety diagrams: those stay serious.
 - No filler subtitles ("Freediving course", "Freediving education"...), no caption text repeated inside the image.
 - Check before accepting: text inside frame, spelling, facts vs course content, direction, gear.
 
