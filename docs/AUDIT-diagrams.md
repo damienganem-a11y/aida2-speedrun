@@ -35,7 +35,7 @@
 
 ## Priority 3 · brand
 - "THE AIDA LADDER" title: keep the facts, title becomes "Certification ladder".
-- surfint "AIDA4 level": becomes "level 4".
+- surfint "AIDA4 level": becomes "Expert level" (levels: Freediver, Advanced, Expert).
 
 ## Labs (backdrops)
 - holdsim / safecheck: diver wears fins for a static (usually none).
