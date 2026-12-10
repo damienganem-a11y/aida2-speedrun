@@ -141,7 +141,7 @@ def("middleear","Why you equalize","Descending without equalizing pushes the ear
     s+=T(x+156,174,ok?"open":"closed",{a:"end",s:9.5,f:C.mu});});
   return s;});
 
-def("sinuses","The sinuses","Rigid, air-filled cavities. They drain toward the nose and equalize with your ears.",214,()=>{
+def("sinuses","The sinuses: air spaces in your skull","Front view of a face. Like the middle ear, this air is squeezed as you descend. The sinuses equalize on their own with your ears, through small channels into the nose. Blocked by a cold, they hurt: never dive congested.",214,()=>{
   let s=`<ellipse cx="170" cy="112" rx="96" ry="104" fill="none" stroke="${C.mu}" stroke-width="1.5"/>`;
   s+=`<ellipse cx="138" cy="102" rx="20" ry="11" fill="none" stroke="${C.ln}"/><ellipse cx="202" cy="102" rx="20" ry="11" fill="none" stroke="${C.ln}"/>`+P("M170,108 L162,150 L178,150",{st:C.ln});
   s+=`<path d="M150,58 Q170,40 190,58 Q180,76 170,72 Q160,76 150,58Z" fill="${C.ye}55" stroke="${C.ye}"/>`;
