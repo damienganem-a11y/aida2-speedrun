@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:I;src:url(file:///usr/share/fonts/opentype/inter/Inter-Regular.otf);font-weight:400}
+@font-face{font-family:I;src:url(file:///usr/share/fonts/opentype/inter/Inter-SemiBold.otf);font-weight:600}
+@font-face{font-family:I;src:url(file:///usr/share/fonts/opentype/inter/Inter-Bold.otf);font-weight:700}
+@font-face{font-family:I;src:url(file:///usr/share/fonts/opentype/inter/Inter-ExtraBold.otf);font-weight:800}
+*{box-sizing:border-box;margin:0}
+body{font-family:I;color:#13294b}
+.cv{width:1152px;height:864px;position:relative;overflow:hidden;
+ background:radial-gradient(900px 600px at 10% 0%,#e4fbf4 0%,transparent 60%),radial-gradient(800px 700px at 100% 100%,#e3ecff 0%,transparent 60%),linear-gradient(160deg,#eefaf8,#e6f2fb)}
+svg{position:absolute;inset:0}
+text{font-family:I}
+</style></head><body>
+
+<!-- swb -->
+<div class="cv" id="swb"><svg viewBox="0 0 1152 864">
+<defs>
+ <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfeef7"/><stop offset="1" stop-color="#6fb9da"/></linearGradient>
+ <linearGradient id="danger" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a7a" stop-opacity=".55"/><stop offset="1" stop-color="#ff8a7a" stop-opacity=".12"/></linearGradient>
+ <filter id="sh"><feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#13294b" flood-opacity=".12"/></filter>
+</defs>
+<g id="swbg"></g>
+</svg></div>
+
+<!-- ladder -->
+<div class="cv" id="ladder"><svg viewBox="0 0 1152 864"><defs>
+ <linearGradient id="sea2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8f1f8"/><stop offset="1" stop-color="#5aa6d0"/></linearGradient>
+ <filter id="sh2"><feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#13294b" flood-opacity=".14"/></filter></defs>
+<g id="ldg"></g></svg></div>
+
+<!-- toxins -->
+<div class="cv" id="toxins"><svg viewBox="0 0 1152 864"><defs>
+ <radialGradient id="orb" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#d9f4fb"/><stop offset="1" stop-color="#9fd8ea"/></radialGradient>
+ <linearGradient id="arr" x1="0" x2="1"><stop offset="0" stop-color="#ffc93c" stop-opacity=".3"/><stop offset="1" stop-color="#ff6b5a"/></linearGradient>
+ <filter id="sh3"><feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#13294b" flood-opacity=".14"/></filter></defs>
+<g id="txg"></g></svg></div>
+
+<script>
+const ink="#13294b",mu="#3d5878",cy="#1fb0cf",gold="#ffc93c",coral="#ff6b5a";
+const T=(x,y,t,o={})=>`<text x="${x}" y="${y}" font-size="${o.s||26}" font-weight="${o.w||600}" fill="${o.f||ink}" text-anchor="${o.a||'start'}">${t}</text>`;
+/* ---------- SWB ---------- */
+{let s="";const X0=150,X1=1040,Ytop=190,Ybot=730,D=y=>Ytop+(Ybot-Ytop)*y/30;
+ // water
+ s+=`<rect x="${X0-40}" y="${Ytop}" width="${X1-X0+80}" height="${Ybot-Ytop+50}" rx="26" fill="url(#sea)" opacity=".85"/>`;
+ s+=`<path d="M${X0-40} ${Ytop} q 30 -10 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0" stroke="#fff" stroke-width="4" fill="none" opacity=".9"/>`;
+ // danger zone 0-4 m on ascent side
+ s+=`<rect x="${X0+620}" y="${Ytop}" width="${X1-X0-620+40}" height="${D(4)-Ytop}" fill="url(#danger)"/>`;
+ s+=`<line x1="${X0+620}" y1="${D(4)}" x2="${X1+40}" y2="${D(4)}" stroke="${coral}" stroke-width="3" stroke-dasharray="8 8"/>`;
+ // depth grid
+ [0,10,20,30].forEach(d=>{s+=`<line x1="${X0-40}" y1="${D(d)}" x2="${X1+40}" y2="${D(d)}" stroke="#fff" stroke-opacity=".55" stroke-width="2" stroke-dasharray="4 10"/>`+T(X0-56,D(d)+9,d+" m",{a:"end",s:26,w:700,f:mu});});
+ // profile points: descent then ascent
+ const P=[[X0,0,.21],[X0+150,10,.40],[X0+260,20,.57],[X0+400,30,.68],[X0+540,20,.39],[X0+650,10,.18],[X0+730,4,.10],[X0+800,0,.06]];
+ let path="M"+P.map(p=>p[0]+" "+D(p[1])).join(" L");
+ s+=`<path d="${path}" fill="none" stroke="#fff" stroke-width="10" stroke-linejoin="round" stroke-linecap="round" opacity=".7"/><path d="${path}" fill="none" stroke="${ink}" stroke-width="4" stroke-linejoin="round" stroke-dasharray="2 12" stroke-linecap="round"/>`;
+ const col=v=>v>=.3?"#5fd3a6":v>=.15?"#ffc93c":"#ff8a7a";
+ P.forEach(([x,d,v],i)=>{const lbl=v.toFixed(2);const w=92,h=46;let ly=D(d)-h/2;let lx=x-w/2;
+   if(d===0) ly=D(d)-h-26;
+   s+=`<g filter="url(#sh)"><rect x="${lx}" y="${ly}" width="${w}" height="${h}" rx="14" fill="${col(v)}"/><rect x="${lx}" y="${ly}" width="${w}" height="${h}" rx="14" fill="#fff" opacity=".25"/></g>`+T(x,ly+32,lbl,{a:"middle",s:26,w:800});
+   if(d===0) s+=`<circle cx="${x}" cy="${D(0)}" r="8" fill="${ink}"/>`;});
+ // annotations
+ s+=T(X0-40,82,"pO₂ in the lungs (bar)",{s:30,w:800});
+ s+=`<rect x="${X0+320}" y="57" width="30" height="30" rx="8" fill="#5fd3a6"/><rect x="${X0+354}" y="57" width="30" height="30" rx="8" fill="#ffc93c"/><rect x="${X0+388}" y="57" width="30" height="30" rx="8" fill="#ff8a7a"/>`+T(X0+428,82,"high → low",{s:24,w:600,f:mu});
+ s+=`<rect x="${X0+585}" y="59" width="30" height="26" rx="6" fill="url(#danger)" stroke="${coral}" stroke-width="2"/>`+T(X0+625,82,"below ~0.1 bar: blackout risk",{s:24,w:800,f:"#b3261e"});
+ s+=`<path d="M${X1+18} ${D(0)+6} l 12 0 l 0 ${D(10)-D(0)-12} l -12 0" stroke="${mu}" stroke-width="3" fill="none"/>`;
+ s+=T(X1+20,D(13)+4,"pressure halves",{a:"end",s:24,w:700,f:mu})+T(X1+20,D(13)+34,"in the last 10 m",{a:"end",s:24,w:700,f:mu});
+ s+=T(X0+60,Ybot+36,"descent",{s:24,w:700,f:"#fff"})+T(X0+560,Ybot+36,"ascent",{s:24,w:700,f:"#fff"});
+ document.getElementById("swbg").innerHTML=s;}
+/* ---------- LADDER ---------- */
+{let s="";const Y0=130,Y1=790,D=d=>Y0+(Y1-Y0)*d/40,X0=150;
+ s+=`<rect x="${X0}" y="${Y0}" width="900" height="${Y1-Y0+30}" rx="26" fill="url(#sea2)" opacity=".85"/>`;
+ s+=`<path d="M${X0} ${Y0} q 30 -10 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0" stroke="#fff" stroke-width="4" fill="none"/>`;
+ [0,10,20,30,40].forEach(d=>{s+=T(X0-18,D(d)+9,d+" m",{a:"end",s:26,w:700,f:mu})+`<line x1="${X0}" y1="${D(d)}" x2="${X0+900}" y2="${D(d)}" stroke="#fff" stroke-opacity=".5" stroke-width="2" stroke-dasharray="4 10"/>`;});
+ const L=[["AIDA1",10,"max 10 m","intro, no performance requirement","#5fd3a6"],["AIDA2",20,"max 20 m","STA 2:00 · DYNB 40 m · CWTB 12 m","#1fb0cf"],["AIDA3",30,"max 30 m","STA 2:45 · DYNB 55 m · CWTB 24 m","#ffc93c"],["AIDA4",38,"max 38 m","STA 3:30 · DYNB 70 m · CWTB 32 m · first aid","#ff8a7a"]];
+ L.forEach(([n,d,a,b,c],i)=>{const x=X0+50+i*62;s+=`<line x1="${x}" y1="${Y0}" x2="${x}" y2="${D(d)}" stroke="${c}" stroke-width="8" stroke-linecap="round"/><circle cx="${x}" cy="${D(d)}" r="12" fill="${c}" stroke="#fff" stroke-width="4"/>`;});
+ L.forEach(([n,d,a,b,c],i)=>{const x=X0+50+i*62,cx=x+34,cw=X0+900-24-cx,cy=D(d)-48;
+   s+=`<line x1="${x+12}" y1="${D(d)}" x2="${cx}" y2="${D(d)}" stroke="${c}" stroke-width="3"/>`;
+   s+=`<g filter="url(#sh2)"><rect x="${cx}" y="${cy}" width="${cw}" height="96" rx="18" fill="#fff" fill-opacity=".9" stroke="#fff"/></g>`;
+   s+=`<rect x="${cx+16}" y="${cy+14}" width="104" height="36" rx="10" fill="${c}"/>`+T(cx+68,cy+40,n,{a:"middle",s:22,w:800});
+   s+=T(cx+136,cy+42,a,{s:28,w:800})+T(cx+18,cy+80,b,{s:22,w:600,f:mu});});
+ document.getElementById("ldg").innerHTML=s;}
+/* ---------- TOXINS ---------- */
+{let s="";const cx=[150,363,576,789,1002],Y=400,R=88;
+ const fish=(x,y,k,fl="#7fb3d5")=>`<g transform="translate(${x},${y}) scale(${k})"><path d="M-40 0 C -20 -22, 20 -22, 34 0 C 20 22, -20 22, -40 0 Z" fill="${fl}" stroke="#13294b" stroke-opacity=".5" stroke-width="2"/><path d="M-38 0 L -58 -16 L -54 0 L -58 16 Z" fill="${fl}" stroke="#13294b" stroke-opacity=".5" stroke-width="2"/><circle cx="20" cy="-5" r="4" fill="#13294b"/></g>`;
+ const dots=(x,y,n,r)=>{let o="";let seed=n*7+1;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;for(let i=0;i<n;i++){const a=rnd()*6.28,d=Math.sqrt(rnd())*r;o+=`<circle cx="${x+Math.cos(a)*d}" cy="${y+Math.sin(a)*d}" r="4.5" fill="${coral}"/>`;}return o;};
+ s+=`<path d="M70 640 L 1060 590 L 1060 570 L 1100 600 L 1060 630 L 1060 610 L 70 660 Z" fill="url(#arr)"/>`;
+ cx.forEach((x,i)=>{s+=`<g filter="url(#sh3)"><circle cx="${x}" cy="${Y}" r="${R}" fill="url(#orb)" stroke="#fff" stroke-width="4"/></g>`;
+   if(i<4) s+=`<path d="M${x+R+14} ${Y} l 26 0 m -10 -10 l 10 10 l -10 10" stroke="${cy}" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;});
+ // 0 microplastics: small shards + few dots
+ {let o="";let seed=3;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;for(let i=0;i<16;i++){const x=cx[0]+(rnd()-.5)*120,y=Y+(rnd()-.5)*120;o+=`<rect x="${x}" y="${y}" width="${6+rnd()*8}" height="${3+rnd()*4}" transform="rotate(${rnd()*180} ${x} ${y})" fill="${['#7fb3d5','#ffc93c','#a78bfa','#5fd3a6'][i%4]}"/>`;}s+=o+dots(cx[0],Y,4,50);}
+ // 1 plankton
+ [[ -30,-20],[25,-30],[-10,25],[35,20],[0,-2]].forEach(([dx,dy])=>{s+=`<circle cx="${cx[1]+dx}" cy="${Y+dy}" r="14" fill="#bff0d8" stroke="#2f9e74" stroke-width="2"/><circle cx="${cx[1]+dx}" cy="${Y+dy}" r="4" fill="#2f9e74"/>`;}); s+=dots(cx[1],Y,7,55);
+ // 2 small fish
+ s+=fish(cx[2]-20,Y-30,.75)+fish(cx[2]+25,Y+10,.75)+fish(cx[2]-25,Y+42,.7)+dots(cx[2],Y,12,58);
+ // 3 big fish
+ s+=fish(cx[3],Y,1.55,"#6aa3c8")+dots(cx[3]-5,Y,22,40);
+ // 4 human
+ s+=`<circle cx="${cx[4]}" cy="${Y-38}" r="24" fill="#f3c9a8" stroke="#13294b" stroke-opacity=".5" stroke-width="2"/><path d="M${cx[4]-46} ${Y+62} C ${cx[4]-46} ${Y-2}, ${cx[4]+46} ${Y-2}, ${cx[4]+46} ${Y+62} Z" fill="#7fb3d5" stroke="#13294b" stroke-opacity=".5" stroke-width="2"/>`+dots(cx[4],Y+28,34,30);
+ const lab=[["microplastics","& toxins"],["plankton",""],["small fish",""],["big fish",""],["humans",""]];
+ cx.forEach((x,i)=>{s+=T(x,Y+R+50,lab[i][0],{a:"middle",s:28,w:700});if(lab[i][1])s+=T(x,Y+R+84,lab[i][1],{a:"middle",s:28,w:700});});
+ s+=T(576,720,"toxin concentration rises at every step",{a:"middle",s:30,w:800,f:"#b3261e"});
+ s+=`<circle cx="410" cy="200" r="8" fill="${coral}"/>`+T(426,209,"= toxin / microplastic in the body",{s:24,w:600,f:mu});
+ document.getElementById("txg").innerHTML=s;}
+</script></body></html>

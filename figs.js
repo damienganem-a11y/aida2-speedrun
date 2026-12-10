@@ -306,7 +306,7 @@ def("eardrum","Eardrum injuries","A perforation is a pinhole, a rupture is a lar
     s+=T(cx,126,t,{a:"middle",s:12,w:800,f:col});});
   return s;});
 
-def("swb","Shallow water blackout: why the last 10 m","Illustrative model of a 30 m dive. The O₂ left in the lungs drops steadily, but the pressure halves in the last 10 m.",262,()=>{
+def("swb","Shallow water blackout: why the last 10 m","Illustrative model of a 30 m dive. The O₂ left in the lungs drops steadily, but the pressure halves in the last 10 m: 0.18 bar at 10 m can fall below 0.1 bar around 4 m.",262,()=>{
   const st=[["0",.21],["10",.40],["20",.57],["30",.68],["20",.39],["10",.18],["0",.09]], X=k=>38+k*42, Y=v=>178-v*220;
   let s=L(32,20,32,180,{st:C.ln})+L(32,180,330,180,{st:C.ln})+T(10,24,"ppO₂",{s:10,f:C.mu})+T(10,36,"(bar)",{s:9,f:C.mu});
   [0,.2,.4,.6].forEach(v=>s+=T(28,Y(v)+4,v.toFixed(1),{a:"end",s:9.5,f:C.mu}));
