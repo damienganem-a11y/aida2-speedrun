@@ -804,6 +804,22 @@ body.notabs #app{padding-bottom:calc(env(safe-area-inset-bottom) + 96px)}
 .dpl2 .dt b{font-size:15.5px!important}.dpl2 .dgo{padding:7px 12px!important;font-size:13px!important}
 .qgrid .qb{font-size:12px!important}.qb img.ui{width:44px!important;height:44px!important}
 .dpl2 .dr.cur .ds{color:var(--mute)!important}
+
+/* v32: chapter header as in mockup 03 */
+.lhd2{display:flex;align-items:center;gap:6px;margin:4px 0 8px;min-height:150px}
+.lhd2 .lt{flex:1;min-width:0}
+.spill{display:inline-block;font-size:13px;font-weight:600;color:var(--mute);background:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.9);padding:3px 10px;border-radius:10px;margin-bottom:10px}
+.lhd2 .h1{font-size:30px;font-weight:700;letter-spacing:-.6px;line-height:1.12}
+.lhd2 .la{flex:none;width:44%;max-width:180px;font-size:56px;text-align:center}
+.lhd2 .la img{width:100%;aspect-ratio:1/0.92;object-fit:cover;display:block;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 58%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 58%,transparent 100%)}
+.lhd2 .la img.aida2{object-position:50% 40%}
+.tldr{font-size:14.5px!important;line-height:1.5!important;padding:16px 18px!important;border:1px solid rgba(160,214,236,.7)!important}
+.tldr small{font-size:12.5px!important;font-weight:600!important;letter-spacing:.4px!important;color:#1f8fb8!important}
+
+.ltop .x{width:40px!important;height:40px!important;font-size:18px!important}
+.ltop .hp,.ltop .aa{background:rgba(255,255,255,.75)!important;border:1px solid rgba(255,255,255,.9)!important;box-shadow:0 2px 6px -1px rgba(74,103,133,.08)!important}
+.step .tx b{font-size:15px!important;font-weight:600!important}.step .tx span{font-size:12.5px!important}
+h2.sec{font-weight:700!important;letter-spacing:-.2px}
 </style>
 <canvas id="fx"></canvas>
 <div id="app"></div>
@@ -1085,8 +1101,8 @@ const AA=`<button class="aa g" data-act="fs" aria-label="Text size"><span>A</spa
 /* ---------- LESSON ---------- */
 function lesson(id){
   const c=CH.find(x=>x.id===id)||CH[0], i=CH.indexOf(c), p0=me(), v=chPct(p0,c), s=stars(v), P=COURSE[c.id]||[];
-  const head=`<div class="ltop"><button class="x g" data-tab="dive" aria-label="Back">‹</button><span class="t">${MODES[p0.mode][0]} Stop ${i+1}/${CH.length}</span><span class="hr">${podHdr(c)}${AA}<span class="stars" style="font-size:16px">${[0,1,2].map(k=>`<span class="${k<s?"on":"off"}">★</span>`).join("")}</span></span></div>
-  <div class="lhd"><span class="lic"><img class="lart ${CUR.k}" src="img/ch/art/${CUR.k}-${c.id}.webp" alt="" onerror="this.replaceWith(document.createTextNode('${c.icon}'))"></span><h1 class="h1">${esc(c.title)}</h1></div>`;
+  const head=`<div class="ltop"><button class="x g" data-tab="dive" aria-label="Back">‹</button><span class="t"></span><span class="hr">${podHdr(c)}${AA}<span class="stars" style="font-size:16px">${[0,1,2].map(k=>`<span class="${k<s?"on":"off"}">★</span>`).join("")}</span></span></div>
+  <div class="lhd2"><div class="lt"><span class="spill">🎓 Stop ${i+1} / ${CH.length}</span><h1 class="h1">${esc(c.title)}</h1></div><span class="la"><img class="${CUR.k}" src="img/ch/art/${CUR.k}-${c.id}.webp" alt="" onerror="this.replaceWith(document.createTextNode('${c.icon}'))"></span></div>`;
   const nums=`<h2 class="sec">Numbers to know</h2><div class="nums">${c.numbers.map(n=>`<div class="num g"><b>${esc(n[0])}</b><span>${esc(n[1])}</span></div>`).join("")}</div>`;
   const traps=`<h2 class="sec">Exam traps</h2>${c.traps.map(t=>`<div class="trap g"><small>⚠ TRAP</small>${esc(t)}</div>`).join("")}`;
   const lis="";
@@ -1100,8 +1116,8 @@ function lesson(id){
     <button class="step g press final" data-go="quiz" data-arg="ch:${c.id}"><span class="n">🏁</span><span class="tx"><b>Chapter test</b><span>All ${c.qs.length} questions · ${v}% mastered</span></span>${nx<0?`<span class="spill go">READY</span>`:`<span class="spill lt">AFTER PARTS</span>`}</button></div>
     ${nums}${traps}
     <div class="endcta"><div>${nx>=0?`<button class="btn y stack2" data-go="part" data-arg="${c.id}:${nx}"><span>${nd?"Continue":"Start"} · Part ${nx+1} of ${P.length}</span><small>${esc(P[nx].t)}</small></button>`:`<button class="btn y stack2" data-go="quiz" data-arg="ch:${c.id}"><span>Chapter test · ${c.qs.length} questions</span><small>all parts done 📚</small></button>`}</div></div>`;}
-  return `<div class="ltop"><button class="x g" data-tab="dive" aria-label="Back">‹</button><span class="t">${MODES[p0.mode][0]} Stop ${i+1}/${CH.length}</span><span class="hr">${podHdr(c)}${AA}<span class="stars" style="font-size:16px">${[0,1,2].map(k=>`<span class="${k<s?"on":"off"}">★</span>`).join("")}</span></span></div>
-  <div class="lhd"><span class="lic"><img class="lart ${CUR.k}" src="img/ch/art/${CUR.k}-${c.id}.webp" alt="" onerror="this.replaceWith(document.createTextNode('${c.icon}'))"></span><h1 class="h1">${esc(c.title)}</h1></div>
+  return `<div class="ltop"><button class="x g" data-tab="dive" aria-label="Back">‹</button><span class="t"></span><span class="hr">${podHdr(c)}${AA}<span class="stars" style="font-size:16px">${[0,1,2].map(k=>`<span class="${k<s?"on":"off"}">★</span>`).join("")}</span></span></div>
+  <div class="lhd2"><div class="lt"><span class="spill">🎓 Stop ${i+1} / ${CH.length}</span><h1 class="h1">${esc(c.title)}</h1></div><span class="la"><img class="${CUR.k}" src="img/ch/art/${CUR.k}-${c.id}.webp" alt="" onerror="this.replaceWith(document.createTextNode('${c.icon}'))"></span></div>
   <div class="tldr g"><small>TL;DR</small>${esc(c.tldr)}</div>${lis}
   <h2 class="sec">Numbers to know</h2>
   <div class="nums">${c.numbers.map(n=>`<div class="num g"><b>${esc(n[0])}</b><span>${esc(n[1])}</span></div>`).join("")}</div>
