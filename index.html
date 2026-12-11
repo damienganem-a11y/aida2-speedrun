@@ -506,7 +506,10 @@ html,body{overscroll-behavior-x:none}
 .dr{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 8px 10px 4px;border-radius:18px;position:relative;z-index:1;transition:background .15s}
 .dr:active{background:rgba(20,169,201,.08)}
 .dd{width:46px;height:46px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:24px;background:#fff;border:2px solid rgba(15,42,68,.16);margin-left:0}
-.dr.done .dd{background:var(--cyan);border-color:var(--cyan);color:#fff;font-weight:900;font-size:20px}
+.dr.done .dd{border-color:var(--cyan);border-width:3px}
+.dd{position:relative}.dd .chi{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.dd.im{width:56px;height:56px;border:0;background:transparent;box-shadow:none}.dr.cur .dd.im{background:transparent}
+.dck{position:absolute;right:-4px;bottom:-4px;width:20px;height:20px;border-radius:50%;background:var(--cyan);color:#fff;font-style:normal;font-size:12px;font-weight:900;display:grid;place-items:center;box-shadow:0 0 0 2px #fff}
 .dr.part .dd{border-color:var(--cyan)}
 .dr.cur .dd{border:0;background:radial-gradient(circle at 35% 30%,#fff6c8,#ffc94a 55%,#f2a020);box-shadow:0 0 0 5px rgba(246,173,43,.2),0 0 16px rgba(246,173,43,.55);animation:pulse2 2.4s ease-in-out infinite}
 @keyframes pulse2{50%{box-shadow:0 0 0 8px rgba(246,173,43,.14),0 0 22px rgba(246,173,43,.7)}}
@@ -787,6 +790,8 @@ const totalM=p=>ALLQ.filter(q=>mastered(p,q.id)).length;
 const depthOf=p=>p?+(MAXD*totalM(p)/ALLQ.length).toFixed(1):0;
 const mistakes=p=>ALLQ.filter(q=>cOf(p).q[q.id]&&!cOf(p).q[q.id].last);
 const bestExam=p=>p.exams.length?Math.max(...p.exams.map(e=>Math.round(100*e.s/e.t))):null;
+/* lesson icon: img/ch/<course>-<chapter>.webp when it exists, else the emoji (docs/LESSON-ICONS.md) */
+const chIcon=c=>`<img class="chi" src="img/ch/${CUR.k}-${c.id}.webp" alt="" onload="this.parentNode.classList.add('im')" onerror="this.replaceWith(document.createTextNode(this.dataset.e))" data-e="${c.icon}">`;
 const TIMG=id=>`<img class="bimg" src="img/tro/${id}.webp" alt="" onerror="this.outerHTML='<div class=e>'+(this.dataset.e||'🏅')+'</div>'" data-e="">`;
 function rankOf(xp){let i=0;RANKS.forEach((r,k)=>{if(xp>=r[0])i=k;});const nx=RANKS[i+1];return{i,name:RANKS[i][1],e:RANKS[i][2],from:RANKS[i][0],to:nx?nx[0]:null,pct:nx?(xp-RANKS[i][0])/(nx[0]-RANKS[i][0]):1};}
 function av(p,s){return `<span class="av" style="background:${p.color};${s?`width:${s}px;height:${s}px;font-size:${s*.4}px`:""}">${esc((p.name||"?").charAt(0).toUpperCase())}</span>`;}
@@ -865,7 +870,7 @@ function dive(){
   const rows=CH.map((c,i)=>{const v=chPct(p,c), s=stars(v), cls=v===100?"done":i===curI?"cur":v>0?"part":"todo";
     const sub=p.mode==="full"?`${partsDone(p,c)}/${(COURSE[c.id]||[]).length} parts`:`${c.qs.length} questions`;
     const ds=v===100?"Mastered ✓":i===curI?(v?`In progress · ${v}%`:"Next dive"):v>0?`${v}% · ${sub}`:sub;
-    return `<li><button class="dr ${cls}" data-go="lesson" data-arg="${c.id}"><span class="dd">${v===100?"✓":c.icon}</span><span class="dt"><small>Stop ${i+1}</small><b>${esc(c.title)}</b><span class="ds">${ds}</span></span><span class="dx">${i===curI?`<span class="dtag">${v?"CONTINUE":"DIVE"}</span>`:"›"}${v>0?`<span class="stars">${[0,1,2].map(k=>`<span class="${k<s?"on":"off"}">★</span>`).join("")}</span>`:""}</span></button></li>`;}).join("");
+    return `<li><button class="dr ${cls}" data-go="lesson" data-arg="${c.id}"><span class="dd">${chIcon(c)}${v===100?'<i class="dck">✓</i>':""}</span><span class="dt"><small>Stop ${i+1}</small><b>${esc(c.title)}</b><span class="ds">${ds}</span></span><span class="dx">${i===curI?`<span class="dtag">${v?"CONTINUE":"DIVE"}</span>`:"›"}${v>0?`<span class="stars">${[0,1,2].map(k=>`<span class="${k<s?"on":"off"}">★</span>`).join("")}</span>`:""}</span></button></li>`;}).join("");
   return `
   ${CHAL?`<div class="g banner"><b>🏁 ${esc(CHAL.n)}</b> scored <b>${CHAL.s}/${CHAL.t}</b> and challenged you to the same ${(CRS[CHAL.k]||CRS.aida2).name} mock exam.<div class="row" style="margin-top:12px"><button class="btn" style="min-height:48px" data-act="takechal">Accept</button><button class="btn gl" style="min-height:48px" data-act="dropchal">Later</button></div></div>`:""}
   <div class="brand"><img src="icon-192.png" alt=""><span class="wm">Ducky Dive</span><div class="hi"><b>Hi ${esc(p.name)} 👋</b><small><img class="rke" src="img/tro/r${rk.i}.webp" alt="">${rk.name} · ${p.xp} XP</small><div class="xpbar"><i style="width:${rk.pct*100}%"></i></div></div></div>
