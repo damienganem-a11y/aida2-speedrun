@@ -851,6 +851,25 @@ h2.sec{font-weight:700!important;letter-spacing:-.2px}
 .bxcy svg{width:36px;height:36px}.bxcy .r0{fill:none;stroke:rgba(190,231,247,.8);stroke-width:4}.bxcy .r1{fill:none;stroke:#7fb7cf;stroke-width:4;stroke-linecap:round}
 .bx .tctl .btn{min-height:46px;font-size:15px}
 .bx .tsq{margin:38px auto 30px!important}.bx .seg{min-width:112px!important}
+
+/* v34: onboarding as in mockup 01 */
+.obh{display:flex;align-items:center;justify-content:center;height:44px;margin:4px 0 14px}
+.obh b{display:flex;align-items:center;gap:8px;font-size:19px;font-weight:700}.obh b img{width:30px;height:30px;border-radius:9px}
+.obt{font-size:30px!important;font-weight:700!important;letter-spacing:-.6px!important;margin:2px 0 4px!important}
+.obs{font-size:16px!important;margin-bottom:16px!important}
+.obn{font-size:13.5px!important;margin-top:6px}
+.occ,.ocm{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px;margin-bottom:12px;border-radius:20px}
+.occ img{width:88px;height:96px;object-fit:cover;border-radius:14px;flex:none}
+.ocm img{width:64px;height:64px;object-fit:cover;border-radius:14px;flex:none;background:#D9F2FC}
+.oct{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.oct b{font-size:17px;font-weight:600;line-height:1.25}
+.oct>span{font-size:13.5px;color:var(--mute);line-height:1.35}
+.oct em{align-self:flex-end;font-style:normal;font-size:14px;font-weight:600;color:#2a7f9e;background:rgba(190,231,247,.6);padding:5px 14px;border-radius:12px;margin-top:6px}
+.occ.on,.ocm.on{border:1.5px solid rgba(120,200,220,.9)!important;box-shadow:0 0 0 3px rgba(245,200,100,.18),0 10px 24px -10px rgba(14,42,71,.2)!important}
+.occ.on em{color:#1E7E58;background:rgba(30,158,99,.14)}
+.ocm.on{background:rgba(255,248,232,.92)!important;border-color:rgba(245,166,35,.55)!important}
+.rec{font-style:normal;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#b06f00;background:var(--amber);padding:2px 8px;border-radius:8px;margin-left:6px;vertical-align:2px}
+.obt{font-size:32px!important}.oct b{font-size:18px!important}.oct>span{font-size:14.5px!important}.occ img{width:100px!important;height:108px!important}.ocm img{width:72px!important;height:72px!important}.occ,.ocm{padding:16px!important}
 </style>
 <canvas id="fx"></canvas>
 <div id="app"></div>
@@ -1065,18 +1084,20 @@ function dive(){
 }
 function courseBar(p){return `<div class="crs g">${Object.values(CRS).map(c=>`<button class="${p.course===c.k?"on":""}" data-act="setcourse" data-arg="${c.k}"><span class="ce">${c.icon}</span><span class="ct"><b>${c.name}</b><small>${c.maxd} m · ${c.CH.length} stops</small></span></button>`).join("")}</div>`;}
 function courses(a){const p=me(), first=a&&a.first;
-  return `${first?"":`<div class="ltop"><button class="x g" data-tab="dive" aria-label="Back">‹</button><span class="t">Each course keeps its own progress</span></div>`}
-  <h1 class="h1" style="margin:${first?"30px":"4px"} 0 6px">${first?"Which course<br>are you doing?":"Choose your course"}</h1>
-  <p class="sub" style="margin-bottom:18px">Switch any time from the top of the dive map. Each course has its own dive map, XP, badges and exam.</p>
-  ${Object.values(CRS).map(c=>`<button class="mcard g press ${p.course===c.k&&!first?"on":""}" data-act="pickcourse" data-arg="${c.k}${first?":first":""}"><img class="mart" src="img/ch/art/${c.k}-intro.webp" alt=""><div class="top"><span class="e">${c.icon}</span><b>${c.full}</b><span class="tag">${c.maxd} m</span></div><p>${c.sub}. ${c.CH.length} chapters, ${c.ALLQ.length} questions.</p><ul><li>Requirements: ${c.req}</li><li>Mock exam: ${EXAM_N} questions · ${EXAM_MIN} min · pass at 75%</li></ul></button>`).join("")}`;}
-function modeBar(p){const m=MODES[p.mode];const sub=p.mode==="full"?`${allPartsDone(p)}/${nParts()} parts done`:p.mode==="standard"?"Explained chapters + quizzes":"Essentials + quizzes";
-  return `<button class="modebar g press" data-go="modes"><span class="mi">${m[0]}</span><span class="mt"><small>Your level</small><b>${m[1]}</b><span>${sub}</span></span><span class="ch">Change ›</span></button>`;}
-/* ---------- MODES ---------- */
+  return `${first?`<div class="obh"><span></span><b><img src="icon-192.png" alt="">Ducky Dive</b><span></span></div>`:`<div class="ltop"><button class="x g" data-tab="dive" aria-label="Back">‹</button><span class="t">Each course keeps its own progress</span></div>`}
+  <span class="spill">🎓 ${first?"Select your level":"Your course"}</span>
+  <h1 class="h1 obt">${first?`Welcome aboard,<br>${esc(p.name)}`:"Choose your course"}</h1>
+  <p class="sub obs">Which course are you doing?</p>
+  ${Object.values(CRS).map(c=>{const on=p.course===c.k&&!first||first&&c.k==="aida2";return `<button class="occ g press ${on?"on":""}" data-act="pickcourse" data-arg="${c.k}${first?":first":""}"><img src="img/ch/art/${c.k}-intro.webp" alt=""><span class="oct"><b>${c.name} course • ${c.maxd} m</b><span>${c.CH.length} chapters • ${c.ALLQ.length} questions • ${c.k==="aida2"?"AIDA 2":"AIDA 3"} theory</span><em>${on?"Select ✓":"Choose"}</em></span></button>`;}).join("")}
+  <p class="sub obn">Each course has its own dive map, XP, badges and exam. Switch any time from the top of the dive map.</p>`;}
+const MODE_ART={full:"img/tro/book.webp",standard:"img/tro/goal.webp",speed:"img/tro/blitz10.webp"};
 function modes(a){const p=me(), first=a&&a.first;
-  return `${first?"":`<div class="ltop"><button class="x g" data-tab="dive" aria-label="Back">‹</button><span class="t">Switch any time, progress is kept</span></div>`}
-  <h1 class="h1" style="margin:${first?"30px":"4px"} 0 6px">${first?"How deep do you<br>want to go?":"Choose your level"}</h1>
-  <p class="sub" style="margin-bottom:18px">Same quizzes, XP, badges and dive map in every level. Only the lessons change.</p>
-  ${Object.entries(MODES).map(([k,m])=>`<button class="mcard g press ${p.mode===k?"on":""}" data-act="setmode" data-arg="${k}"><div class="top"><span class="e">${m[0]}</span><b>${m[1]}</b><span class="tag">${p.mode===k&&!first?"Current":first&&k==="full"?"Recommended":m[3]}</span></div><p>${m[2]}</p><ul>${m[4].map(x=>`<li>${x}</li>`).join("")}</ul></button>`).join("")}`;}
+  return `${first?`<div class="obh"><span></span><span></span><span></span></div>`:`<div class="ltop"><button class="x g" data-tab="dive" aria-label="Back">‹</button><span class="t">Switch any time, progress is kept</span></div>`}
+  <span class="spill">🎓 ${first?"Step 2 of 2":"Study pace"}</span>
+  <h1 class="h1 obt">How fast do you want to learn?</h1>
+  <p class="sub obs">Choose your study pace (change anytime)</p>
+  ${Object.entries(MODES).map(([k,m])=>`<button class="ocm g press ${p.mode===k?"on":""}" data-act="setmode" data-arg="${k}"><img src="${MODE_ART[k]}" alt=""><span class="oct"><b>${m[1]}${k==="full"?' <i class="rec">Recommended</i>':""}</b><span>${{full:"All theory, detailed parts, mini-quizzes and chapter tests",standard:"Key concepts, essential facts and quizzes",speed:"Quick summary, key numbers, exam traps"}[k]} • ${m[3]}</span></span></button>`).join("")}
+  <p class="sub obn" style="text-align:center">Tap a pace to start diving. You can change it anytime from the dive map.</p>`;}
 /* ---------- PART (Full course) ---------- */
 function part(arg){const [cid,ks]=String(arg).split(":"), k=+ks, c=CH.find(x=>x.id===cid), P=COURSE[cid], pt=P[k], p=me(), done=p.parts[cid+":"+k];
   return `<div class="fh"><button class="x g" data-go="lesson" data-arg="${cid}" aria-label="Back">‹</button><div class="prog"><i style="width:${(k+1)/P.length*100}%"></i></div><span class="meta">Part ${k+1}/${P.length}</span>${AA}</div>
