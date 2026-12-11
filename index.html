@@ -729,9 +729,9 @@ const BADGES=[
  ["buddy","🤝","Challenger","Send a buddy challenge"],
  ["rank4","🐬","Blue Diver","Reach 800 XP"],
  ["book","📚","Bookworm","Finish every part of a chapter (Full course)"]];
-const MODES={speed:["⚡","Speedrun","The essentials only: TL;DR, key numbers, exam traps, then the chapter quiz.","≈ 2 min / chapter",["Fastest way to exam-ready","Best if you've done a course before"]],
+const MODES={full:["🎓","Full course","Every chapter split into parts: read a part, mini-quiz, next part… then the full chapter test. The complete course theory.","≈ 15 min / chapter",["Every detail of the manual, in plain words","Learn step by step, quiz as you go"]],
  standard:["📘","Standard","Each chapter explained topic by topic in short paragraphs, plus key numbers and traps, then the chapter quiz.","≈ 5 min / chapter",["Understand the why, not just the what","Good balance of depth and speed"]],
- full:["🎓","Full course","Every chapter split into parts: read a part, mini-quiz, next part… then the full chapter test. The complete course theory.","≈ 15 min / chapter",["Every detail of the manual, in plain words","Learn step by step, quiz as you go"]]};
+ speed:["⚡","Speedrun","The essentials only: TL;DR, key numbers, exam traps, then the chapter quiz.","≈ 2 min / chapter",["Fastest way to exam-ready","Best if you've done a course before"]]};
 const nParts=()=>CH.reduce((a,c)=>a+(COURSE[c.id]||[]).length,0);
 const partsDone=(p,c)=>(COURSE[c.id]||[]).filter((x,k)=>p.parts[c.id+":"+k]).length;
 const allPartsDone=p=>CH.reduce((a,c)=>a+partsDone(p,c),0);
@@ -744,7 +744,7 @@ function fix(p){ p.cs=p.cs||{};
   Object.keys(CRS).forEach(k=>{const s=p.cs[k]=p.cs[k]||{}; s.q=s.q||{}; s.exams=s.exams||[]; s.blitz=s.blitz||0; s.xp=s.xp||0; s.badges=s.badges||{}; s.mast=s.mast||{}; s.parts=s.parts||{};});
   if(!CRS[p.course]) p.course="aida2";
   PER.forEach(k=>Object.defineProperty(p,k,{get(){return this.cs[this.course][k];},set(v){this.cs[this.course][k]=v;},enumerable:false,configurable:true}));
-  p.streak=p.streak||{d:"",n:0}; p.day=p.day||{d:"",n:0}; p.mode=p.mode||"speed"; return p; }
+  p.streak=p.streak||{d:"",n:0}; p.day=p.day||{d:"",n:0}; p.mode=p.mode||"full"; return p; }
 const cOf=x=>x.cs[CUR.k];
 function save(){ try{localStorage.setItem(KEY,JSON.stringify(mem));}catch(e){} }
 load();
@@ -885,7 +885,7 @@ function modes(a){const p=me(), first=a&&a.first;
   return `${first?"":`<div class="ltop"><button class="x g" data-tab="dive" aria-label="Back">‹</button><span class="t">Switch any time, progress is kept</span></div>`}
   <h1 class="h1" style="margin:${first?"30px":"4px"} 0 6px">${first?"How deep do you<br>want to go?":"Choose your level"}</h1>
   <p class="sub" style="margin-bottom:18px">Same quizzes, XP, badges and dive map in every level. Only the lessons change.</p>
-  ${Object.entries(MODES).map(([k,m])=>`<button class="mcard g press ${p.mode===k?"on":""}" data-act="setmode" data-arg="${k}"><div class="top"><span class="e">${m[0]}</span><b>${m[1]}</b><span class="tag">${p.mode===k&&!first?"Current":m[3]}</span></div><p>${m[2]}</p><ul>${m[4].map(x=>`<li>${x}</li>`).join("")}</ul></button>`).join("")}`;}
+  ${Object.entries(MODES).map(([k,m])=>`<button class="mcard g press ${p.mode===k?"on":""}" data-act="setmode" data-arg="${k}"><div class="top"><span class="e">${m[0]}</span><b>${m[1]}</b><span class="tag">${p.mode===k&&!first?"Current":first&&k==="full"?"Recommended":m[3]}</span></div><p>${m[2]}</p><ul>${m[4].map(x=>`<li>${x}</li>`).join("")}</ul></button>`).join("")}`;}
 /* ---------- PART (Full course) ---------- */
 function part(arg){const [cid,ks]=String(arg).split(":"), k=+ks, c=CH.find(x=>x.id===cid), P=COURSE[cid], pt=P[k], p=me(), done=p.parts[cid+":"+k];
   return `<div class="fh"><button class="x g" data-go="lesson" data-arg="${cid}" aria-label="Back">‹</button><div class="prog"><i style="width:${(k+1)/P.length*100}%"></i></div><span class="meta">Part ${k+1}/${P.length}</span>${AA}</div>
