@@ -183,6 +183,7 @@ svg.i{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke
 .jump{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px;justify-content:center}
 .jump button{width:38px;height:38px;border-radius:12px;font-size:13px;font-weight:700;background:rgba(255,255,255,.08)}
 .jump button.a{background:rgba(67,217,232,.35)}.jump button.c{background:#fff;color:#04314c}
+.jump.strip{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;margin:4px -18px 12px;padding:2px 18px;scrollbar-width:none;scroll-snap-type:x proximity}.jump.strip::-webkit-scrollbar{display:none}.jump.strip button{flex:none;scroll-snap-align:center}
 </style>
 
 <style>
@@ -834,6 +835,7 @@ function render(){
   const focus=["lesson","quiz","sheet","who","part","modes","courses","pods","tsetup","trun","tdone"].includes(view.name)||(view.name==="exam"&&E&&!E.done)||(view.name==="blitz"&&B&&!B.done)||!p;
   $("#app").innerHTML=V(view.arg)+(focus?"":tabs());document.body.classList.toggle("notabs",!!focus);
   bind();if(["lesson","part","sheet"].includes(view.name))hlNums($("#app"));
+  {const js=$("#ejs"),c=js&&js.querySelector(".c");if(c)js.scrollLeft=c.offsetLeft-js.clientWidth/2+c.offsetWidth/2;}
   if(view.name==="dive"&&!scrolled){ scrolled=true; const c=$(".dr.cur"); if(c&&totalM(p)>0) setTimeout(()=>c.scrollIntoView({block:"center",behavior:"smooth"}),350); }
 }
 const I={
@@ -917,7 +919,7 @@ function part(arg){const [cid,ks]=String(arg).split(":"), k=+ks, c=CH.find(x=>x.
   return `<div class="fh"><button class="x g" data-go="lesson" data-arg="${cid}" aria-label="Back">‹</button><div class="prog"><i style="width:${(k+1)/P.length*100}%"></i></div><span class="meta">Part ${k+1}/${P.length}</span>${AA}</div>
   <div class="cat">${c.icon} ${esc(c.title)}</div><h1 class="h1" style="font-size:30px;margin-bottom:16px">${esc(pt.t)}</h1>
   <div class="body g">${pt.body}${figsFor(cid,k)}</div>
-  <div class="endcta"><div><button class="btn y stack2" data-go="quiz" data-arg="pt:${cid}:${k}"><span>${done?"Redo":"Mini-quiz"} · ${pt.q.length} question${pt.q.length>1?"s":""}</span><small>${done?`best ${done}% · `:""}75% to complete the part</small></button></div></div>`;}
+  <div class="endcta"><div><button class="btn y stack2" data-go="quiz" data-arg="pt:${cid}:${k}"><span>${done?"Redo the mini-quiz":"Start the mini-quiz"} · ${pt.q.length} question${pt.q.length>1?"s":""} →</span><small>${done?`best ${done}% · `:""}75% to complete the part</small></button></div></div>`;}
 /* ---------- WHO (onboarding / players) ---------- */
 function who(){
   const ps=Object.entries(mem.players);
@@ -1082,10 +1084,10 @@ function exam(){
     ${p.exams.length?`<h2 class="sec">History</h2><div class="g brk">${p.exams.slice(-6).reverse().map(e=>{const v=Math.round(100*e.s/e.t);return `<div class="r"><span>${new Date(e.d).toLocaleDateString()}</span><b class="${v>=75?"pass":"fail"}">${v}%</b><div class="b"><i style="width:${v}%;background:${v>=75?"var(--green)":"var(--coral)"}"></i></div></div>`;}).join("")}</div>`:""}`;}
   const it=E.list[E.i], q=it.q, left=Math.max(0,E.end-Date.now()), an=E.list.filter(x=>x.pick!==null).length;
   return `<div class="fh"><button class="x g" data-act="quitexam" aria-label="Close">✕</button><div class="prog"><i style="width:${an/E.list.length*100}%"></i></div><span class="meta timer ${left<120000?"low":""}" id="tm">${fmt(left)}</span></div>
+  <div class="jump strip" id="ejs">${E.list.map((x,k)=>`<button class="${k===E.i?"c":x.pick!==null?"a":""}" data-act="ejump" data-arg="${k}">${k+1}</button>`).join("")}</div>
   <div class="cat">Question ${E.i+1} of ${E.list.length} · ${an} answered</div>
   <div class="q">${esc(q.q)}</div>
   <div class="opts">${it.order.map((oi,k)=>`<button class="opt g ${it.pick===k?"sel":""}" data-act="eans" data-arg="${k}"><span class="k">${"ABCD"[k]}</span><span>${esc(q.a[oi])}</span></button>`).join("")}</div>
-  <div class="jump">${E.list.map((x,k)=>`<button class="${k===E.i?"c":x.pick!==null?"a":""}" data-act="ejump" data-arg="${k}">${k+1}</button>`).join("")}</div>
   <div class="bottom"><div><button class="btn gl" data-act="eprev" ${E.i?"":"style='opacity:.4'"}>‹</button>${E.i+1<E.list.length?`<button class="btn" data-act="enext">Next</button>`:`<button class="btn y" data-act="esubmit">Submit exam</button>`}</div></div>`;}
 let armed={};
 function confirm2(k,msg){if(Date.now()-(armed[k]||0)<4000){armed[k]=0;return true;}armed[k]=Date.now();toast(msg);return false;}
