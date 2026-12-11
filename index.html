@@ -492,7 +492,7 @@ html,body{overscroll-behavior-x:none}
 .gpills{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
 .gpills span{font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:99px;background:rgba(20,169,201,.12);color:var(--ice)}
 .gpills span.t{background:rgba(246,173,43,.16);color:var(--goldt)}
-.qgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:2px 0 12px}
+.qgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:2px 0 12px}
 .qb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:78px;padding:10px 6px;border-radius:20px;font-size:13.5px;font-weight:700;position:relative}
 .qb svg.i{color:var(--cyan);width:24px;height:24px}
 .qb[disabled]{opacity:.5}
@@ -861,7 +861,7 @@ function dive(){
   const R=84, C=2*Math.PI*R, ticks=Array.from({length:60},(_,k)=>{const a=k/60*2*Math.PI-Math.PI/2, mj=k%5===0, r1=mj?62:66, r2=71;return `<line x1="${(100+r1*Math.cos(a)).toFixed(1)}" y1="${(100+r1*Math.sin(a)).toFixed(1)}" x2="${(100+r2*Math.cos(a)).toFixed(1)}" y2="${(100+r2*Math.sin(a)).toFixed(1)}" stroke="rgba(15,42,68,${mj?.32:.16})" stroke-width="${mj?2:1.2}" stroke-linecap="round"/>`;}).join("");
   const ea=pct*2*Math.PI-Math.PI/2, ex=100+R*Math.cos(ea), ey=100+R*Math.sin(ea);
   const doneUpTo=(()=>{let k=0;while(k<CH.length&&chPct(p,CH[k])===100)k++;return k;})();
-  const QI={quick:'<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M10 2h4M12 2v3"/></svg>',fix:'<svg class="i" viewBox="0 0 24 24"><path d="M4 20l10-10M14 4l1 2.5L17.5 7.5 15 8.5 14 11l-1-2.5L10.5 7.5 13 6.5z"/><path d="M19 13l.6 1.4L21 15l-1.4.6L19 17l-.6-1.4L17 15l1.4-.6z"/></svg>',sheet:'<svg class="i" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/></svg>'};
+  const QI={pod:'<svg class="i" viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="5" height="7" rx="2"/><rect x="16" y="14" width="5" height="7" rx="2"/></svg>',quick:'<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M10 2h4M12 2v3"/></svg>',fix:'<svg class="i" viewBox="0 0 24 24"><path d="M4 20l10-10M14 4l1 2.5L17.5 7.5 15 8.5 14 11l-1-2.5L10.5 7.5 13 6.5z"/><path d="M19 13l.6 1.4L21 15l-1.4.6L19 17l-.6-1.4L17 15l1.4-.6z"/></svg>',sheet:'<svg class="i" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/></svg>'};
   const rows=CH.map((c,i)=>{const v=chPct(p,c), s=stars(v), cls=v===100?"done":i===curI?"cur":v>0?"part":"todo";
     const sub=p.mode==="full"?`${partsDone(p,c)}/${(COURSE[c.id]||[]).length} parts`:`${c.qs.length} questions`;
     const ds=v===100?"Mastered ✓":i===curI?(v?`In progress · ${v}%`:"Next dive"):v>0?`${v}% · ${sub}`:sub;
@@ -880,12 +880,13 @@ function dive(){
       <div class="gc"><div><b>${d}<small>m</small></b><span>of ${MAXD} m</span></div></div><img class="duck" src="img/duck.webp" alt="" style="left:${(ex/2).toFixed(1)}%;top:${(ey/2).toFixed(1)}%"></div>
     <div class="gl">Your depth</div>
     <div class="gm">${msg}</div>
-    <div class="gpills"><span>${totalM(p)}/${ALLQ.length} mastered</span><span class="t">Today ${tn}/${GOAL}</span><span class="s">🔥 ${st} day${st===1?"":"s"}</span></div>
+    <div class="gpills"><span>${totalM(p)}/${ALLQ.length} mastered</span><span class="t" title="Questions answered today (daily goal)">🎯 ${tn}/${GOAL} today</span><span class="s">🔥 ${st} day${st===1?"":"s"}</span></div>
   </div>
   <div class="qgrid">
     <button class="qb g press" data-go="quiz" data-arg="random">${QI.quick}Quick 10</button>
     <button class="qb g press" data-go="quiz" data-arg="mistakes" ${mk?"":"disabled"}>${QI.fix}Fix mistakes${mk?`<span class="n">${mk}</span>`:""}</button>
     <button class="qb g press" data-go="sheet">${QI.sheet}Cheat sheet</button>
+    <button class="qb g press" data-go="pods">${QI.pod}Listen</button>
   </div>
   <div class="dp g"><div class="dph"><b>Dive path</b><span>${MAXD} m · ${CH.length} stops</span></div>
   <ol class="dpl" style="--fill:calc((100% - 60px) * ${(doneUpTo/CH.length).toFixed(3)})">${rows}
@@ -1039,7 +1040,7 @@ function partResults(){const p=me(), {cid,k}=Q.part, c=CH.find(x=>x.id===cid), P
       ${ok?(nx>=0?`<button class="btn y stack2" data-go="part" data-arg="${cid}:${nx}"><span>Next · Part ${nx+1} of ${P.length}</span><small>${esc(P[nx].t)}</small></button>`:`<button class="btn y" data-go="quiz" data-arg="ch:${cid}">🏁 Chapter test · ${c.qs.length} q</button>`):`<button class="btn y" data-go="part" data-arg="${cid}:${k}">Reread the part</button>`}
       <div class="row">${ok?"":`<button class="btn gl" data-go="quiz" data-arg="pt:${cid}:${k}">Retry</button>`}<button class="btn gl" data-go="lesson" data-arg="${cid}">Chapter path</button></div>
     </div></div>${miss.length?`<h2 class="sec">What you missed</h2>`+miss.map(missCard).join(""):""}`;}
-function lvlBlock(p){const r=rankOf(p.xp);return `<div class="lvl"><div class="top"><span>${r.e} ${r.name}</span><span>${r.to?`${p.xp}/${r.to} XP`:`${p.xp} XP · max rank`}</span></div><div class="bar"><i style="width:${r.pct*100}%"></i></div></div>`;}
+function lvlBlock(p,label){const r=rankOf(p.xp);return `<div class="lvl"><div class="top"><span>${label||`${r.e} ${r.name}`}</span><span>${r.to?`${p.xp}/${r.to} XP`:`${p.xp} XP · max rank`}</span></div><div class="bar"><i style="width:${r.pct*100}%"></i></div></div>`;}
 function missCard(x){const q=x.q;return `<div class="miss g"><div class="mq">${esc(q.q)}</div>${x.pick!=null?`<div class="my">${esc(q.a[x.order[x.pick]])}</div>`:`<div class="my">No answer</div>`}<div class="ma">✓ ${esc(q.a[0])}</div><div class="me">${esc(q.e)}</div></div>`;}
 function results(r){
   if(r.mode==="exam") return examResults();
@@ -1125,7 +1126,7 @@ function sheet(){return `<div class="ltop"><button class="x g" data-tab="dive" a
 function meView(){
   const p=me(), r=rankOf(p.xp), be=bestExam(p), nb=Object.keys(p.badges).length;
   const ps=Object.entries(mem.players).map(([id,x])=>({id,x})).sort((a,b)=>cOf(b.x).xp-cOf(a.x).xp);
-  return `<div class="g prof">${av(p,76)}<h2>${esc(p.name)}</h2><div class="rk"><img class="rkimg" src="img/tro/r${r.i}.webp" alt="">${r.name}</div>${lvlBlock(p)}<div class="rks">${RANKS.map((x,k)=>`<div class="rkc ${k<=r.i?"":"lock"}" title="${x[1]} · ${x[0]} XP"><img src="img/tro/r${k}.webp" alt=""><span>${x[1]}</span></div>`).join("")}</div>
+  return `<div class="g prof">${av(p,76)}<h2>${esc(p.name)}</h2><div class="rk"><img class="rkimg" src="img/tro/r${r.i}.webp" alt="">${r.name}</div>${lvlBlock(p,`${CUR.icon} ${CUR.name} XP · next rank`)}<div class="rks">${RANKS.map((x,k)=>`<div class="rkc ${k<=r.i?"":"lock"}" title="${x[1]} · ${x[0]} XP"><img src="img/tro/r${k}.webp" alt=""><span>${x[1]}</span></div>`).join("")}</div>
     <div class="grid4"><div class="st g"><small>Day streak</small><b>🔥 ${liveStreak(p)}</b></div><div class="st g"><small>Depth</small><b>${depthOf(p)} m</b></div><div class="st g"><small>Best exam</small><b>${be==null?"–":be+"%"}</b></div><div class="st g"><small>Blitz best</small><b>${p.blitz}</b></div></div></div>
   <div style="margin-top:12px">${courseBar(p)}${modeBar(p)}</div>
   <button class="g lbtn press" style="width:100%;margin-top:12px;flex-direction:row;align-items:center;gap:12px" data-go="pods"><span class="e">🎧</span><span style="flex:1"><b style="display:block;margin:0;color:var(--ink)">Podcast · ${CUR.name}</b><span>Every chapter as audio + oral quizzes</span></span><span style="color:var(--mute);font-size:22px">›</span></button>
