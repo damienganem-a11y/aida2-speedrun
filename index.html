@@ -662,6 +662,29 @@ html .pts li{font-size:calc(16px*var(--rs,1))}
 .rkc.lock span{color:var(--dim)}
 .rke{width:16px;height:16px;vertical-align:-3px;margin-right:4px}
 .lhd{display:flex;align-items:center;gap:12px;margin-bottom:6px}.lhd .lic{flex:none;font-size:40px;line-height:1;margin:0}.lhd .h1{margin:0;min-width:0}
+
+/* v28: compact home header */
+.brand .hi{flex:none;max-width:46%;text-align:right;line-height:1.15}
+.brand .hi b{display:block;font-size:16px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand .hi small{display:block;font-size:11.5px;font-weight:700;color:var(--ice);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.brand .hi .xpbar{margin:5px 0 0 auto;width:110px;max-width:100%}
+.dual{display:flex;gap:4px;padding:4px;border-radius:24px;margin-bottom:12px}
+.dual>button{flex:1;min-width:0;display:flex;align-items:center;gap:9px;padding:7px 10px 7px 7px;border:0;border-radius:20px;background:rgba(255,255,255,.75);box-shadow:0 4px 12px -8px rgba(19,41,75,.35);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.dual .de,.cpick .de{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;font-size:21px;background:rgba(31,176,207,.13);flex:none}
+.dual .dt,.cpick .dt{min-width:0;flex:1}
+.dual small{display:block;font-size:10.5px;font-weight:800;color:var(--ice);text-transform:uppercase;letter-spacing:.6px}
+.dual b{display:block;font-size:15.5px;font-weight:800;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dual .dc{color:var(--mute);font-size:15px;flex:none}
+.cpick{display:flex;flex-direction:column;gap:8px}
+.cpick button{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:18px;border:0;text-align:left;font:inherit;color:var(--ink);cursor:pointer}
+.cpick button.on{outline:2px solid var(--cyan)}
+.cpick b{display:block;font-size:16px;font-weight:800}.cpick small{display:block;font-size:12.5px;color:var(--mute);font-weight:600;margin-top:2px}
+.cpick .ok{color:var(--cyan);font-weight:800;font-size:18px}
+@media (max-width:360px){.brand .wm{font-size:22px}.brand img{width:34px;height:34px}.brand .hi b{font-size:14.5px}}
+.brand .wm{white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.brand .hi img.rke{width:15px;height:15px;border-radius:0;box-shadow:none;vertical-align:-3px;margin-right:4px}
+@media (max-width:360px){.dual .de{width:30px;height:30px;font-size:17px;border-radius:10px}.dual>button{gap:7px;padding:6px 8px 6px 6px}.dual b{font-size:14px}.dual .dc{display:none}.brand .hi{max-width:50%}}
+@media (max-width:360px){.brand{gap:8px}.brand .wm{font-size:20px;letter-spacing:-.4px}.brand>img{width:32px;height:32px}.brand .hi small{font-size:10.5px}}
 </style>
 <canvas id="fx"></canvas>
 <div id="app"></div>
@@ -825,12 +848,8 @@ function dive(){
     return `<li><button class="dr ${cls}" data-go="lesson" data-arg="${c.id}"><span class="dd">${v===100?"✓":c.icon}</span><span class="dt"><small>Stop ${i+1}</small><b>${esc(c.title)}</b><span class="ds">${ds}</span></span><span class="dx">${i===curI?`<span class="dtag">${v?"CONTINUE":"DIVE"}</span>`:"›"}${v>0?`<span class="stars">${[0,1,2].map(k=>`<span class="${k<s?"on":"off"}">★</span>`).join("")}</span>`:""}</span></button></li>`;}).join("");
   return `
   ${CHAL?`<div class="g banner"><b>🏁 ${esc(CHAL.n)}</b> scored <b>${CHAL.s}/${CHAL.t}</b> and challenged you to the same ${(CRS[CHAL.k]||CRS.aida2).name} mock exam.<div class="row" style="margin-top:12px"><button class="btn" style="min-height:48px" data-act="takechal">Accept</button><button class="btn gl" style="min-height:48px" data-act="dropchal">Later</button></div></div>`:""}
-  <div class="brand"><img src="icon-192.png" alt=""><span class="wm">Ducky Dive</span><button class="who" data-tab="me" aria-label="Profile">${av(p,40)}</button></div>
-  <div class="status">
-    <div class="rank"><small><img class="rke" src="img/tro/r${rk.i}.webp" alt="">${rk.name} · ${p.xp} XP</small><b>Hi ${esc(p.name)} 👋</b><div class="xpbar"><i style="width:${rk.pct*100}%"></i></div></div>
-    <button class="lvc g press" data-go="modes" aria-label="Change level"><span class="li">${MODES[p.mode][0]}</span><span class="lt"><small>Level</small><b>${MODES[p.mode][1]}</b></span><span class="lc">›</span></button>
-  </div>
-  ${courseBar(p)}
+  <div class="brand"><img src="icon-192.png" alt=""><span class="wm">Ducky Dive</span><div class="hi"><b>Hi ${esc(p.name)} 👋</b><small><img class="rke" src="img/tro/r${rk.i}.webp" alt="">${rk.name} · ${p.xp} XP</small><div class="xpbar"><i style="width:${rk.pct*100}%"></i></div></div></div>
+  <div class="dual g"><button class="press" data-act="crsmenu" aria-label="Change course"><span class="de">${CUR.icon}</span><span class="dt"><small>Course</small><b>${CUR.name}</b></span><span class="dc">▾</span></button><button class="press" data-go="modes" aria-label="Change speed"><span class="de">${MODES[p.mode][0]}</span><span class="dt"><small>Speed</small><b>${MODES[p.mode][1]}</b></span><span class="dc">›</span></button></div>
   <div class="gauge g">
     <div class="gw"><svg viewBox="0 0 200 200">
       ${ticks}
@@ -1231,6 +1250,11 @@ function act(a,arg){const p=me();switch(a){
   case "startblitz":startBlitz();break;
   case "bans":blitzAns(+arg);break;
   case "quitblitz":clearInterval(timer);B=null;go("blitz");break;
+  case "crsmenu":{const d=document.createElement("div");d.className="psheet";
+    d.innerHTML=`<div class="pin g"><div class="ph"><b>Which course?</b><button class="px" aria-label="Close">✕</button></div><div class="cpick">${Object.values(CRS).map(c=>`<button class="g press ${p.course===c.k?"on":""}" data-c="${c.k}"><span class="de">${c.icon}</span><span class="dt"><b>${c.full}</b><small>${c.maxd} m · ${c.CH.length} stops · own progress</small></span>${p.course===c.k?'<span class="ok">✓</span>':""}</button>`).join("")}</div></div>`;
+    const close=()=>{d.classList.add("out");setTimeout(()=>d.remove(),180);};
+    d.onclick=e=>{const t=e.target;if(t===d||t.closest(".px")){close();return;}const b=t.closest("[data-c]");if(b){close();act("setcourse",b.dataset.c);}};
+    document.body.appendChild(d);haptic(8);break;}
   case "setcourse":if(p.course!==arg){p.course=arg;useCourse(arg);save();Q=null;E=null;B=null;haptic(10);toast(`${CUR.icon} Switched to <b>${CUR.full}</b>`);}go("dive");break;
   case "pickcourse":{const [k,f]=String(arg).split(":");p.course=k;useCourse(k);save();Q=null;E=null;B=null;if(f)go("modes",{first:1});else{toast(`${CUR.icon} Course set · <b>${CUR.full}</b>`);go("dive");}break;}
   case "setmode":p.mode=arg;save();toast(`${MODES[arg][0]} Level set · <b>${MODES[arg][1]}</b>`);go("dive");break;
