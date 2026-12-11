@@ -1,0 +1,6 @@
+{
+  "appId": "com.damienganem.duckydive",
+  "appName": "Ducky Dive",
+  "webDir": "www",
+  "ios": { "contentInset": "never", "backgroundColor": "#e2fbf5" }
+}
