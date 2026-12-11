@@ -731,6 +731,79 @@ body.notabs #app{padding-bottom:calc(env(safe-area-inset-bottom) + 96px)}
 .sqc{position:absolute;inset:22%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
 .sqc #ttm{position:static;display:block;font-size:clamp(44px,13vw,60px);text-shadow:none;line-height:1}
 .sqc img{width:60px;height:60px;object-fit:contain}
+/* v31: Dive home as in mockup 02 */
+.hd2{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 12px}
+.br2{display:flex;align-items:center;gap:10px;min-width:0}.br2 img{width:40px;height:40px;border-radius:12px;box-shadow:0 4px 10px -4px rgba(14,42,71,.3)}
+.br2 b{font-size:23px;font-weight:800;letter-spacing:-.5px;white-space:nowrap}
+.who2{display:flex;align-items:center;gap:8px;padding:6px 8px 6px 6px;border-radius:16px;text-align:left;flex:none}
+.who2 .wt b{display:block;font-size:14px;font-weight:700;line-height:1.2}.who2 .wt small{display:block;font-size:11px;color:var(--mute);line-height:1.2}
+.who2>img{width:26px;height:26px}
+.sw2{display:flex;align-items:center;border-radius:16px;padding:0 4px;height:48px;margin-bottom:6px}
+.sw2 button{flex:1;display:flex;align-items:center;gap:8px;padding:0 10px;height:100%;min-width:0}
+.sw2 b{font-size:15.5px;font-weight:600;flex:1;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sw2 .se{font-size:18px}.sw2 i{width:1px;height:24px;background:rgba(74,103,133,.2)}
+.sw2 .cv{width:18px;height:18px;fill:none;stroke:var(--mute);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.orb2{display:flex;justify-content:center;padding:34px 0 6px}
+.ow{position:relative;width:min(76vw,300px);aspect-ratio:1}
+.ow svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.o-ring{fill:rgba(255,255,255,.35);stroke:rgba(255,255,255,.85);stroke-width:10}
+.o-tk line{stroke:rgba(74,103,133,.45);stroke-width:1.6;stroke-linecap:round}
+.o-arc{fill:none;stroke:var(--gold);stroke-width:5;stroke-linecap:round}
+.ow .ol{position:absolute;transform:translate(-50%,-50%);font-size:13px;color:var(--mute);font-weight:500}
+.ow .ol:nth-of-type(1){top:-2%!important}
+.ob{position:absolute;inset:17%;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  background:radial-gradient(circle at 35% 28%,rgba(255,255,255,.98) 0%,rgba(236,248,253,.9) 38%,rgba(196,232,246,.85) 78%,rgba(170,218,238,.9) 100%);
+  box-shadow:inset 0 -10px 24px rgba(120,190,220,.35),inset 0 8px 18px rgba(255,255,255,.9),0 14px 30px -12px rgba(14,42,71,.25)}
+.ob b{font-size:clamp(40px,12vw,50px);font-weight:800;letter-spacing:-1.5px;line-height:1;color:var(--ink)}
+.ob em{font-style:normal;font-size:14px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:#1f8fb8;margin-top:2px}
+.ob small{font-size:11.5px;color:var(--mute);margin-top:8px;line-height:1.3;padding:0 8px}
+.oduck{position:absolute;left:50%;top:-2%;width:68px;transform:translate(-50%,-62%);filter:drop-shadow(0 6px 8px rgba(14,42,71,.2))}
+.gpills{display:flex;justify-content:center;gap:6px;flex-wrap:nowrap;margin:10px 0 6px}
+.gpills span{font-size:12px!important;padding:5px 10px!important;white-space:nowrap;border:1px solid rgba(255,255,255,.9)}
+.gm2{text-align:center;font-size:15px;font-weight:600;margin:6px 0 14px;color:var(--ink)}
+.qgrid .qb{border-radius:18px}
+.dph2{display:flex;align-items:center;justify-content:space-between;margin:18px 2px 10px}
+.dph2 b{font-size:20px;font-weight:700;letter-spacing:-.3px}
+.dph2 span{font-size:12.5px;color:var(--mute);background:rgba(190,231,247,.55);padding:3px 10px;border-radius:99px}
+.dpl2{list-style:none;display:flex;flex-direction:column;gap:10px;position:relative}
+.dpl2::before{content:"";position:absolute;left:41px;top:20px;bottom:20px;border-left:2px dotted #9fd6ec;z-index:0}
+.dpl2 .dr{position:relative;z-index:1;display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 12px 12px 13px;border-radius:20px;
+  background:rgba(255,255,255,.84);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.9);box-shadow:0 8px 24px -4px rgba(14,42,71,.06),0 2px 6px -1px rgba(74,103,133,.04)}
+.dpl2 .dr.cur{background:linear-gradient(135deg,rgba(255,250,236,.95),rgba(255,243,214,.9));border:1.5px solid rgba(245,166,35,.55);box-shadow:0 0 0 3px rgba(245,166,35,.12),0 10px 24px -8px rgba(245,166,35,.35)}
+.dpl2 .dd{width:56px!important;height:56px!important;border-radius:16px!important;flex:none;display:grid;place-items:center;font-size:26px;background:#D9F2FC!important;border:0!important;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.8)!important;margin:0!important;animation:none!important;position:relative}
+.dpl2 .dd .chi{width:100%;height:100%;border-radius:16px;object-fit:cover}
+.dpl2 .dr.todo .dd .chi{filter:saturate(.75)}
+.dpl2 .dr.cur .dd{box-shadow:0 0 0 2px var(--gold),0 0 12px 2px rgba(245,166,35,.45)!important}
+.dpl2 .dd .dck{position:absolute;right:-4px;bottom:-4px;width:20px;height:20px;border-radius:50%;background:var(--green);color:#fff;font-size:11px;font-style:normal;font-weight:800;display:grid;place-items:center;border:2px solid #fff}
+.dpl2 .dt{flex:1;min-width:0;display:flex;flex-direction:column}
+.dpl2 .dt small{font-size:11.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--mute)}
+.dpl2 .dr.cur .dt small{color:#c17f00}
+.dpl2 .dt b{font-size:16.5px;font-weight:600;line-height:1.25;color:var(--ink)}
+.dpl2 .ds{font-size:12.5px;color:var(--mute);margin-top:1px}
+.dpl2 .dx{flex:none;color:var(--mute);font-size:22px;display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.dpl2 .dgo{font-size:14px;font-weight:700;color:#fff;background:linear-gradient(180deg,#5cc3e4,#2b9fcb);padding:8px 14px;border-radius:99px;box-shadow:0 6px 14px -6px rgba(43,159,203,.7);text-transform:uppercase;letter-spacing:.4px}
+.dpl2 .stars{font-size:12px}
+.dpl2 .dexam .dd{background:#0E2A47!important}
+/* nav bar as in mockups: full-width frosted bar, line icons */
+.tabs.tabs2{left:0;right:0;transform:none;bottom:0;width:100%;max-width:none;height:auto;border-radius:0;padding:6px 10px calc(env(safe-area-inset-bottom) + 6px);
+  background:rgba(255,255,255,.9)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid rgba(255,255,255,.95);box-shadow:0 -6px 20px -10px rgba(14,42,71,.15)}
+.tabs2 .tab{flex:1;max-width:84px;padding:6px 0 5px;border-radius:14px;font-size:11px;font-weight:600;color:var(--mute);gap:3px}
+.tabs2 .tab svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tabs2 .tab img.ti{width:26px;height:26px;opacity:1!important;transform:none!important}
+.tabs2 .tab.on{background:rgba(190,231,247,.6)!important;color:var(--ink);box-shadow:none!important}
+#app{padding-bottom:calc(env(safe-area-inset-bottom) + 96px)!important}
+
+.ow{width:min(62vw,244px)!important}
+.o-ring{stroke-width:18!important;stroke:rgba(255,255,255,.7)!important;fill:rgba(255,255,255,.25)!important;filter:drop-shadow(0 6px 14px rgba(14,42,71,.10))}
+.ob{inset:13%!important}
+.o-arc{stroke-width:4!important}
+.orb2{padding:40px 0 12px!important}
+.ow .ol:nth-of-type(1){top:auto!important}
+.oduck{width:72px!important;top:0!important;transform:translate(-50%,-66%)!important}
+.sw2 b{font-size:15px!important}.sw2 button{gap:6px!important;padding:0 8px!important}.sw2 button:first-child{flex:1.15}
+.dpl2 .dt b{font-size:15.5px!important}.dpl2 .dgo{padding:7px 12px!important;font-size:13px!important}
+.qgrid .qb{font-size:12px!important}.qb img.ui{width:44px!important;height:44px!important}
+.dpl2 .dr.cur .ds{color:var(--mute)!important}
 </style>
 <canvas id="fx"></canvas>
 <div id="app"></div>
@@ -887,10 +960,10 @@ const I={
  blitz:'<svg class="i" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>',
  train:'<svg class="i" viewBox="0 0 24 24"><path d="M12 4v7"/><path d="M12 11c-1.5 1-3 1-4-1-1.5-3-3.5-3-4.5 0-1 3 0 8 3 9.5 2 1 4 0 4.5-2.5"/><path d="M12 11c1.5 1 3 1 4-1 1.5-3 3.5-3 4.5 0 1 3 0 8-3 9.5-2 1-4 0-4.5-2.5"/></svg>',
  me:'<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>'};
-const TI=k=>k==="dive"?I.dive:k==="me"?`<span class="te tav">${av(me(),26)}</span>`:`<img class="te ti2" src="img/ui/${k}.webp" alt="" aria-hidden="true">`;
+const TI=k=>I[k];
 function tabs(){const cur={dive:"dive",train:"train",exam:"exam",blitz:"blitz",meView:"me",who:"me",results:view.arg&&view.arg.mode==="exam"?"exam":"dive"}[view.name]||"dive";
   const nb=Object.keys(me().badges).length;
-  return `<nav class="tabs g">${[["dive","Dive"],["train","Train"],["exam","Exam"],["blitz","Blitz"],["me","Me"]].map(([k,l])=>`<button class="tab ${cur===k?"on":""}" data-tab="${k}">${TI(k)}${l}${k==="dive"&&mistakes(me()).length?'<span class="dot"></span>':""}</button>`).join("")}</nav>`;}
+  return `<nav class="tabs tabs2">${[["dive","Dive"],["train","Train"],["exam","Exam"],["blitz","Blitz"],["me","Me"]].map(([k,l])=>`<button class="tab ${cur===k?"on":""}" data-tab="${k}">${TI(k)}${l}${k==="dive"&&mistakes(me()).length?'<span class="dot"></span>':""}</button>`).join("")}</nav>`;}
 /* ---------- challenge links ---------- */
 function readChal(){const m=location.hash.match(/c=([^&]+)/);if(!m)return null;try{const o=JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/-/g,"+").replace(/_/g,"/")))));if(o&&o.seed&&o.t)return o;}catch(e){}return null;}
 function chalURL(o){return location.href.split("#")[0]+"#c="+btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");}
@@ -912,35 +985,35 @@ function dive(){
   const ea=pct*2*Math.PI-Math.PI/2, ex=100+R*Math.cos(ea), ey=100+R*Math.sin(ea);
   const doneUpTo=(()=>{let k=0;while(k<CH.length&&chPct(p,CH[k])===100)k++;return k;})();
   const QI={pod:'<svg class="i" viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="5" height="7" rx="2"/><rect x="16" y="14" width="5" height="7" rx="2"/></svg>',quick:'<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M10 2h4M12 2v3"/></svg>',fix:'<svg class="i" viewBox="0 0 24 24"><path d="M4 20l10-10M14 4l1 2.5L17.5 7.5 15 8.5 14 11l-1-2.5L10.5 7.5 13 6.5z"/><path d="M19 13l.6 1.4L21 15l-1.4.6L19 17l-.6-1.4L17 15l1.4-.6z"/></svg>',sheet:'<svg class="i" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/></svg>'};
-  const rows=CH.map((c,i)=>{const v=chPct(p,c), s=stars(v), cls=v===100?"done":i===curI?"cur":v>0?"part":"todo";
-    const sub=p.mode==="full"?`${partsDone(p,c)}/${(COURSE[c.id]||[]).length} parts`:`${c.qs.length} questions`;
-    const ds=v===100?"Mastered ✓":i===curI?(v?`In progress · ${v}%`:"Next dive"):v>0?`${v}% · ${sub}`:sub;
-    return `<li><button class="dr ${cls}" data-go="lesson" data-arg="${c.id}"><span class="dd">${chIcon(c)}${v===100?'<i class="dck">✓</i>':""}</span><span class="dt"><small>Stop ${i+1}</small><b>${esc(c.title)}</b><span class="ds">${ds}</span></span><span class="dx">${i===curI?`<span class="dtag">${v?"CONTINUE":"DIVE"}</span>`:"›"}${v>0?`<span class="stars">${[0,1,2].map(k=>`<span class="${k<s?"on":"off"}">★</span>`).join("")}</span>`:""}</span></button></li>`;}).join("");
+  const rows=CH.map((c,i)=>{const v=chPct(p,c), s=stars(v), cls=v===100?"done":i===curI?"cur":v>0?"part":"todo", np=(COURSE[c.id]||[]).length;
+    const sub=v===100?"Mastered ✓":p.mode==="full"?`${partsDone(p,c)}/${np} parts completed`:v>0?`${v}% mastered`:`${c.qs.length} questions`;
+    return `<li><button class="dr ${cls}" data-go="lesson" data-arg="${c.id}"><span class="dd">${chIcon(c)}${v===100?'<i class="dck">✓</i>':""}</span><span class="dt"><small>Stop ${i+1}${i===curI?" · Next dive":""}</small><b>${esc(c.title)}</b><span class="ds">${sub}</span></span><span class="dx">${i===curI?`<span class="dgo">${v?"Continue":"Dive"} →</span>`:v>0?`<span class="stars">${[0,1,2].map(k=>`<span class="${k<s?"on":"off"}">★</span>`).join("")}</span>`:"›"}</span></button></li>`;}).join("");
+  const nxt=curI>=0?CH[curI].title:"Mock exam";
+  const lab=[[-58,0],[0,.25],[58,.5],[122,.75],[180,1]].map(([deg,f])=>{const a=deg*Math.PI/180;return `<span class="ol" style="left:${(50+54*Math.cos(a)).toFixed(1)}%;top:${(50+54*Math.sin(a)).toFixed(1)}%">${Math.round(MAXD*f)}m</span>`;}).join("");
+  const tk=Array.from({length:8},(_,k)=>{const a=(k/8+1/16)*2*Math.PI-Math.PI/2,r1=96,r2=103;return `<line x1="${(100+r1*Math.cos(a)).toFixed(1)}" y1="${(100+r1*Math.sin(a)).toFixed(1)}" x2="${(100+r2*Math.cos(a)).toFixed(1)}" y2="${(100+r2*Math.sin(a)).toFixed(1)}"/>`;}).join("");
+  const RR=88,CC=2*Math.PI*RR;
   return `
   ${CHAL?`<div class="g banner"><b>🏁 ${esc(CHAL.n)}</b> scored <b>${CHAL.s}/${CHAL.t}</b> and challenged you to the same ${(CRS[CHAL.k]||CRS.aida2).name} mock exam.<div class="row" style="margin-top:12px"><button class="btn" style="min-height:48px" data-act="takechal">Accept</button><button class="btn gl" style="min-height:48px" data-act="dropchal">Later</button></div></div>`:""}
-  <div class="brand"><img src="icon-192.png" alt=""><span class="wm">Ducky Dive</span><div class="hi"><b>Hi ${esc(p.name)} 👋</b><small><img class="rke" src="img/tro/r${rk.i}.webp" alt="">${rk.name} · ${p.xp} XP</small><div class="xpbar"><i style="width:${rk.pct*100}%"></i></div></div></div>
-  <div class="dual g"><button class="press" data-act="crsmenu" aria-label="Change course"><span class="de">${CUR.icon}</span><span class="dt"><small>Course</small><b>${CUR.name}</b></span><span class="dc">▾</span></button><button class="press" data-go="modes" aria-label="Change speed"><span class="de">${MODES[p.mode][0]}</span><span class="dt"><small>Speed</small><b>${MODES[p.mode][1]}</b></span><span class="dc">›</span></button></div>
-  <div class="gauge g">
-    <div class="gw"><svg viewBox="0 0 200 200">
-      ${ticks}
-      <circle cx="100" cy="100" r="${R}" stroke="rgba(255,255,255,.9)" stroke-width="13" fill="none"/><circle cx="100" cy="100" r="${R}" stroke="rgba(19,41,75,.06)" stroke-width="9" fill="none"/>
-      <circle cx="100" cy="100" r="${R}" stroke="url(#gg)" stroke-width="9" fill="none" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-Math.max(pct,.001))}" transform="rotate(-90 100 100)"/>
-
-      <defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2cc4de"/><stop offset=".6" stop-color="#14a9c9"/><stop offset="1" stop-color="#f6ad2b"/></linearGradient></defs></svg>
-      <div class="gc"><div><b>${d}<small>m</small></b><span>of ${MAXD} m</span></div></div><img class="duck" src="img/duck.webp" alt="" style="left:${(ex/2).toFixed(1)}%;top:${(ey/2).toFixed(1)}%"></div>
-    <div class="gl">Your depth</div>
-    <div class="gm">${msg}</div>
-    <div class="gpills"><span>${totalM(p)}/${ALLQ.length} mastered</span><span class="t" title="Questions answered today (daily goal)">🎯 Today ${tn}/${GOAL} answers</span><span class="s">🔥 ${st}-day streak</span></div>
-  </div>
+  <div class="hd2"><div class="br2"><img src="icon-192.png" alt=""><b>Ducky Dive</b></div>
+    <button class="who2 g press" data-tab="me">${av(p,32)}<span class="wt"><b>Hi ${esc(p.name)}</b><small>${rk.name} · ${p.xp.toLocaleString("en")} XP</small></span><img src="img/tro/r${rk.i}.webp" alt=""></button></div>
+  <div class="sw2 g"><button class="press" data-act="crsmenu" aria-label="Change course"><span class="se">${CUR.icon}</span><b>${CUR.name} · ${MAXD}m</b><svg class="cv" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><i></i><button class="press" data-go="modes" aria-label="Change speed"><span class="se">${MODES[p.mode][0]}</span><b>${MODES[p.mode][1]}</b><svg class="cv" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button></div>
+  <div class="orb2"><div class="ow">
+    <svg viewBox="0 0 200 200" aria-hidden="true"><circle class="o-ring" cx="100" cy="100" r="${RR}"/><g class="o-tk">${tk}</g>
+      <circle class="o-arc" cx="100" cy="100" r="${RR}" stroke-dasharray="${CC}" stroke-dashoffset="${CC*(1-Math.max(pct,.002))}" transform="rotate(-90 100 100)"/></svg>
+    ${lab}
+    <div class="ob"><b>${d}m</b><em>of ${MAXD}m</em><small>Next stop:<br>${esc(nxt)}</small></div>
+    <img class="oduck" src="img/duck.webp" alt=""></div></div>
+  <div class="gpills"><span>✓ ${totalM(p)}/${ALLQ.length} mastered</span><span class="t" title="Questions answered today (daily goal)">◎ Today ${tn}/${GOAL} answers</span><span class="s">🔥 ${st} day${st===1?"":"s"}</span></div>
+  <p class="gm2">${msg}</p>
   <div class="qgrid">
     <button class="qb g press" data-go="quiz" data-arg="random"><img class="ui" src="img/ui/quick.webp" alt="">Quick 10</button>
     <button class="qb g press" data-go="quiz" data-arg="mistakes" ${mk?"":"disabled"}><img class="ui" src="img/ui/fix.webp" alt="">Fix mistakes${mk?`<span class="n">${mk}</span>`:""}</button>
     <button class="qb g press" data-go="sheet"><img class="ui" src="img/ui/sheet.webp" alt="">Cheat sheet</button>
     <button class="qb g press" data-go="pods"><img class="ui" src="img/ui/podcast.webp" alt="">Listen</button>
   </div>
-  <div class="dp g"><div class="dph"><b>Dive path</b><span>${MAXD} m · ${CH.length} stops</span></div>
-  <ol class="dpl" style="--fill:calc((100% - 60px) * ${(doneUpTo/CH.length).toFixed(3)})">${rows}
-    <li><button class="dr dexam" data-tab="exam"><span class="dd im"><img class="chi" src="img/ui/exam.webp" alt=""></span><span class="dt"><small>Bottom plate · ${MAXD} m</small><b>Mock exam</b><span class="ds">${EXAM_N} questions · pass at 75%</span></span><span class="dx">›</span></button></li></ol></div>
+  <div class="dph2"><b>Dive path</b><span>${MAXD} m · ${CH.length} stops</span></div>
+  <ol class="dpl2">${rows}
+    <li><button class="dr dexam" data-tab="exam"><span class="dd im"><img class="chi" src="img/ui/exam.webp" alt=""></span><span class="dt"><small>Bottom plate · ${MAXD} m</small><b>Mock exam</b><span class="ds">${EXAM_N} questions · pass at 75%</span></span><span class="dx">›</span></button></li></ol>
   <p class="note">Unofficial study companion built from ${CUR.src}. Not affiliated with or endorsed by AIDA International. The official manual and your instructor are the reference.</p>`;
 }
 function courseBar(p){return `<div class="crs g">${Object.values(CRS).map(c=>`<button class="${p.course===c.k?"on":""}" data-act="setcourse" data-arg="${c.k}"><span class="ce">${c.icon}</span><span class="ct"><b>${c.name}</b><small>${c.maxd} m · ${c.CH.length} stops</small></span></button>`).join("")}</div>`;}
