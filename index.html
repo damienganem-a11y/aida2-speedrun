@@ -505,8 +505,8 @@ html,body{overscroll-behavior-x:none}
 .dpl::after{content:"";position:absolute;left:19px;top:30px;width:2px;height:var(--fill,0);background:var(--cyan);border-radius:2px}
 .dr{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 8px 10px 4px;border-radius:18px;position:relative;z-index:1;transition:background .15s}
 .dr:active{background:rgba(20,169,201,.08)}
-.dd{width:32px;height:32px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:15px;background:#fff;border:2px solid rgba(15,42,68,.16);margin-left:0}
-.dr.done .dd{background:var(--cyan);border-color:var(--cyan);color:#fff;font-weight:900;font-size:14px}
+.dd{width:46px;height:46px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:24px;background:#fff;border:2px solid rgba(15,42,68,.16);margin-left:0}
+.dr.done .dd{background:var(--cyan);border-color:var(--cyan);color:#fff;font-weight:900;font-size:20px}
 .dr.part .dd{border-color:var(--cyan)}
 .dr.cur .dd{border:0;background:radial-gradient(circle at 35% 30%,#fff6c8,#ffc94a 55%,#f2a020);box-shadow:0 0 0 5px rgba(246,173,43,.2),0 0 16px rgba(246,173,43,.55);animation:pulse2 2.4s ease-in-out infinite}
 @keyframes pulse2{50%{box-shadow:0 0 0 8px rgba(246,173,43,.14),0 0 22px rgba(246,173,43,.7)}}
@@ -519,7 +519,7 @@ html,body{overscroll-behavior-x:none}
 .dx{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:2px;color:var(--dim);font-size:20px;line-height:1}
 .dx .stars{font-size:11px;margin:0}
 .dtag{font-size:11px;font-weight:800;background:var(--gold);color:#3a2400;padding:4px 9px;border-radius:99px;letter-spacing:.3px}
-.dr.dexam .dd{background:var(--navy);border:0;font-size:15px}
+.dr.dexam .dd{background:var(--navy);border:0;font-size:22px}
 .dr.dexam .dt b{font-size:15.5px}
 @media (max-width:374px){.qb{font-size:12px;min-height:70px}.dt b{font-size:14px}.gauge .gw{width:180px}}
 </style>
@@ -555,7 +555,7 @@ body{color:var(--ink)}
 .qb svg.i{color:var(--ink);opacity:.8}
 .dr{background:rgba(255,255,255,.35);margin:6px 0;border:1px solid rgba(255,255,255,.8)}
 .dr.cur{background:linear-gradient(150deg,rgba(255,236,170,.75),rgba(255,255,255,.55))}
-.dpl::before{left:23px}.dpl::after{left:23px}.dr .dd{margin-left:4px}
+.dpl::before{left:30px}.dpl::after{left:30px}.dr .dd{margin-left:4px}
 /* tab bar */
 .tabs{background:rgba(255,255,255,.62)!important}
 .tab.on{background:rgba(255,255,255,.95);color:var(--ice);box-shadow:inset 0 1px 0 #fff,0 6px 14px -8px rgba(70,80,170,.5)}
@@ -729,9 +729,9 @@ const BADGES=[
  ["buddy","🤝","Challenger","Send a buddy challenge"],
  ["rank4","🐬","Blue Diver","Reach 800 XP"],
  ["book","📚","Bookworm","Finish every part of a chapter (Full course)"]];
-const MODES={speed:["⚡","Speedrun","The essentials only: TL;DR, key numbers, exam traps, then the chapter quiz.","≈ 2 min / chapter",["Fastest way to exam-ready","Best if you've done a course before"]],
+const MODES={full:["🎓","Full course","Every chapter split into parts: read a part, mini-quiz, next part… then the full chapter test. The complete course theory.","≈ 15 min / chapter",["Every detail of the manual, in plain words","Learn step by step, quiz as you go"]],
  standard:["📘","Standard","Each chapter explained topic by topic in short paragraphs, plus key numbers and traps, then the chapter quiz.","≈ 5 min / chapter",["Understand the why, not just the what","Good balance of depth and speed"]],
- full:["🎓","Full course","Every chapter split into parts: read a part, mini-quiz, next part… then the full chapter test. The complete course theory.","≈ 15 min / chapter",["Every detail of the manual, in plain words","Learn step by step, quiz as you go"]]};
+ speed:["⚡","Speedrun","The essentials only: TL;DR, key numbers, exam traps, then the chapter quiz.","≈ 2 min / chapter",["Fastest way to exam-ready","Best if you've done a course before"]]};
 const nParts=()=>CH.reduce((a,c)=>a+(COURSE[c.id]||[]).length,0);
 const partsDone=(p,c)=>(COURSE[c.id]||[]).filter((x,k)=>p.parts[c.id+":"+k]).length;
 const allPartsDone=p=>CH.reduce((a,c)=>a+partsDone(p,c),0);
@@ -744,7 +744,7 @@ function fix(p){ p.cs=p.cs||{};
   Object.keys(CRS).forEach(k=>{const s=p.cs[k]=p.cs[k]||{}; s.q=s.q||{}; s.exams=s.exams||[]; s.blitz=s.blitz||0; s.xp=s.xp||0; s.badges=s.badges||{}; s.mast=s.mast||{}; s.parts=s.parts||{};});
   if(!CRS[p.course]) p.course="aida2";
   PER.forEach(k=>Object.defineProperty(p,k,{get(){return this.cs[this.course][k];},set(v){this.cs[this.course][k]=v;},enumerable:false,configurable:true}));
-  p.streak=p.streak||{d:"",n:0}; p.day=p.day||{d:"",n:0}; p.mode=p.mode||"speed"; return p; }
+  p.streak=p.streak||{d:"",n:0}; p.day=p.day||{d:"",n:0}; p.mode=p.mode||"full"; return p; }
 const cOf=x=>x.cs[CUR.k];
 function save(){ try{localStorage.setItem(KEY,JSON.stringify(mem));}catch(e){} }
 load();
@@ -885,7 +885,7 @@ function modes(a){const p=me(), first=a&&a.first;
   return `${first?"":`<div class="ltop"><button class="x g" data-tab="dive" aria-label="Back">‹</button><span class="t">Switch any time, progress is kept</span></div>`}
   <h1 class="h1" style="margin:${first?"30px":"4px"} 0 6px">${first?"How deep do you<br>want to go?":"Choose your level"}</h1>
   <p class="sub" style="margin-bottom:18px">Same quizzes, XP, badges and dive map in every level. Only the lessons change.</p>
-  ${Object.entries(MODES).map(([k,m])=>`<button class="mcard g press ${p.mode===k?"on":""}" data-act="setmode" data-arg="${k}"><div class="top"><span class="e">${m[0]}</span><b>${m[1]}</b><span class="tag">${p.mode===k&&!first?"Current":m[3]}</span></div><p>${m[2]}</p><ul>${m[4].map(x=>`<li>${x}</li>`).join("")}</ul></button>`).join("")}`;}
+  ${Object.entries(MODES).map(([k,m])=>`<button class="mcard g press ${p.mode===k?"on":""}" data-act="setmode" data-arg="${k}"><div class="top"><span class="e">${m[0]}</span><b>${m[1]}</b><span class="tag">${p.mode===k&&!first?"Current":first&&k==="full"?"Recommended":m[3]}</span></div><p>${m[2]}</p><ul>${m[4].map(x=>`<li>${x}</li>`).join("")}</ul></button>`).join("")}`;}
 /* ---------- PART (Full course) ---------- */
 function part(arg){const [cid,ks]=String(arg).split(":"), k=+ks, c=CH.find(x=>x.id===cid), P=COURSE[cid], pt=P[k], p=me(), done=p.parts[cid+":"+k];
   return `<div class="fh"><button class="x g" data-go="lesson" data-arg="${cid}" aria-label="Back">‹</button><div class="prog"><i style="width:${(k+1)/P.length*100}%"></i></div><span class="meta">Part ${k+1}/${P.length}</span>${AA}</div>
