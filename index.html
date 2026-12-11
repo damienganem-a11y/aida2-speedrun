@@ -918,6 +918,29 @@ h2.sec{font-weight:700!important;letter-spacing:-.2px}
 .mcp .t{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.mcp b{font-size:16px;font-weight:600}.mcp small{font-size:12.5px;color:var(--mute)}
 .mcp i{display:block;height:6px;border-radius:6px;background:rgba(14,42,71,.08);overflow:hidden;margin:3px 0}.mcp u{display:block;height:100%;background:#4fb3d3;text-decoration:none}
 .mcp:not(.on) img{filter:saturate(.6)}.mcp .sw{color:#2a8fb3;font-weight:600}
+
+/* v37: mock exam as in mockup 06 */
+.exh{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.exh .x{width:40px;height:40px;font-size:20px;flex:none}.exh b{flex:1;font-size:19px;font-weight:600}
+.ept{font-size:13px;font-weight:600;color:var(--ink);background:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.95);padding:4px 10px;border-radius:12px;font-variant-numeric:tabular-nums}
+.ept.low{color:var(--coral)}
+.exs{background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.9);border-radius:16px;margin:0 0 14px!important;padding:8px!important}
+.exs button{width:40px!important;height:40px!important;border-radius:10px!important;background:#fff!important;color:var(--ink)!important;box-shadow:0 1px 3px rgba(14,42,71,.08)}
+.exs button.a{background:rgba(190,231,247,.8)!important}
+.exs button.c{background:#FFD98A!important;color:#6b4300!important;box-shadow:0 0 0 2px rgba(245,166,35,.6)!important}
+.exq{padding:18px 16px!important;border-radius:20px}
+.exq .cat{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12.5px;font-weight:500;color:var(--mute);text-transform:none;letter-spacing:0;margin-bottom:8px}
+.etag{font-size:10.5px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;color:#2a7f9e;background:rgba(190,231,247,.7);padding:2px 8px;border-radius:8px;white-space:nowrap}
+.exq .q{font-size:22px;font-weight:600;letter-spacing:-.3px;line-height:1.3;margin-bottom:14px}
+.exq .opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:13px 14px;margin-bottom:10px;border-radius:14px;background:rgba(255,255,255,.9);border:1px solid rgba(190,220,235,.9);font-size:15.5px;font-weight:500;box-shadow:0 2px 6px -2px rgba(14,42,71,.06)}
+.exq .opt .rad{width:20px;height:20px;border-radius:50%;border:2px solid #9fb3c4;flex:none;display:grid;place-items:center}
+.exq .opt.sel{background:rgba(220,244,250,.95);border:2px solid #3a9ab8;box-shadow:0 0 0 3px rgba(245,200,100,.45)}
+.exq .opt.sel .rad{background:#2f8fae;border-color:#2f8fae}.exq .opt.sel .rad::after{content:"✓";color:#fff;font-size:12px;font-weight:800}
+.exb .btn.gl{flex:0 0 auto!important;padding:0 22px;background:#fff!important}
+.exb .btn.y{flex:1}
+.bottom{background:linear-gradient(180deg,rgba(247,251,254,0),rgba(247,251,254,.96) 38%)!important}
+.bottom::before{display:none!important}
+.exb .btn.gl{background:#fff!important;color:var(--ink)!important;border:1px solid rgba(160,190,210,.6)!important;box-shadow:0 2px 6px -2px rgba(14,42,71,.1)!important}
 </style>
 <canvas id="fx"></canvas>
 <div id="app"></div>
@@ -1318,12 +1341,12 @@ function exam(){
       <button class="btn y" data-act="startexam">Start the exam</button></div>
     ${p.exams.length?`<h2 class="sec">History</h2><div class="g brk">${p.exams.slice(-6).reverse().map(e=>{const v=Math.round(100*e.s/e.t);return `<div class="r"><span>${new Date(e.d).toLocaleDateString()}</span><b class="${v>=75?"pass":"fail"}">${v}%</b><div class="b"><i style="width:${v}%;background:${v>=75?"var(--green)":"var(--coral)"}"></i></div></div>`;}).join("")}</div>`:""}`;}
   const it=E.list[E.i], q=it.q, left=Math.max(0,E.end-Date.now()), an=E.list.filter(x=>x.pick!==null).length;
-  return `<div class="fh"><button class="x g" data-act="quitexam" aria-label="Close">✕</button><div class="prog"><i style="width:${an/E.list.length*100}%"></i></div><span class="meta timer ${left<120000?"low":""}" id="tm">${fmt(left)}</span></div>
-  <div class="jump strip" id="ejs">${E.list.map((x,k)=>`<button class="${k===E.i?"c":x.pick!==null?"a":""}" data-act="ejump" data-arg="${k}">${k+1}</button>`).join("")}</div>
-  <div class="cat">Question ${E.i+1} of ${E.list.length} • ${an} answered</div>
+  return `<div class="exh"><button class="x g" data-act="quitexam" aria-label="Close">‹</button><b>Mock Exam</b><span class="ept ${left<120000?"low":""}">⏱ <span id="tm">${fmt(left)}</span></span><span class="ept">${an}/${E.list.length}</span></div>
+  <div class="jump strip exs" id="ejs">${E.list.map((x,k)=>`<button class="${k===E.i?"c":x.pick!==null?"a":""}" data-act="ejump" data-arg="${k}">${k+1}</button>`).join("")}</div>
+  <div class="exq g"><div class="cat"><span style="white-space:nowrap">Question ${E.i+1} of ${E.list.length} • ${an} answered</span> <span class="etag">${CUR.k.toUpperCase()} certification</span></div>
   <div class="q">${esc(q.q)}</div>
-  <div class="opts">${it.order.map((oi,k)=>`<button class="opt g ${it.pick===k?"sel":""}" data-act="eans" data-arg="${k}"><span class="k">${"ABCD"[k]}</span><span>${esc(q.a[oi])}</span></button>`).join("")}</div>
-  <div class="bottom"><div><button class="btn gl" data-act="eprev" ${E.i?"":"style='opacity:.4'"}>‹</button>${E.i+1<E.list.length?`<button class="btn" data-act="enext">Next</button>`:`<button class="btn y" data-act="esubmit">Submit exam</button>`}</div></div>`;}
+  <div class="opts">${it.order.map((oi,k)=>`<button class="opt ${it.pick===k?"sel":""}" data-act="eans" data-arg="${k}"><span class="rad"></span><span>${"ABCD"[k]}. ${esc(q.a[oi])}</span></button>`).join("")}</div></div>
+  <div class="bottom exb"><div><button class="btn gl" data-act="eprev" ${E.i?"":"style='opacity:.45'"}>Previous</button>${E.i+1<E.list.length?`<button class="btn y" data-act="enext">Next Question →</button>`:`<button class="btn y" data-act="esubmit">Submit exam →</button>`}</div></div>`;}
 let armed={};
 function confirm2(k,msg){if(Date.now()-(armed[k]||0)<4000){armed[k]=0;return true;}armed[k]=Date.now();toast(msg);return false;}
 function submitExam(force){ if(!E||E.done) return; const un=E.list.filter(x=>x.pick===null).length;
