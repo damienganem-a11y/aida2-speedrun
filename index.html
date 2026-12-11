@@ -573,11 +573,11 @@ body{color:var(--ink)}
 
 /* v24: header level chip, emoji tabs, inline figures */
 .status .rank{flex:1;min-width:0}.status .rank small,.status .rank b{max-width:none}
-.lvl{flex:none;display:flex;align-items:center;gap:8px;padding:6px 10px 6px 6px;border-radius:18px;border:0;cursor:pointer;color:var(--ink);font:inherit;text-align:left}
-.lvl .li{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:19px;background:rgba(31,176,207,.13)}
-.lvl .lt small{display:block;font-size:11px;font-weight:700;color:var(--ice);text-transform:uppercase;letter-spacing:.6px}
-.lvl .lt b{display:block;font-size:15px;font-weight:800;letter-spacing:-.2px;white-space:nowrap}
-.lvl .lc{color:var(--mute);font-size:20px;margin-left:2px}
+.lvc{flex:none;display:flex;align-items:center;gap:8px;padding:6px 10px 6px 6px;border-radius:18px;border:0;cursor:pointer;color:var(--ink);font:inherit;text-align:left}
+.lvc .li{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:19px;background:rgba(31,176,207,.13)}
+.lvc .lt small{display:block;font-size:11px;font-weight:700;color:var(--ice);text-transform:uppercase;letter-spacing:.6px}
+.lvc .lt b{display:block;font-size:15px;font-weight:800;letter-spacing:-.2px;white-space:nowrap}
+.lvc .lc{color:var(--mute);font-size:20px;margin-left:2px}
 .gpills span.s{background:rgba(255,107,90,.13);color:#c2410c}
 .tab .te{font-size:23px;line-height:24px;height:24px;display:grid;place-items:center;filter:saturate(.9)}
 .tab:not(.on) .te,.tab:not(.on) img.ti{opacity:.85;transform:scale(.92)}
@@ -649,6 +649,18 @@ html .pts li{font-size:calc(16px*var(--rs,1))}
 .seg.past{opacity:.3}
 .trun2 .tctl{width:100%}.trun2 .tctl .btn{flex:1}
 @media (max-height:700px){.ttank{height:31vh;border-radius:30px}.tph{min-height:64px}.tph h2{font-size:28px}.tph p{font-size:14px}.trun2{gap:10px}.seg{height:52px}}
+
+/* v27: trophy art */
+.prof .rk{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:15px}
+.rkimg{width:84px;height:84px;filter:drop-shadow(0 8px 14px rgba(60,90,170,.25))}
+.rks{display:flex;gap:6px;overflow-x:auto;padding:12px 2px 4px;margin-top:10px;scrollbar-width:none}
+.rks::-webkit-scrollbar{display:none}
+.rkc{flex:none;width:70px;text-align:center}
+.rkc img{width:56px;height:56px;display:block;margin:0 auto}
+.rkc span{display:block;font-size:10.5px;font-weight:700;color:var(--mute);line-height:1.2;margin-top:3px}
+.rkc.lock img{filter:grayscale(1) brightness(1.15);opacity:.45}
+.rkc.lock span{color:var(--dim)}
+.rke{width:16px;height:16px;vertical-align:-3px;margin-right:4px}
 </style>
 <canvas id="fx"></canvas>
 <div id="app"></div>
@@ -732,6 +744,7 @@ const totalM=p=>ALLQ.filter(q=>mastered(p,q.id)).length;
 const depthOf=p=>p?+(MAXD*totalM(p)/ALLQ.length).toFixed(1):0;
 const mistakes=p=>ALLQ.filter(q=>cOf(p).q[q.id]&&!cOf(p).q[q.id].last);
 const bestExam=p=>p.exams.length?Math.max(...p.exams.map(e=>Math.round(100*e.s/e.t))):null;
+const TIMG=id=>`<img class="bimg" src="img/tro/${id}.webp" alt="" onerror="this.outerHTML='<div class=e>'+(this.dataset.e||'🏅')+'</div>'" data-e="">`;
 function rankOf(xp){let i=0;RANKS.forEach((r,k)=>{if(xp>=r[0])i=k;});const nx=RANKS[i+1];return{i,name:RANKS[i][1],e:RANKS[i][2],from:RANKS[i][0],to:nx?nx[0]:null,pct:nx?(xp-RANKS[i][0])/(nx[0]-RANKS[i][0]):1};}
 function av(p,s){return `<span class="av" style="background:${p.color};${s?`width:${s}px;height:${s}px;font-size:${s*.4}px`:""}">${esc((p.name||"?").charAt(0).toUpperCase())}</span>`;}
 function haptic(ms){try{navigator.vibrate&&navigator.vibrate(ms);}catch(e){}}
@@ -813,8 +826,8 @@ function dive(){
   ${CHAL?`<div class="g banner"><b>🏁 ${esc(CHAL.n)}</b> scored <b>${CHAL.s}/${CHAL.t}</b> and challenged you to the same ${(CRS[CHAL.k]||CRS.aida2).name} mock exam.<div class="row" style="margin-top:12px"><button class="btn" style="min-height:48px" data-act="takechal">Accept</button><button class="btn gl" style="min-height:48px" data-act="dropchal">Later</button></div></div>`:""}
   <div class="brand"><img src="icon-192.png" alt=""><span class="wm">Ducky Dive</span><button class="who" data-tab="me" aria-label="Profile">${av(p,40)}</button></div>
   <div class="status">
-    <div class="rank"><small>${rk.e} ${rk.name} · ${p.xp} XP</small><b>Hi ${esc(p.name)} 👋</b><div class="xpbar"><i style="width:${rk.pct*100}%"></i></div></div>
-    <button class="lvl g press" data-go="modes" aria-label="Change level"><span class="li">${MODES[p.mode][0]}</span><span class="lt"><small>Level</small><b>${MODES[p.mode][1]}</b></span><span class="lc">›</span></button>
+    <div class="rank"><small><img class="rke" src="img/tro/r${rk.i}.webp" alt="">${rk.name} · ${p.xp} XP</small><b>Hi ${esc(p.name)} 👋</b><div class="xpbar"><i style="width:${rk.pct*100}%"></i></div></div>
+    <button class="lvc g press" data-go="modes" aria-label="Change level"><span class="li">${MODES[p.mode][0]}</span><span class="lt"><small>Level</small><b>${MODES[p.mode][1]}</b></span><span class="lc">›</span></button>
   </div>
   ${courseBar(p)}
   <div class="gauge g">
@@ -1072,13 +1085,13 @@ function sheet(){return `<div class="ltop"><button class="x g" data-tab="dive" a
 function meView(){
   const p=me(), r=rankOf(p.xp), be=bestExam(p), nb=Object.keys(p.badges).length;
   const ps=Object.entries(mem.players).map(([id,x])=>({id,x})).sort((a,b)=>cOf(b.x).xp-cOf(a.x).xp);
-  return `<div class="g prof">${av(p,76)}<h2>${esc(p.name)}</h2><div class="rk">${r.e} ${r.name}</div>${lvlBlock(p)}
+  return `<div class="g prof">${av(p,76)}<h2>${esc(p.name)}</h2><div class="rk"><img class="rkimg" src="img/tro/r${r.i}.webp" alt="">${r.name}</div>${lvlBlock(p)}<div class="rks">${RANKS.map((x,k)=>`<div class="rkc ${k<=r.i?"":"lock"}" title="${x[1]} · ${x[0]} XP"><img src="img/tro/r${k}.webp" alt=""><span>${x[1]}</span></div>`).join("")}</div>
     <div class="grid4"><div class="st g"><small>Day streak</small><b>🔥 ${liveStreak(p)}</b></div><div class="st g"><small>Depth</small><b>${depthOf(p)} m</b></div><div class="st g"><small>Best exam</small><b>${be==null?"–":be+"%"}</b></div><div class="st g"><small>Blitz best</small><b>${p.blitz}</b></div></div></div>
   <div style="margin-top:12px">${courseBar(p)}${modeBar(p)}</div>
   <button class="g lbtn press" style="width:100%;margin-top:12px;flex-direction:row;align-items:center;gap:12px" data-go="pods"><span class="e">🎧</span><span style="flex:1"><b style="display:block;margin:0;color:var(--ink)">Podcast · ${CUR.name}</b><span>Every chapter as audio + oral quizzes</span></span><span style="color:var(--mute);font-size:22px">›</span></button>
   ${installCard()}
   <h2 class="sec">Badges · ${nb}/${BADGES.length}</h2>
-  <div class="badges">${BADGES.map(([id,e,n,d])=>`<div class="bd g ${p.badges[id]?"":"lock"}"><div class="e">${e}</div><b>${n}</b><span>${d}</span></div>`).join("")}</div>
+  <div class="badges">${BADGES.map(([id,e,n,d])=>`<div class="bd g ${p.badges[id]?"":"lock"}">${TIMG(id).replace('data-e=""',`data-e="${e}"`)}<b>${n}</b><span>${d}</span></div>`).join("")}</div>
   <h2 class="sec">Buddies · ${CUR.name}</h2>
   <div class="plist">${ps.map((o,i)=>`<button class="g pl press ${o.id===mem.cur?"me":""}" data-act="pick" data-arg="${o.id}"><span class="rkn">${["🥇","🥈","🥉"][i]||i+1}</span>${av(o.x)}<span class="tx"><b>${esc(o.x.name)}</b><span>${rankOf(cOf(o.x).xp).e} ${cOf(o.x).xp} XP · ${depthOf(o.x)} m · 🔥${liveStreak(o.x)}</span></span></button>`).join("")}</div>
   <div class="g" style="padding:18px;margin-top:12px"><b>Buddy on another phone?</b><p class="sub" style="font-size:14px;margin:4px 0 14px">Finish a mock exam and tap “Challenge a buddy”. They get the exact same 30 questions and see your score at the end.</p>
