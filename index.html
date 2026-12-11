@@ -892,6 +892,32 @@ h2.sec{font-weight:700!important;letter-spacing:-.2px}
 .btn.mq{background:linear-gradient(180deg,#6cc8e6,#2f9fcb)!important;color:#fff!important;box-shadow:0 0 0 2px rgba(245,200,100,.55),0 10px 22px -10px rgba(47,159,203,.8)!important}
 .btn.mq small{color:rgba(255,255,255,.85)!important}
 .opts .opt span{font-size:16px!important}
+
+/* v36: Me as in mockup 07 */
+.meh{display:flex;align-items:center;justify-content:center;height:40px;margin-bottom:8px}.meh b{font-size:18px;font-weight:600}
+.mep{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.mav .av{box-shadow:0 0 0 3px #fff,0 6px 14px -6px rgba(14,42,71,.35)}
+.mpn{flex:1;min-width:0}.mpn b{display:block;font-size:24px;font-weight:700;letter-spacing:-.4px}.mpn small{font-size:13.5px;color:var(--mute)}
+.mduck{width:74px;height:74px;object-fit:contain}
+.mxp{background:linear-gradient(180deg,rgba(255,250,236,.95),rgba(255,243,214,.9));border:1.5px solid rgba(245,166,35,.55);border-radius:18px;padding:14px 16px;box-shadow:0 8px 20px -10px rgba(245,166,35,.45)}
+.mxp div{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}.mxp b{font-size:16px;font-weight:600}.mxp span{font-size:13.5px;color:var(--mute)}
+.mxp i{display:block;height:9px;border-radius:9px;background:rgba(14,42,71,.08);overflow:hidden}.mxp u{display:block;height:100%;background:var(--gold);border-radius:9px;text-decoration:none}
+.mrk{display:flex;gap:0;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:4px 18px 6px;position:relative}
+.mrs{flex:none;width:92px;display:flex;flex-direction:column;align-items:center;gap:4px;position:relative}
+.mrs::before{content:"";position:absolute;top:21px;left:-46px;width:92px;height:3px;background:rgba(190,231,247,.9);z-index:0}
+.mrs:first-child::before{display:none}.mrs.done::before,.mrs.on::before{background:var(--gold)}
+.mrs img{width:44px;height:44px;position:relative;z-index:1;border-radius:50%;background:#fff}
+.mrs:not(.done):not(.on) img{filter:grayscale(1) opacity(.55)}
+.mrs.on img{box-shadow:0 0 0 2px var(--gold),0 0 10px rgba(245,166,35,.5)}
+.mrs span{font-size:12px;color:var(--mute);white-space:nowrap}.mrs.on span{color:var(--ink);font-weight:600}
+.mst{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:10px}
+.mst>div{display:flex;flex-direction:column;align-items:center;padding:12px 6px;border-radius:18px;text-align:center}
+.mst em{font-style:normal;font-size:22px;line-height:1.1}.mst b{font-size:19px;font-weight:700;margin-top:2px}.mst small{font-size:12px;color:var(--mute)}
+.mcp{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px;border-radius:18px;margin-bottom:10px}
+.mcp img{width:64px;height:64px;border-radius:14px;object-fit:cover;flex:none}
+.mcp .t{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.mcp b{font-size:16px;font-weight:600}.mcp small{font-size:12.5px;color:var(--mute)}
+.mcp i{display:block;height:6px;border-radius:6px;background:rgba(14,42,71,.08);overflow:hidden;margin:3px 0}.mcp u{display:block;height:100%;background:#4fb3d3;text-decoration:none}
+.mcp:not(.on) img{filter:saturate(.6)}.mcp .sw{color:#2a8fb3;font-weight:600}
 </style>
 <canvas id="fx"></canvas>
 <div id="app"></div>
@@ -1342,10 +1368,19 @@ function sheet(){return `<div class="ltop"><button class="x g" data-tab="dive" a
 function meView(){
   const p=me(), r=rankOf(p.xp), be=bestExam(p), nb=Object.keys(p.badges).length;
   const ps=Object.entries(mem.players).map(([id,x])=>({id,x})).sort((a,b)=>cOf(b.x).xp-cOf(a.x).xp);
-  return `<div class="g prof">${av(p,76)}<h2>${esc(p.name)}</h2><div class="rk"><img class="rkimg" src="img/tro/r${r.i}.webp" alt="">${r.name}</div>${lvlBlock(p,`${CUR.icon} ${CUR.name} XP · next rank`)}<div class="rks">${RANKS.map((x,k)=>`<div class="rkc ${k<=r.i?"":"lock"}" title="${x[1]} · ${x[0]} XP"><img src="img/tro/r${k}.webp" alt=""><span>${x[1]}</span></div>`).join("")}</div>
-    <div class="grid3">${(()=>{const qv=Object.values(p.q||{}),n=qv.reduce((a,x)=>a+x.n,0),ok=qv.reduce((a,x)=>a+x.ok,0);return `<div class="st g"><small>Answered</small><b>${n}</b></div><div class="st g"><small>Accuracy</small><b>${n?Math.round(100*ok/n)+"%":"–"}</b></div><div class="st g"><small>Mastered</small><b>${totalM(p)}/${ALLQ.length}</b></div>`;})()}</div>
-    <div class="grid4"><div class="st g"><small>Day streak</small><b>🔥 ${liveStreak(p)}</b></div><div class="st g"><small>Depth</small><b>${depthOf(p)} m</b></div><div class="st g"><small>Best exam</small><b>${be==null?"–":be+"%"}</b></div><div class="st g"><small>Blitz best</small><b>${p.blitz}</b></div></div></div>
-  <div style="margin-top:12px">${courseBar(p)}${modeBar(p)}</div>
+  const nx=RANKS[r.i+1], lvl=r.i+1, qv=Object.values(p.q||{}), na=qv.reduce((a,x)=>a+x.n,0), nok=qv.reduce((a,x)=>a+x.ok,0);
+  const done=CH.filter(c=>chPct(p,c)===100).length;
+  return `<div class="meh"><span></span><b>Me</b><span></span></div>
+  <div class="mep"><span class="mav">${av(p,64)}</span><span class="mpn"><b>${esc(p.name)}</b><small>${nb} badge${nb===1?"":"s"} · ${CUR.name} course</small></span><img class="mduck" src="img/duck.webp" alt=""></div>
+  <div class="mxp"><div><b>${r.name} • Level ${lvl}</b><span>${nx?`${p.xp} / ${nx[0]} XP`:`${p.xp} XP · max rank`}</span></div><i><u style="width:${Math.max(3,r.pct*100)}%"></u></i></div>
+  <h2 class="sec">Rank Progression</h2>
+  <div class="mrk">${RANKS.map((x,k)=>`<div class="mrs ${k<r.i?"done":k===r.i?"on":""}"><img src="img/tro/r${k}.webp" alt=""><span>${x[1]}</span></div>`).join("")}</div>
+  <h2 class="sec">Stats</h2>
+  <div class="mst"><div class="g"><em>🔥</em><b>${liveStreak(p)} day${liveStreak(p)===1?"":"s"}</b><small>Day streak</small></div><div class="g"><em>⭐</em><b>${be==null?"–":be+"%"}</b><small>Best exam</small></div><div class="g"><em>⚡</em><b>${p.blitz}</b><small>Blitz best</small></div></div>
+  <div class="mst"><div class="g"><em>✍️</em><b>${na}</b><small>Answered</small></div><div class="g"><em>🎯</em><b>${na?Math.round(100*nok/na)+"%":"–"}</b><small>Accuracy</small></div><div class="g"><em>🫧</em><b>${totalM(p)}/${ALLQ.length}</b><small>Mastered</small></div></div>
+  <h2 class="sec">Course Progress</h2>
+  ${Object.values(CRS).map(c=>c.k===CUR.k?`<div class="mcp g on"><img src="img/ch/art/${c.k}-intro.webp" alt=""><span class="t"><b>${c.name} Course (${c.maxd} m)</b><small>${p.mode==="full"?`${allPartsDone(p)} / ${nParts()} parts completed`:`${totalM(p)} / ${ALLQ.length} questions mastered`}</small><i><u style="width:${Math.max(2,100*(p.mode==="full"?allPartsDone(p)/Math.max(1,nParts()):totalM(p)/ALLQ.length))}%"></u></i><small>${done}/${CH.length} stops done</small></span></div>`:`<button class="mcp g press" data-act="setcourse" data-arg="${c.k}"><img src="img/ch/art/${c.k}-intro.webp" alt=""><span class="t"><b>${c.name} Course (${c.maxd} m)</b><small>${c.CH.length} stops · its own XP and badges</small><small class="sw">Switch to this course ›</small></span></button>`).join("")}
+  <div style="margin-top:12px">${modeBar(p)}</div>
   <button class="g lbtn press" style="width:100%;margin-top:12px;flex-direction:row;align-items:center;gap:12px" data-go="pods"><span class="e">🎧</span><span style="flex:1"><b style="display:block;margin:0;color:var(--ink)">Podcast · ${CUR.name}</b><span>Every chapter as audio + oral quizzes</span></span><span style="color:var(--mute);font-size:22px">›</span></button>
   ${installCard()}${remCard()}
   <h2 class="sec">Badges · ${nb}/${BADGES.length}</h2>
