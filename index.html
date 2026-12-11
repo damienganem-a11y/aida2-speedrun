@@ -799,7 +799,7 @@ body.notabs #app{padding-bottom:calc(env(safe-area-inset-bottom) + 96px)}
 .o-arc{stroke-width:4!important}
 .orb2{padding:40px 0 12px!important}
 .ow .ol:nth-of-type(1){top:auto!important}
-.oduck{width:72px!important;top:0!important;transform:translate(-50%,-66%)!important}
+.oduck{width:72px!important;transform:translate(-50%,-66%)!important}
 .sw2 b{font-size:15px!important}.sw2 button{gap:6px!important;padding:0 8px!important}.sw2 button:first-child{flex:1.15}
 .dpl2 .dt b{font-size:15.5px!important}.dpl2 .dgo{padding:7px 12px!important;font-size:13px!important}
 .qgrid .qb{font-size:12px!important}.qb img.ui{width:44px!important;height:44px!important}
@@ -971,12 +971,14 @@ h3.bgh{font-size:17px!important;font-weight:600!important;text-transform:none!im
 .ow .o-ring,.ow .o-tk{display:none}
 .o-arc{stroke-width:6!important;filter:drop-shadow(0 0 4px rgba(245,166,35,.7))}
 .ob{inset:15%!important;background:none!important;box-shadow:none!important;border:0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
-.oduck{width:64px!important;top:2%!important;transform:translate(-50%,-58%)!important}
+.oduck{width:64px!important;transform:translate(-50%,-58%)!important}
 .tsq .sqimg{position:absolute;inset:6.3%;width:87.4%;height:87.4%;object-fit:fill;filter:drop-shadow(0 10px 22px rgba(14,42,71,.12))}
 .tsq .sqt,.tsq .sqt2{display:none}
 .tsq .sqa{stroke-width:5!important;opacity:.9}
 .sqoi{filter:drop-shadow(0 0 8px rgba(245,166,35,.8))}
 .lhd2 .la img{aspect-ratio:1!important;object-fit:contain!important;-webkit-mask-image:none!important;mask-image:none!important;filter:drop-shadow(0 8px 16px rgba(14,42,71,.15))}
+.oduck{width:56px!important;transform:translate(-50%,-55%)!important;transition:left .8s,top .8s}
+.who2{padding:7px 10px!important}.br2 b{font-size:clamp(19px,5.6vw,23px)!important}
 </style>
 <canvas id="fx"></canvas>
 <div id="app"></div>
@@ -1168,14 +1170,14 @@ function dive(){
   return `
   ${CHAL?`<div class="g banner"><b>🏁 ${esc(CHAL.n)}</b> scored <b>${CHAL.s}/${CHAL.t}</b> and challenged you to the same ${(CRS[CHAL.k]||CRS.aida2).name} mock exam.<div class="row" style="margin-top:12px"><button class="btn" style="min-height:48px" data-act="takechal">Accept</button><button class="btn gl" style="min-height:48px" data-act="dropchal">Later</button></div></div>`:""}
   <div class="hd2"><div class="br2"><img src="icon-192.png" alt=""><b>Ducky Dive</b></div>
-    <button class="who2 g press" data-tab="me">${av(p,32)}<span class="wt"><b>Hi ${esc(p.name)}</b><small>${rk.name} · ${p.xp.toLocaleString("en")} XP</small></span><img src="img/tro/r${rk.i}.webp" alt=""></button></div>
+    <button class="who2 g press" data-tab="me"><span class="wt"><b>Hi ${esc(p.name)}</b><small>${rk.name} · ${p.xp.toLocaleString("en")} XP</small></span><img src="img/tro/r${rk.i}.webp" alt=""></button></div>
   <div class="sw2 g"><button class="press" data-act="crsmenu" aria-label="Change course"><span class="se">${CUR.icon}</span><b>${CUR.name} · ${MAXD}m</b><svg class="cv" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><i></i><button class="press" data-go="modes" aria-label="Change speed"><span class="se">${MODES[p.mode][0]}</span><b>${MODES[p.mode][1]}</b><svg class="cv" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button></div>
   <div class="orb2"><div class="ow"><img class="orbimg" src="img/hd/orb.webp" alt="">
     <svg viewBox="0 0 200 200" aria-hidden="true"><circle class="o-ring" cx="100" cy="100" r="${RR}"/><g class="o-tk">${tk}</g>
       <circle class="o-arc" cx="100" cy="100" r="${RR}" stroke-dasharray="${CC}" stroke-dashoffset="${CC*(1-Math.max(pct,.002))}" transform="rotate(-90 100 100)"/></svg>
     ${lab}
     <div class="ob"><b>${d}m</b><em>of ${MAXD}m</em><small>Next stop:<br>${esc(nxt)}</small></div>
-    <img class="oduck" src="img/hd/duck.webp" alt=""></div></div>
+    <img class="oduck" src="img/hd/duck.webp" alt="" style="left:${(50+44*Math.sin(pct*2*Math.PI)).toFixed(1)}%;top:${(50-44*Math.cos(pct*2*Math.PI)).toFixed(1)}%"></div></div>
   <div class="gpills"><span>✓ ${totalM(p)}/${ALLQ.length} mastered</span><span class="t" title="Questions answered today (daily goal)">◎ Today ${tn}/${GOAL} answers</span><span class="s">🔥 ${st} day${st===1?"":"s"}</span></div>
   <p class="gm2">${msg}</p>
   <div class="qgrid">
