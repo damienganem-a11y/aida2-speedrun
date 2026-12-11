@@ -165,6 +165,9 @@ function voiceList(){const t={pb:120,lvl:{co2:1,o2:1}},L=new Set(["Ten seconds",
 let AC=null;const beep=(f,ms)=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;g.gain.value=.06;o.connect(g);g.connect(AC.destination);o.start();g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+ms/1000);o.stop(AC.currentTime+ms/1000);}catch(err){}};
 const COL={breathe:"#14a9c9",in:"#14a9c9",out:"#3cc9e0",hold:"#f6ad2b",empty:"#a98bff",rest:"#1aa86b",move:"#f6ad2b",stretch:"#1aa86b"};
 const isHold=p=>p.k==="hold"||p.k==="move";
+const PILL={breathe:"Breathe-up",in:"Inhale",out:"Exhale",hold:"Hold",empty:"Empty hold",rest:"Recovery breaths",move:"Hold · walk",stretch:"Stretch"};
+const pill=p=>EX[R.id].g==="hold"&&p.k==="breathe"?"Pre-breathe":(PILL[p.k]||p.k);
+const SQ=["in","hold","out","empty"],isSq=()=>R&&R.id==="box";
 const hUI=p=>R&&isHold(p)&&!EX[R.id].noApnea;
 function start(id){const ph=phasesOf(id);R={id,ph,i:0,t0:Date.now(),off:0,paused:false,holds:[],contr:[],start:Date.now(),early:false,surf:false,lv:.25,lv0:.25};
   awake(true);
@@ -210,22 +213,27 @@ function level(p,t){const f=p.d?Math.min(1,t/p.d):0,a=R.lv0;
     default:return .5+.07*Math.sin(t*2*Math.PI/5);}}
 const ease=f=>f<.5?2*f*f:1-Math.pow(-2*f+2,2)/2;
 function segW(p){return p.d?Math.max(88,Math.min(170,p.d*4.5+48)):120;}
-function track(){return R.ph.map((p,k)=>`<div class="seg ${k<R.i?"past":k===R.i?"on":""}" style="--c:${COL[p.k]};width:${segW(p)}px"><i class="sf"></i><b>${e(p.t)}</b><span>${p.d?fmt(p.d):"open"}</span></div>`).join("");}
-function ctl(){const p=R.ph[R.i];return hUI(p)?`<button class="btn gl" data-tc="contr" id="tcb">${R.c1!=null?"Contraction ✓ "+fmt(R.c1):"First contraction"}</button><button class="btn y" data-tc="breath">Breathe</button>`:`<button class="btn gl" data-tc="pause">${R.paused?"▶ Resume":"❚❚ Pause"}</button><button class="btn gl" data-tc="skip">Skip ›</button>`;}
+function track(){return R.ph.map((p,k)=>`<div class="seg ${k<R.i?"past":k===R.i?"on":""}" style="--c:${COL[p.k]};width:${segW(p)}px"><i class="sf"></i><em>${k===R.i?"Now":k===R.i+1?"Next":"Then"}</em><b>${e(p.t)}</b><span>${p.d?fmt(p.d):"open"}</span></div>`).join("");}
+function ctl(){const p=R.ph[R.i];return hUI(p)?`<button class="btn gl" data-tc="contr" id="tcb">${R.c1!=null?"Contraction ✓ "+fmt(R.c1):"First contraction"}</button><button class="btn y stack2" data-tc="breath"><span>End hold</span><small>start recovery breaths</small></button>`:`<button class="btn gl" data-tc="pause">${R.paused?"▶ Resume":"❚❚ Pause"}</button><button class="btn gl" data-tc="skip">Skip ›</button>`;}
 document.addEventListener("click",ev=>{const b=ev.target.closest("#tctl [data-tc]");if(b&&R&&!R.done)act(b.dataset.tc,b.dataset.arg);});
 function meta(){const x=EX[R.id],holdsN=R.ph.filter(isHold).length,hi=R.ph.slice(0,R.i+1).filter(isHold).length;return `${x.e} ${holdsN&&!x.noApnea?`hold ${Math.min(hi,holdsN)}/${holdsN}`:`${R.i+1}/${R.ph.length}`}`;}
 function runView(){if(!R)return home();const x=EX[R.id],p=R.ph[R.i];
   return `<div class="fh"><button class="x g" data-tact="quit" aria-label="Stop">✕</button><div class="prog"><i id="tpg" style="width:${R.i/R.ph.length*100}%"></i></div><span class="meta" id="tmeta">${meta()}</span></div>
   <div class="trun2" id="trun" style="--c:${COL[p.k]}">
-   <div class="tph"><h2 id="tph">${e(p.t)}</h2><p id="ths">${e(p.s||"")}</p></div>
-   <div class="ttank g"><div class="tliq" id="tliq"><svg class="twv" viewBox="0 0 400 20" preserveAspectRatio="none"><path d="M0 10 Q 50 0 100 10 T 200 10 T 300 10 T 400 10 V 20 H 0 Z"/></svg></div><b id="ttm">${p.d?fmt(p.d):"0:00"}</b><div class="ttime"><i id="tbar"></i></div></div>
-   <div class="ttl"><small>Coming up</small><div class="ttrack" id="ttrack">${track()}</div></div>
+   <div class="tph"><span class="tpill" id="tpill">${e(pill(p))}</span><h2 id="tph">${e(p.t)}</h2><p id="ths">${e(p.s||"")}</p></div>
+   ${isSq()?sqView(p):`<div class="ttank g"><div class="tliq" id="tliq"><svg class="twv" viewBox="0 0 400 20" preserveAspectRatio="none"><path d="M0 10 Q 50 0 100 10 T 200 10 T 300 10 T 400 10 V 20 H 0 Z"/></svg></div><b id="ttm">${p.d?fmt(p.d):"0:00"}</b><div class="ttime"><i id="tbar"></i></div></div>`}
+   <div class="ttl"><small>Up next</small><div class="ttrack" id="ttrack">${track()}</div></div>
    <div class="row tctl" id="tctl">${ctl()}</div>
-   ${x.g==="hold"?`<p class="tgd" style="text-align:center;margin-top:12px">Stop at any unusual feeling. Recovery breaths after every hold.</p>`:""}</div>`;}
+   ${x.g==="hold"&&!x.noApnea?`<div class="tsafe2">⚠ Dry land training only • Never train in water</div><p class="tgd" style="text-align:center;margin-top:4px">Stop at any unusual feeling. Recovery breaths after every hold.</p>`:""}</div>`;}
+/* square breathing: an orb travels a rounded square, one side per phase */
+function sqView(p){const lab=(k,c)=>`<span class="sql ${c}" data-k="${k}">${k==="in"?"↑ Inhale":k==="out"?"↓ Exhale":k==="hold"?"Hold":"Pause"} · ${fmt(4)}</span>`;
+  return `<div class="tsq"><svg viewBox="0 0 300 300" aria-hidden="true"><rect class="sqt" x="34" y="34" width="232" height="232" rx="46"/><path id="sqp" class="sqa" d="M80 34 H220 A46 46 0 0 1 266 80 V220 A46 46 0 0 1 220 266 H80 A46 46 0 0 1 34 220 V80 A46 46 0 0 1 80 34 Z"/><circle id="sqo" class="sqo" r="13" cx="80" cy="34"/></svg>
+   ${lab("in","t")}${lab("hold","r")}${lab("out","b")}${lab("empty","l")}
+   <div class="sqc"><b id="ttm">${p.d?fmt(p.d):"0:00"}</b><img src="img/duck.webp" alt=""></div></div>`;}
 function patch(){const root=document.getElementById("trun");if(!root)return;const p=R.ph[R.i];root.style.setProperty("--c",COL[p.k]);
-  const q=id=>document.getElementById(id);q("tph").textContent=p.t;q("ths").textContent=p.s||"";q("tmeta").innerHTML=meta();q("tpg").style.width=(R.i/R.ph.length*100)+"%";q("tctl").innerHTML=ctl();
+  const q=id=>document.getElementById(id);q("tph").textContent=p.t;if(q("tpill"))q("tpill").textContent=pill(p);document.querySelectorAll(".sql").forEach(l=>l.classList.toggle("on",l.dataset.k===p.k));q("ths").textContent=p.s||"";q("tmeta").innerHTML=meta();q("tpg").style.width=(R.i/R.ph.length*100)+"%";q("tctl").innerHTML=ctl();
   root.classList.remove("swap");void root.offsetWidth;root.classList.add("swap");
-  const tr=q("ttrack");[...tr.children].forEach((c,k)=>{c.className="seg"+(k<R.i?" past":k===R.i?" on":"");c.querySelector(".sf").style.transform="";});
+  const tr=q("ttrack");[...tr.children].forEach((c,k)=>{c.className="seg"+(k<R.i?" past":k===R.i?" on":"");const em=c.querySelector("em");if(em)em.textContent=k===R.i?"Now":k===R.i+1?"Next":"Then";c.querySelector(".sf").style.transform="";});
   const cur=tr.children[R.i];if(cur)tr.style.transform=`translateX(${-cur.offsetLeft}px)`;}
 function tick(){if(!R||R.done||R.paused)return;const p=R.ph[R.i],t=el();
   if(p.d){const left=p.d-t,L=Math.ceil(left),nx=R.ph[R.i+1];
@@ -234,7 +242,11 @@ function tick(){if(!R||R.done||R.paused)return;const p=R.ph[R.i],t=el();
     if(left<-1.5){catchUp();return;}
     if(left<=0){if(isHold(p)&&!EX[R.id].noApnea)R.holds.push(p.d);if(isHold(p)&&R.c1!=null&&p.d-R.c1>=30)R.surf=true;next(R.t0+(p.d-R.off)*1000);return;}}
   else if(isHold(p)){const m=Math.floor(t/30);if(m>0&&!R.cue["m"+m]){R.cue["m"+m]=1;beep(520,70);}}}
-function frame(){requestAnimationFrame(frame);if(!R||R.done)return;const liq=document.getElementById("tliq");if(!liq)return;const p=R.ph[R.i],t=R.paused?R.off:el();
+function frame(){requestAnimationFrame(frame);if(!R||R.done)return;
+  const sq=document.getElementById("sqp");if(sq){const p=R.ph[R.i],t=R.paused?R.off:el(),side=Math.max(0,SQ.indexOf(p.k)),f=p.d?Math.min(1,t/p.d):0,L=sq.getTotalLength(),pt=sq.getPointAtLength(L*((side+f)/4)),o=document.getElementById("sqo");
+    o.setAttribute("cx",pt.x);o.setAttribute("cy",pt.y);sq.style.strokeDashoffset=L*(1-(side+f)/4);sq.style.strokeDasharray=L;document.getElementById("ttm").textContent=p.d?fmt(Math.ceil(p.d-t)):fmt(t);
+    const cur=document.querySelector("#ttrack .seg.on .sf");if(cur)cur.style.transform=`scaleX(${f})`;return;}
+  const liq=document.getElementById("tliq");if(!liq)return;const p=R.ph[R.i],t=R.paused?R.off:el();
   const lv=level(p,t);if(!R.paused)R.lv=lv;liq.style.transform=`translateY(${(1-lv)*100}%)`;
   const tm=document.getElementById("ttm"),bar=document.getElementById("tbar");
   if(p.d){tm.textContent=fmt(Math.ceil(p.d-t));bar.style.transform=`scaleX(${Math.min(1,t/p.d)})`;}else{tm.textContent=fmt(t);bar.style.transform=`scaleX(${(t%60)/60})`;}

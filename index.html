@@ -689,6 +689,43 @@ html .pts li{font-size:calc(16px*var(--rs,1))}
 .brand .hi img.rke{width:15px;height:15px;border-radius:0;box-shadow:none;vertical-align:-3px;margin-right:4px}
 @media (max-width:360px){.dual .de{width:30px;height:30px;font-size:17px;border-radius:10px}.dual>button{gap:7px;padding:6px 8px 6px 6px}.dual b{font-size:14px}.dual .dc{display:none}.brand .hi{max-width:50%}}
 @media (max-width:360px){.brand{gap:8px}.brand .wm{font-size:20px;letter-spacing:-.4px}.brand>img{width:32px;height:32px}.brand .hi small{font-size:10.5px}}
+
+/* v30: UI revamp (design spec 2026-12-11): unified daylight, frosted glass, two-tier icons */
+:root{--ink:#0E2A47;--navy:#0E2A47;--mute:#4A6785;--dim:rgba(74,103,133,.7);--gold:#F5A623;--goldt:#b06f00;--amber:#FFE8B3;--green:#1E9E63;--card:rgba(255,255,255,.84)}
+html{background:#F7FBFE}
+.sea{background:linear-gradient(180deg,#BEE7F7 0%,#E6F5FC 24%,#F7FBFE 65%,#FFFFFF 100%)!important}
+.sea::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% -10%,rgba(255,255,255,.65) 0%,rgba(190,231,247,0) 70%)}
+.sea::after{opacity:0!important}
+.rays{opacity:.5}
+.g{background:rgba(255,255,255,.84)!important;backdrop-filter:blur(14px)!important;-webkit-backdrop-filter:blur(14px)!important;border:1px solid rgba(255,255,255,.9)!important;box-shadow:0 8px 24px -4px rgba(14,42,71,.06),0 2px 6px -1px rgba(74,103,133,.04)!important}
+.qb,.num,.trap,.mcard,.seg{border-radius:20px}
+body.notabs #app{padding-bottom:calc(env(safe-area-inset-bottom) + 96px)}
+.qb img.ui{width:40px;height:40px;border-radius:12px}
+.qgrid .qb{font-size:12.5px;padding:10px 4px;gap:6px;min-height:86px;text-align:center;line-height:1.2}
+.te.ti2{width:28px;height:28px;border-radius:9px;object-fit:cover}
+.dd .chi{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.8)}
+.dr.cur .dd.im{box-shadow:0 0 0 2px var(--gold),0 0 10px 2px rgba(245,166,35,.55)}
+.lhd:has(.lart){flex-direction:column;align-items:stretch;gap:10px}.lhd .lic:has(.lart){font-size:0}
+.lhd .lic .lart{width:100%;height:132px;object-fit:cover;border-radius:22px;display:block;box-shadow:0 8px 24px -10px rgba(14,42,71,.3)}
+.seg{height:auto!important;min-height:64px}
+.lhd .lic .lart.aida3{object-fit:contain;height:150px;background:radial-gradient(ellipse at 50% 60%,#fff,#E6F5FC 70%)}
+.mart{width:100%;height:96px;object-fit:cover;border-radius:16px;margin-bottom:10px;display:block}
+.tpill{display:inline-block;align-self:center;font-size:12px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;padding:5px 12px;border-radius:99px;background:rgba(255,255,255,.84);border:1px solid rgba(255,255,255,.9);color:var(--c);box-shadow:0 2px 6px -1px rgba(74,103,133,.12);margin-bottom:6px}
+.tsafe2{font-size:13px;font-weight:700;color:#8a5a00;background:var(--amber);border:1px solid rgba(245,166,35,.45);border-radius:14px;padding:9px 12px;text-align:center}
+.seg em{position:relative;font-style:normal;font-size:10px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--mute)}
+.seg.on em{color:var(--c)}
+.tsq{position:relative;width:min(74vw,300px);aspect-ratio:1;margin:6px auto 0}
+.tsq svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.sqt{fill:rgba(255,255,255,.45);stroke:rgba(255,255,255,.95);stroke-width:14}
+.sqa{fill:none;stroke:var(--c);stroke-width:6;stroke-linecap:round;opacity:.75;transition:stroke .4s}
+.sqo{fill:#FFD27A;stroke:#fff;stroke-width:3;filter:drop-shadow(0 0 8px rgba(245,166,35,.9))}
+.sql{position:absolute;font-size:12px;font-weight:800;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.84);border:1px solid rgba(255,255,255,.9);color:var(--mute);white-space:nowrap;transition:color .3s,box-shadow .3s}
+.sql.on{color:var(--ink);box-shadow:0 0 0 2px var(--c)}
+.sql.t{top:-8px;left:50%;transform:translateX(-50%)}.sql.b{bottom:-8px;left:50%;transform:translateX(-50%)}
+.sql.r{right:-22px;top:50%;transform:translateY(-50%) rotate(90deg)}.sql.l{left:-22px;top:50%;transform:translateY(-50%) rotate(-90deg)}
+.sqc{position:absolute;inset:22%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.sqc #ttm{position:static;display:block;font-size:clamp(44px,13vw,60px);text-shadow:none;line-height:1}
+.sqc img{width:60px;height:60px;object-fit:contain}
 </style>
 <canvas id="fx"></canvas>
 <div id="app"></div>
@@ -844,7 +881,7 @@ const I={
  blitz:'<svg class="i" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>',
  train:'<svg class="i" viewBox="0 0 24 24"><path d="M12 4v7"/><path d="M12 11c-1.5 1-3 1-4-1-1.5-3-3.5-3-4.5 0-1 3 0 8 3 9.5 2 1 4 0 4.5-2.5"/><path d="M12 11c1.5 1 3 1 4-1 1.5-3 3.5-3 4.5 0 1 3 0 8-3 9.5-2 1-4 0-4.5-2.5"/></svg>',
  me:'<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>'};
-const TI=k=>k==="dive"?I.dive:k==="me"?`<span class="te tav">${av(me(),26)}</span>`:`<span class="te" aria-hidden="true">${{train:"🫁",exam:"🎓",blitz:"⚡"}[k]}</span>`;
+const TI=k=>k==="dive"?I.dive:k==="me"?`<span class="te tav">${av(me(),26)}</span>`:`<img class="te ti2" src="img/ui/${k}.webp" alt="" aria-hidden="true">`;
 function tabs(){const cur={dive:"dive",train:"train",exam:"exam",blitz:"blitz",meView:"me",who:"me",results:view.arg&&view.arg.mode==="exam"?"exam":"dive"}[view.name]||"dive";
   const nb=Object.keys(me().badges).length;
   return `<nav class="tabs g">${[["dive","Dive"],["train","Train"],["exam","Exam"],["blitz","Blitz"],["me","Me"]].map(([k,l])=>`<button class="tab ${cur===k?"on":""}" data-tab="${k}">${TI(k)}${l}${k==="dive"&&mistakes(me()).length?'<span class="dot"></span>':""}</button>`).join("")}</nav>`;}
@@ -887,17 +924,17 @@ function dive(){
       <div class="gc"><div><b>${d}<small>m</small></b><span>of ${MAXD} m</span></div></div><img class="duck" src="img/duck.webp" alt="" style="left:${(ex/2).toFixed(1)}%;top:${(ey/2).toFixed(1)}%"></div>
     <div class="gl">Your depth</div>
     <div class="gm">${msg}</div>
-    <div class="gpills"><span>${totalM(p)}/${ALLQ.length} mastered</span><span class="t" title="Questions answered today (daily goal)">🎯 ${tn}/${GOAL} today</span><span class="s">🔥 ${st} day${st===1?"":"s"}</span></div>
+    <div class="gpills"><span>${totalM(p)}/${ALLQ.length} mastered</span><span class="t" title="Questions answered today (daily goal)">🎯 Today ${tn}/${GOAL} answers</span><span class="s">🔥 ${st}-day streak</span></div>
   </div>
   <div class="qgrid">
-    <button class="qb g press" data-go="quiz" data-arg="random">${QI.quick}Quick 10</button>
-    <button class="qb g press" data-go="quiz" data-arg="mistakes" ${mk?"":"disabled"}>${QI.fix}Fix mistakes${mk?`<span class="n">${mk}</span>`:""}</button>
-    <button class="qb g press" data-go="sheet">${QI.sheet}Cheat sheet</button>
-    <button class="qb g press" data-go="pods">${QI.pod}Listen</button>
+    <button class="qb g press" data-go="quiz" data-arg="random"><img class="ui" src="img/ui/quick.webp" alt="">Quick 10</button>
+    <button class="qb g press" data-go="quiz" data-arg="mistakes" ${mk?"":"disabled"}><img class="ui" src="img/ui/fix.webp" alt="">Fix mistakes${mk?`<span class="n">${mk}</span>`:""}</button>
+    <button class="qb g press" data-go="sheet"><img class="ui" src="img/ui/sheet.webp" alt="">Cheat sheet</button>
+    <button class="qb g press" data-go="pods"><img class="ui" src="img/ui/podcast.webp" alt="">Listen</button>
   </div>
   <div class="dp g"><div class="dph"><b>Dive path</b><span>${MAXD} m · ${CH.length} stops</span></div>
   <ol class="dpl" style="--fill:calc((100% - 60px) * ${(doneUpTo/CH.length).toFixed(3)})">${rows}
-    <li><button class="dr dexam" data-tab="exam"><span class="dd">🏁</span><span class="dt"><small>Bottom plate · ${MAXD} m</small><b>Mock exam</b><span class="ds">${EXAM_N} questions · pass at 75%</span></span><span class="dx">›</span></button></li></ol></div>
+    <li><button class="dr dexam" data-tab="exam"><span class="dd im"><img class="chi" src="img/ui/exam.webp" alt=""></span><span class="dt"><small>Bottom plate · ${MAXD} m</small><b>Mock exam</b><span class="ds">${EXAM_N} questions · pass at 75%</span></span><span class="dx">›</span></button></li></ol></div>
   <p class="note">Unofficial study companion built from ${CUR.src}. Not affiliated with or endorsed by AIDA International. The official manual and your instructor are the reference.</p>`;
 }
 function courseBar(p){return `<div class="crs g">${Object.values(CRS).map(c=>`<button class="${p.course===c.k?"on":""}" data-act="setcourse" data-arg="${c.k}"><span class="ce">${c.icon}</span><span class="ct"><b>${c.name}</b><small>${c.maxd} m · ${c.CH.length} stops</small></span></button>`).join("")}</div>`;}
@@ -905,7 +942,7 @@ function courses(a){const p=me(), first=a&&a.first;
   return `${first?"":`<div class="ltop"><button class="x g" data-tab="dive" aria-label="Back">‹</button><span class="t">Each course keeps its own progress</span></div>`}
   <h1 class="h1" style="margin:${first?"30px":"4px"} 0 6px">${first?"Which course<br>are you doing?":"Choose your course"}</h1>
   <p class="sub" style="margin-bottom:18px">Switch any time from the top of the dive map. Each course has its own dive map, XP, badges and exam.</p>
-  ${Object.values(CRS).map(c=>`<button class="mcard g press ${p.course===c.k&&!first?"on":""}" data-act="pickcourse" data-arg="${c.k}${first?":first":""}"><div class="top"><span class="e">${c.icon}</span><b>${c.full}</b><span class="tag">${c.maxd} m</span></div><p>${c.sub}. ${c.CH.length} chapters, ${c.ALLQ.length} questions.</p><ul><li>Requirements: ${c.req}</li><li>Mock exam: ${EXAM_N} questions · ${EXAM_MIN} min · pass at 75%</li></ul></button>`).join("")}`;}
+  ${Object.values(CRS).map(c=>`<button class="mcard g press ${p.course===c.k&&!first?"on":""}" data-act="pickcourse" data-arg="${c.k}${first?":first":""}"><img class="mart" src="img/ch/art/${c.k}-intro.webp" alt=""><div class="top"><span class="e">${c.icon}</span><b>${c.full}</b><span class="tag">${c.maxd} m</span></div><p>${c.sub}. ${c.CH.length} chapters, ${c.ALLQ.length} questions.</p><ul><li>Requirements: ${c.req}</li><li>Mock exam: ${EXAM_N} questions · ${EXAM_MIN} min · pass at 75%</li></ul></button>`).join("")}`;}
 function modeBar(p){const m=MODES[p.mode];const sub=p.mode==="full"?`${allPartsDone(p)}/${nParts()} parts done`:p.mode==="standard"?"Explained chapters + quizzes":"Essentials + quizzes";
   return `<button class="modebar g press" data-go="modes"><span class="mi">${m[0]}</span><span class="mt"><small>Your level</small><b>${m[1]}</b><span>${sub}</span></span><span class="ch">Change ›</span></button>`;}
 /* ---------- MODES ---------- */
@@ -970,7 +1007,7 @@ const AA=`<button class="aa g" data-act="fs" aria-label="Text size"><span>A</spa
 function lesson(id){
   const c=CH.find(x=>x.id===id)||CH[0], i=CH.indexOf(c), p0=me(), v=chPct(p0,c), s=stars(v), P=COURSE[c.id]||[];
   const head=`<div class="ltop"><button class="x g" data-tab="dive" aria-label="Back">‹</button><span class="t">${MODES[p0.mode][0]} Stop ${i+1}/${CH.length}</span><span class="hr">${podHdr(c)}${AA}<span class="stars" style="font-size:16px">${[0,1,2].map(k=>`<span class="${k<s?"on":"off"}">★</span>`).join("")}</span></span></div>
-  <div class="lhd"><span class="lic">${c.icon}</span><h1 class="h1">${esc(c.title)}</h1></div>`;
+  <div class="lhd"><span class="lic"><img class="lart ${CUR.k}" src="img/ch/art/${CUR.k}-${c.id}.webp" alt="" onerror="this.replaceWith(document.createTextNode('${c.icon}'))"></span><h1 class="h1">${esc(c.title)}</h1></div>`;
   const nums=`<h2 class="sec">Numbers to know</h2><div class="nums">${c.numbers.map(n=>`<div class="num g"><b>${esc(n[0])}</b><span>${esc(n[1])}</span></div>`).join("")}</div>`;
   const traps=`<h2 class="sec">Exam traps</h2>${c.traps.map(t=>`<div class="trap g"><small>⚠ TRAP</small>${esc(t)}</div>`).join("")}`;
   const lis="";
@@ -985,7 +1022,7 @@ function lesson(id){
     ${nums}${traps}
     <div class="endcta"><div>${nx>=0?`<button class="btn y stack2" data-go="part" data-arg="${c.id}:${nx}"><span>${nd?"Continue":"Start"} · Part ${nx+1} of ${P.length}</span><small>${esc(P[nx].t)}</small></button>`:`<button class="btn y stack2" data-go="quiz" data-arg="ch:${c.id}"><span>Chapter test · ${c.qs.length} questions</span><small>all parts done 📚</small></button>`}</div></div>`;}
   return `<div class="ltop"><button class="x g" data-tab="dive" aria-label="Back">‹</button><span class="t">${MODES[p0.mode][0]} Stop ${i+1}/${CH.length}</span><span class="hr">${podHdr(c)}${AA}<span class="stars" style="font-size:16px">${[0,1,2].map(k=>`<span class="${k<s?"on":"off"}">★</span>`).join("")}</span></span></div>
-  <div class="lhd"><span class="lic">${c.icon}</span><h1 class="h1">${esc(c.title)}</h1></div>
+  <div class="lhd"><span class="lic"><img class="lart ${CUR.k}" src="img/ch/art/${CUR.k}-${c.id}.webp" alt="" onerror="this.replaceWith(document.createTextNode('${c.icon}'))"></span><h1 class="h1">${esc(c.title)}</h1></div>
   <div class="tldr g"><small>TL;DR</small>${esc(c.tldr)}</div>${lis}
   <h2 class="sec">Numbers to know</h2>
   <div class="nums">${c.numbers.map(n=>`<div class="num g"><b>${esc(n[0])}</b><span>${esc(n[1])}</span></div>`).join("")}</div>
@@ -1085,7 +1122,7 @@ function exam(){
   const it=E.list[E.i], q=it.q, left=Math.max(0,E.end-Date.now()), an=E.list.filter(x=>x.pick!==null).length;
   return `<div class="fh"><button class="x g" data-act="quitexam" aria-label="Close">✕</button><div class="prog"><i style="width:${an/E.list.length*100}%"></i></div><span class="meta timer ${left<120000?"low":""}" id="tm">${fmt(left)}</span></div>
   <div class="jump strip" id="ejs">${E.list.map((x,k)=>`<button class="${k===E.i?"c":x.pick!==null?"a":""}" data-act="ejump" data-arg="${k}">${k+1}</button>`).join("")}</div>
-  <div class="cat">Question ${E.i+1} of ${E.list.length} · ${an} answered</div>
+  <div class="cat">Question ${E.i+1} of ${E.list.length} • ${an} answered</div>
   <div class="q">${esc(q.q)}</div>
   <div class="opts">${it.order.map((oi,k)=>`<button class="opt g ${it.pick===k?"sel":""}" data-act="eans" data-arg="${k}"><span class="k">${"ABCD"[k]}</span><span>${esc(q.a[oi])}</span></button>`).join("")}</div>
   <div class="bottom"><div><button class="btn gl" data-act="eprev" ${E.i?"":"style='opacity:.4'"}>‹</button>${E.i+1<E.list.length?`<button class="btn" data-act="enext">Next</button>`:`<button class="btn y" data-act="esubmit">Submit exam</button>`}</div></div>`;}
@@ -1277,7 +1314,7 @@ function act(a,arg){const p=me();switch(a){
   case "dropchal":CHAL=null;history.replaceState(null,"",location.pathname+location.search);go("dive");break;
   case "startblitz":startBlitz();break;
   case "bans":blitzAns(+arg);break;
-  case "quitblitz":clearInterval(timer);B=null;go("blitz");break;
+  case "quitblitz":if(B&&!B.done&&!confirm2("quitb","Tap ✕ again to abandon the blitz"))break;clearInterval(timer);B=null;go("blitz");break;
   case "crsmenu":{const d=document.createElement("div");d.className="psheet";
     d.innerHTML=`<div class="pin g"><div class="ph"><b>Which course?</b><button class="px" aria-label="Close">✕</button></div><div class="cpick">${Object.values(CRS).map(c=>`<button class="g press ${p.course===c.k?"on":""}" data-c="${c.k}"><span class="de">${c.icon}</span><span class="dt"><b>${c.full}</b><small>${c.maxd} m · ${c.CH.length} stops · own progress</small></span>${p.course===c.k?'<span class="ok">✓</span>':""}</button>`).join("")}</div></div>`;
     const close=()=>{d.classList.add("out");setTimeout(()=>d.remove(),180);};
