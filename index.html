@@ -820,6 +820,37 @@ body.notabs #app{padding-bottom:calc(env(safe-area-inset-bottom) + 96px)}
 .ltop .hp,.ltop .aa{background:rgba(255,255,255,.75)!important;border:1px solid rgba(255,255,255,.9)!important;box-shadow:0 2px 6px -1px rgba(74,103,133,.08)!important}
 .step .tx b{font-size:15px!important;font-weight:600!important}.step .tx span{font-size:12.5px!important}
 h2.sec{font-weight:700!important;letter-spacing:-.2px}
+
+/* v33: box breathing as in mockup 05 */
+.bxh{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.bxh .x{width:40px;height:40px;font-size:20px;flex:none}
+.bxh b{flex:1;text-align:center;font-size:16.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bxh .meta{font-size:12px;color:var(--mute);flex:none;min-width:40px;text-align:right}
+.bx{gap:12px!important}
+.bx .tsq{width:min(80vw,310px);margin:18px auto 14px}
+.bx .sqt{fill:rgba(255,255,255,.18);stroke:rgba(255,255,255,.75);stroke-width:30;filter:drop-shadow(0 8px 18px rgba(14,42,71,.12))}
+.bx .sqt2{fill:none;stroke:rgba(190,231,247,.9);stroke-width:2;transform:scale(.86);transform-origin:150px 150px}
+.bx .sqa{stroke:rgba(140,215,240,.95);stroke-width:7;opacity:1}
+.bx .sqo{r:15;fill:url(#none);fill:#FFC34D;stroke:#FFE7A6;stroke-width:4;filter:drop-shadow(0 0 10px rgba(245,166,35,.95))}
+.bx .sql{font-size:13px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;color:var(--ink);padding:5px 12px;border-radius:12px}
+.bx .sql.t{top:-24px}.bx .sql.b{bottom:-24px}.bx .sql.r{right:-44px}.bx .sql.l{left:-44px}
+.bx .sql.on{box-shadow:0 0 0 2px rgba(245,166,35,.6),0 0 12px rgba(245,166,35,.35)}
+.bx .sqc{inset:16%;gap:0}
+.bx .sqc #ttm{font-size:clamp(48px,15vw,62px);font-weight:800;letter-spacing:-1px}
+.bx .sqc .of{font-size:16px;color:var(--mute);margin-top:-2px}
+.bx .sqc em{font-style:normal;font-size:19px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#f0a21a;text-shadow:0 0 10px rgba(255,214,120,.8);margin:6px 0 4px}
+.bx .sqc img{width:84px;height:84px}
+.bx .ttl small{font-size:14.5px;font-weight:600;text-transform:none;letter-spacing:0;color:var(--ink)}
+.bx .seg{min-width:96px;background:rgba(255,255,255,.84);border-radius:14px}.bx .seg::before{display:none}
+.bx .seg.on{background:rgba(255,246,226,.95);border-color:rgba(245,166,35,.7)}
+.bx .seg em{font-weight:600;letter-spacing:.3px}
+.bx .seg b{font-size:15px;font-weight:600}
+.bxpace{align-self:center;font-size:12px;color:var(--mute);background:rgba(190,231,247,.45);padding:3px 12px;border-radius:99px;margin-top:-4px}
+.bxcy{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-radius:18px}
+.bxcy b{display:block;font-size:16px;font-weight:600}.bxcy span{font-size:12.5px;color:var(--mute)}
+.bxcy svg{width:36px;height:36px}.bxcy .r0{fill:none;stroke:rgba(190,231,247,.8);stroke-width:4}.bxcy .r1{fill:none;stroke:#7fb7cf;stroke-width:4;stroke-linecap:round}
+.bx .tctl .btn{min-height:46px;font-size:15px}
+.bx .tsq{margin:38px auto 30px!important}.bx .seg{min-width:112px!important}
 </style>
 <canvas id="fx"></canvas>
 <div id="app"></div>
