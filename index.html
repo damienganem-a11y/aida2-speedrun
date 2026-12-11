@@ -1112,6 +1112,9 @@ function courses(a){const p=me(), first=a&&a.first;
   <p class="sub obs">Which course are you doing?</p>
   ${Object.values(CRS).map(c=>{const on=p.course===c.k&&!first||first&&c.k==="aida2";return `<button class="occ g press ${on?"on":""}" data-act="pickcourse" data-arg="${c.k}${first?":first":""}"><img src="img/ch/art/${c.k}-intro.webp" alt=""><span class="oct"><b>${c.name} course • ${c.maxd} m</b><span>${c.CH.length} chapters • ${c.ALLQ.length} questions • ${c.k==="aida2"?"AIDA 2":"AIDA 3"} theory</span><em>${on?"Select ✓":"Choose"}</em></span></button>`;}).join("")}
   <p class="sub obn">Each course has its own dive map, XP, badges and exam. Switch any time from the top of the dive map.</p>`;}
+function modeBar(p){const m=MODES[p.mode];const sub=p.mode==="full"?`${allPartsDone(p)}/${nParts()} parts done`:p.mode==="standard"?"Explained chapters + quizzes":"Essentials + quizzes";
+  return `<button class="modebar g press" data-go="modes"><span class="mi">${m[0]}</span><span class="mt"><small>Your level</small><b>${m[1]}</b><span>${sub}</span></span><span class="ch">Change ›</span></button>`;}
+/* ---------- MODES ---------- */
 const MODE_ART={full:"img/tro/book.webp",standard:"img/tro/goal.webp",speed:"img/tro/blitz10.webp"};
 function modes(a){const p=me(), first=a&&a.first;
   return `${first?`<div class="obh"><span></span><span></span><span></span></div>`:`<div class="ltop"><button class="x g" data-tab="dive" aria-label="Back">‹</button><span class="t">Switch any time, progress is kept</span></div>`}
