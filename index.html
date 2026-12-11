@@ -690,6 +690,7 @@ html .pts li{font-size:calc(16px*var(--rs,1))}
 <div id="app"></div>
 <audio id="pod" preload="none" playsinline></audio><div id="podbar" class="podbar g" hidden></div>
 <div class="toast" id="toast"></div>
+<script src="native.js"></script>
 <script src="data.js"></script>
 <script src="course.js"></script>
 <script src="data3.js"></script>
@@ -746,7 +747,25 @@ function fix(p){ p.cs=p.cs||{};
   PER.forEach(k=>Object.defineProperty(p,k,{get(){return this.cs[this.course][k];},set(v){this.cs[this.course][k]=v;},enumerable:false,configurable:true}));
   p.streak=p.streak||{d:"",n:0}; p.day=p.day||{d:"",n:0}; p.mode=p.mode||"speed"; return p; }
 const cOf=x=>x.cs[CUR.k];
-function save(){ try{localStorage.setItem(KEY,JSON.stringify(mem));}catch(e){} }
+/* ---------- daily study reminder (iOS app only, see native.js) ---------- */
+const REMK="dd.rem"; let REM={on:false,h:19,m:0}; try{Object.assign(REM,JSON.parse(localStorage.getItem(REMK)||"{}"));}catch(e){}
+let remT=null;
+const remSave=()=>{try{localStorage.setItem(REMK,JSON.stringify(REM));}catch(e){}};
+const REMTX=[["🦆 Time for a quick dive","5 questions or one lesson: 3 minutes is enough."],["🫁 Breath training today?","A CO₂ table, or a calm breathing session to unwind."],["🤿 Your rope is waiting","Every question you master takes you a little deeper."],["🎯 Close your daily goal","A few questions and today's ring is full."]];
+function remSoon(){clearTimeout(remT);remT=setTimeout(remRefresh,1500);}
+/* the next 7 days at REM.h:REM.m, skipping today once you've practised; rebuilt after every save */
+function remRefresh(){ if(!window.Native||!Native.ok) return; if(!REM.on){Native.cancel("rem");return;}
+  const p=me(), now=new Date(), ts=p?Train.stats():{streak:0}, done=!!p&&(p.streak.d===today()||ts.trainedToday), st=p?Math.max(liveStreak(p),ts.streak):0, items=[];
+  for(let i=0;i<7;i++){ const d=new Date(); d.setDate(d.getDate()+i); d.setHours(REM.h,REM.m,0,0); if(d<=now||(i===0&&done)) continue;
+    const keep=st>=2&&(i===0||(i===1&&done)), tx=REMTX[d.getDate()%REMTX.length];
+    items.push({id:"d"+i,title:keep?`🔥 Your ${st}-day streak ends tonight`:tx[0],body:keep?"Two minutes keeps it alive: a quick quiz or a breathing session.":tx[1],at:d.getTime()}); }
+  Native.schedule("rem",items); }
+function remCard(){ if(!window.Native||!Native.ok) return "";
+  const hm=String(REM.h).padStart(2,"0")+":"+String(REM.m).padStart(2,"0");
+  return `<div class="g pl" style="margin-top:10px"><span style="font-size:26px">🔔</span><span class="tx"><b>Daily reminder</b><span>${REM.on?`Every day at <input type="time" id="remtime" value="${hm}" style="font:inherit;font-weight:800;color:inherit;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:10px;padding:2px 6px">, skipped once you've practised`:"A nudge each day, plus a warning before you lose your streak"}</span></span><button style="font-weight:800;color:inherit" data-act="remtoggle">${REM.on?"Turn off":"Turn on"}</button></div>`; }
+document.addEventListener("change",e=>{ if(e.target&&e.target.id==="remtime"&&e.target.value){ const [h,m]=e.target.value.split(":").map(Number); REM.h=h; REM.m=m; remSave(); remRefresh(); toast(`🔔 Reminder set for ${e.target.value}`); } });
+document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") remSoon(); });
+function save(){ try{localStorage.setItem(KEY,JSON.stringify(mem));}catch(e){} remSoon(); }
 load();
 const me=()=>mem.players[mem.cur];
 if(me()) useCourse(me().course);
@@ -771,7 +790,8 @@ const bestExam=p=>p.exams.length?Math.max(...p.exams.map(e=>Math.round(100*e.s/e
 const TIMG=id=>`<img class="bimg" src="img/tro/${id}.webp" alt="" onerror="this.outerHTML='<div class=e>'+(this.dataset.e||'🏅')+'</div>'" data-e="">`;
 function rankOf(xp){let i=0;RANKS.forEach((r,k)=>{if(xp>=r[0])i=k;});const nx=RANKS[i+1];return{i,name:RANKS[i][1],e:RANKS[i][2],from:RANKS[i][0],to:nx?nx[0]:null,pct:nx?(xp-RANKS[i][0])/(nx[0]-RANKS[i][0]):1};}
 function av(p,s){return `<span class="av" style="background:${p.color};${s?`width:${s}px;height:${s}px;font-size:${s*.4}px`:""}">${esc((p.name||"?").charAt(0).toUpperCase())}</span>`;}
-function haptic(ms){try{navigator.vibrate&&navigator.vibrate(ms);}catch(e){}}
+function haptic(ms){ if(window.Native&&Native.ok){ Native.haptic(Array.isArray(ms)?(ms[0]>=60?"heavy":ms[0]===40?"error":"success"):ms>=30?"medium":"light"); return; }
+  try{navigator.vibrate&&navigator.vibrate(ms);}catch(e){}}
 const toastQ=[]; let toasting=false;
 function toast(t){toastQ.push(t); if(!toasting) nextToast();}
 function nextToast(){const t=toastQ.shift(); const el=$("#toast"); if(!t){toasting=false;return;} toasting=true; el.innerHTML=t; el.classList.add("on"); setTimeout(()=>{el.classList.remove("on");setTimeout(nextToast,380);},2300);}
@@ -1109,7 +1129,7 @@ function meView(){
     <div class="grid4"><div class="st g"><small>Day streak</small><b>🔥 ${liveStreak(p)}</b></div><div class="st g"><small>Depth</small><b>${depthOf(p)} m</b></div><div class="st g"><small>Best exam</small><b>${be==null?"–":be+"%"}</b></div><div class="st g"><small>Blitz best</small><b>${p.blitz}</b></div></div></div>
   <div style="margin-top:12px">${courseBar(p)}${modeBar(p)}</div>
   <button class="g lbtn press" style="width:100%;margin-top:12px;flex-direction:row;align-items:center;gap:12px" data-go="pods"><span class="e">🎧</span><span style="flex:1"><b style="display:block;margin:0;color:var(--ink)">Podcast · ${CUR.name}</b><span>Every chapter as audio + oral quizzes</span></span><span style="color:var(--mute);font-size:22px">›</span></button>
-  ${installCard()}
+  ${installCard()}${remCard()}
   <h2 class="sec">Badges · ${nb}/${BADGES.length}</h2>
   <div class="badges">${BADGES.map(([id,e,n,d])=>`<div class="bd g ${p.badges[id]?"":"lock"}">${TIMG(id).replace('data-e=""',`data-e="${e}"`)}<b>${n}</b><span>${d}</span></div>`).join("")}</div>
   <h2 class="sec">Buddies · ${CUR.name}</h2>
@@ -1258,9 +1278,11 @@ function act(a,arg){const p=me();switch(a){
   case "setcourse":if(p.course!==arg){p.course=arg;useCourse(arg);save();Q=null;E=null;B=null;haptic(10);toast(`${CUR.icon} Switched to <b>${CUR.full}</b>`);}go("dive");break;
   case "pickcourse":{const [k,f]=String(arg).split(":");p.course=k;useCourse(k);save();Q=null;E=null;B=null;if(f)go("modes",{first:1});else{toast(`${CUR.icon} Course set · <b>${CUR.full}</b>`);go("dive");}break;}
   case "setmode":p.mode=arg;save();toast(`${MODES[arg][0]} Level set · <b>${MODES[arg][1]}</b>`);go("dive");break;
+  case "remtoggle":if(REM.on){REM.on=false;remSave();remRefresh();render();}
+    else Native.notifState(true).then(s=>{if(s==="granted"){REM.on=true;remSave();remRefresh();toast("🔔 Daily reminder on");}else toast("Notifications are off for Ducky Dive: turn them on in iOS Settings › Ducky Dive");render();});break;
   case "install":if(deferred){deferred.prompt();deferred.userChoice.finally(()=>{deferred=null;render();});}break;
 }}
-render();
+render(); remSoon();
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&!/claude\.ai|claudeusercontent/.test(location.hostname))navigator.serviceWorker.register("sw.js").catch(()=>{});}catch(e){}
 }
 </script>

@@ -17,7 +17,37 @@
 		9575E845302683A8004C1ED7 /* App.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9575E844302683A6004C1ED7 /* App.swift */; };
 		9575E847302683C1004C1ED7 /* CapacitorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9575E846302683BC004C1ED7 /* CapacitorView.swift */; };
 		9575E849302683D7004C1ED7 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9575E848302683D5004C1ED7 /* SceneDelegate.swift */; };
+		DD5A1E000000000000000001 /* DuckyNativePlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD5A1E000000000000000011 /* DuckyNativePlugin.swift */; };
+		DD5A1E000000000000000002 /* BreathActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD5A1E000000000000000012 /* BreathActivity.swift */; };
+		DD5A1E000000000000000003 /* BreathActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD5A1E000000000000000012 /* BreathActivity.swift */; };
+		DD5A1E000000000000000004 /* DuckyLiveBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD5A1E000000000000000013 /* DuckyLiveBundle.swift */; };
+		DD5A1E000000000000000005 /* BreathLiveActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD5A1E000000000000000014 /* BreathLiveActivity.swift */; };
+		DD5A1E000000000000000006 /* DuckyLive.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = DD5A1E000000000000000016 /* DuckyLive.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		DD5A1E000000000000000027 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 504EC2FC1FED79650016851F /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = DD5A1E000000000000000022;
+			remoteInfo = DuckyLive;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		DD5A1E000000000000000026 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				DD5A1E000000000000000006 /* DuckyLive.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		2FAD9762203C412B000D30F8 /* config.xml */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = config.xml; sourceTree = "<group>"; };
@@ -31,6 +61,12 @@
 		9575E844302683A6004C1ED7 /* App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App.swift; sourceTree = "<group>"; };
 		9575E846302683BC004C1ED7 /* CapacitorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CapacitorView.swift; sourceTree = "<group>"; };
 		9575E848302683D5004C1ED7 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
+		DD5A1E000000000000000011 /* DuckyNativePlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuckyNativePlugin.swift; sourceTree = "<group>"; };
+		DD5A1E000000000000000012 /* BreathActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BreathActivity.swift; sourceTree = "<group>"; };
+		DD5A1E000000000000000013 /* DuckyLiveBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuckyLiveBundle.swift; sourceTree = "<group>"; };
+		DD5A1E000000000000000014 /* BreathLiveActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BreathLiveActivity.swift; sourceTree = "<group>"; };
+		DD5A1E000000000000000015 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		DD5A1E000000000000000016 /* DuckyLive.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = DuckyLive.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -42,6 +78,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		DD5A1E000000000000000025 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -49,6 +92,7 @@
 			isa = PBXGroup;
 			children = (
 				504EC3061FED79650016851F /* App */,
+				DD5A1E000000000000000021 /* DuckyLive */,
 				504EC3051FED79650016851F /* Products */,
 			);
 			sourceTree = "<group>";
@@ -57,6 +101,7 @@
 			isa = PBXGroup;
 			children = (
 				504EC3041FED79650016851F /* App.app */,
+				DD5A1E000000000000000016 /* DuckyLive.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -69,6 +114,8 @@
 				50379B222058CBB4000EE86E /* capacitor.config.json */,
 				504EC3071FED79650016851F /* AppDelegate.swift */,
 				9575E848302683D5004C1ED7 /* SceneDelegate.swift */,
+				DD5A1E000000000000000011 /* DuckyNativePlugin.swift */,
+				DD5A1E000000000000000012 /* BreathActivity.swift */,
 				504EC30E1FED79650016851F /* Assets.xcassets */,
 				504EC3101FED79650016851F /* LaunchScreen.storyboard */,
 				504EC3131FED79650016851F /* Info.plist */,
@@ -76,6 +123,16 @@
 				50B271D01FEDC1A000F3C39B /* public */,
 			);
 			path = App;
+			sourceTree = "<group>";
+		};
+		DD5A1E000000000000000021 /* DuckyLive */ = {
+			isa = PBXGroup;
+			children = (
+				DD5A1E000000000000000013 /* DuckyLiveBundle.swift */,
+				DD5A1E000000000000000014 /* BreathLiveActivity.swift */,
+				DD5A1E000000000000000015 /* Info.plist */,
+			);
+			path = DuckyLive;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -88,10 +145,12 @@
 				504EC3001FED79650016851F /* Sources */,
 				504EC3011FED79650016851F /* Frameworks */,
 				504EC3021FED79650016851F /* Resources */,
+				DD5A1E000000000000000026 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				DD5A1E000000000000000028 /* PBXTargetDependency */,
 			);
 			name = App;
 			packageProductDependencies = (
@@ -100,6 +159,23 @@
 			productName = App;
 			productReference = 504EC3041FED79650016851F /* App.app */;
 			productType = "com.apple.product-type.application";
+		};
+		DD5A1E000000000000000022 /* DuckyLive */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DD5A1E000000000000000029 /* Build configuration list for PBXNativeTarget "DuckyLive" */;
+			buildPhases = (
+				DD5A1E000000000000000023 /* Sources */,
+				DD5A1E000000000000000025 /* Frameworks */,
+				DD5A1E000000000000000024 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = DuckyLive;
+			productName = DuckyLive;
+			productReference = DD5A1E000000000000000016 /* DuckyLive.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -114,6 +190,9 @@
 						CreatedOnToolsVersion = 9.2;
 						LastSwiftMigration = 1100;
 						ProvisioningStyle = Automatic;
+					};
+					DD5A1E000000000000000022 = {
+						CreatedOnToolsVersion = 16.0;
 					};
 				};
 			};
@@ -134,6 +213,7 @@
 			projectRoot = "";
 			targets = (
 				504EC3031FED79650016851F /* App */,
+				DD5A1E000000000000000022 /* DuckyLive */,
 			);
 		};
 /* End PBXProject section */
@@ -151,6 +231,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		DD5A1E000000000000000024 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -162,10 +249,30 @@
 				504EC3081FED79650016851F /* AppDelegate.swift in Sources */,
 				9575E847302683C1004C1ED7 /* CapacitorView.swift in Sources */,
 				9575E849302683D7004C1ED7 /* SceneDelegate.swift in Sources */,
+				DD5A1E000000000000000001 /* DuckyNativePlugin.swift in Sources */,
+				DD5A1E000000000000000002 /* BreathActivity.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DD5A1E000000000000000023 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DD5A1E000000000000000004 /* DuckyLiveBundle.swift in Sources */,
+				DD5A1E000000000000000005 /* BreathLiveActivity.swift in Sources */,
+				DD5A1E000000000000000003 /* BreathActivity.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		DD5A1E000000000000000028 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = DD5A1E000000000000000022 /* DuckyLive */;
+			targetProxy = DD5A1E000000000000000027 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin PBXVariantGroup section */
 		504EC3101FED79650016851F /* LaunchScreen.storyboard */ = {
@@ -332,6 +439,60 @@
 			};
 			name = Release;
 		};
+		DD5A1E00000000000000002A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = XU575CJ7S2;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = DuckyLive/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = DuckyLive;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.2;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.duckydive.app.DuckyLive;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		DD5A1E00000000000000002B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = XU575CJ7S2;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = DuckyLive/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = DuckyLive;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.2;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.duckydive.app.DuckyLive;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -349,6 +510,15 @@
 			buildConfigurations = (
 				504EC3171FED79650016851F /* Debug */,
 				504EC3181FED79650016851F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		DD5A1E000000000000000029 /* Build configuration list for PBXNativeTarget "DuckyLive" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DD5A1E00000000000000002A /* Debug */,
+				DD5A1E00000000000000002B /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
