@@ -8,7 +8,7 @@ A fun, mobile-friendly trainer for the AIDA2 Freediver and AIDA3 Advanced Freedi
 
 ## What's inside
 
-- **3 levels, switchable any time**: ⚡ Speedrun (essentials), 📘 Standard (each chapter explained topic by topic), 🎓 Full course (42 parts: read, mini-quiz, next part, then the chapter test)
+- **3 levels, switchable any time**: 🎓 Full course by default (42 parts: read, mini-quiz, next part, then the chapter test), 📘 Standard (each chapter explained topic by topic), ⚡ Speedrun (essentials only)
 - **8 interactive labs**: depth & pressure, inside a breath hold (normal vs hyperventilated), table lab, buoyancy lab, dive response, recovery breathing pacer, static safety checks, reverse block / vertigo scenarios
 - **39 study diagrams**: lung volumes, Boyle's law, ear and sinuses, Valsalva vs Frenzel, shallow water blackout, training tables and more, redrawn for mobile and tappable to enlarge
 - **Two courses**: pick AIDA2 or AIDA3 at the start, switch any time; each keeps its own progress, XP, badges and exam history
