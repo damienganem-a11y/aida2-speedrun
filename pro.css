@@ -1,0 +1,52 @@
+/* AIDA-style "pro" theme: sober, institutional. Active when <html class="pro"> (Me tab › Look, or ?theme=pro).
+   Palette from AIDA's public brand: navy #0A1628, blue #0077CC, pale #E0F0FF. Type: Oswald (headings, caps) + Public Sans.
+   No AIDA logo anywhere; the app stays "not affiliated". The duck version is untouched. */
+html.pro{--ink:#0A1628;--mute:rgba(10,22,40,.68);--dim:rgba(10,22,40,.48);--cyan:#0077CC;--ice:#005EA6;--green:#1E8E5A;--coral:#C8102E;--gold:#0077CC;--goldt:#005EA6;--line:#D6E2EE;--card:#fff;--navy:#0A1628;background:#F3F7FB}
+html.pro body{font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+html.pro .h1,html.pro .sec,html.pro .verdict,html.pro .big,html.pro .gauge .gc b,html.pro .brand .wm,html.pro .prof h2{font-family:Oswald,"Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:.2px;font-weight:600}
+html.pro .h1{font-size:30px;line-height:1.1}
+html.pro .sec{font-size:17px;letter-spacing:1px;color:var(--navy);border-bottom:2px solid var(--cyan);padding-bottom:6px;display:inline-block}
+html.pro .big,html.pro .gauge .gc b{letter-spacing:0}
+/* background: flat, no rays or bubbles */
+html.pro .sea{background:#F3F7FB}
+html.pro .sea::after,html.pro .rays,html.pro .bubbles{display:none}
+/* cards: white, thin border, small radius */
+html.pro .g{background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none;border:1px solid var(--line);border-radius:12px;box-shadow:0 1px 2px rgba(10,22,40,.05),0 10px 24px -18px rgba(10,22,40,.35)}
+html.pro .g .g{box-shadow:none;background:#F7FAFD}
+html.pro .dr{background:#fff;border:1px solid var(--line)}
+html.pro .dr.cur{background:#E0F0FF;border-color:#9CC8EC}
+/* buttons: blue primary, outlined secondary */
+html.pro .btn{border-radius:8px;min-height:52px;background:var(--cyan);color:#fff;box-shadow:none;text-transform:uppercase;letter-spacing:.6px;font-size:15px}
+html.pro .btn.y{background:#0077CC;color:#fff;box-shadow:none}
+html.pro .btn.gl{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
+html.pro .endcta .btn{box-shadow:0 10px 22px -12px rgba(0,60,120,.55)}
+html.pro .go,html.pro .xpb,html.pro .tsug .go2,html.pro .mcard.on .tag,html.pro .step.next .n{background:var(--cyan);color:#fff;box-shadow:none}
+html.pro .go::after{border-top-color:var(--cyan)}
+html.pro .mcard.on{border-color:var(--cyan);box-shadow:0 0 0 2px rgba(0,119,204,.35)}
+html.pro .gpills span{background:#E0F0FF;color:var(--navy)}
+html.pro .xpbar i,html.pro .prog i,html.pro .lvl .bar i{background:var(--cyan)}
+html.pro .crs{background:#E7EEF5!important;border-radius:10px}
+html.pro .crs button{border-radius:8px}
+html.pro .crs button.on{background:#fff;box-shadow:0 1px 3px rgba(10,22,40,.15)}
+/* header on the navy band */
+html.pro .brand .wm{color:#fff;font-size:0}
+html.pro .brand .wm::before{content:"Freedive Theory";font-size:24px}
+html.pro .brand .wm::after{content:"AIDA 2 · AIDA 3 companion";display:block;font-family:"Public Sans",sans-serif;text-transform:none;font-size:11px;font-weight:600;letter-spacing:.3px;color:rgba(224,240,255,.75);margin-top:-2px}
+html.pro .brand img{display:none}
+html.pro .brand .hi b{color:#fff}
+html.pro .brand .hi small{color:#9CC8EC}
+html.pro .brand{background:#0A1628;margin:calc(-14px - env(safe-area-inset-top)) calc(-1 * max(18px,env(safe-area-inset-right))) 14px;padding:calc(16px + env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) 16px}
+html.pro .tsug{background:#E0F0FF!important;border-color:#9CC8EC;border-radius:12px}
+/* mascot images become neutral marks */
+html.pro .gauge .duck{content:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2044%2044%27%3E%3Ccircle%20cx%3D%2722%27%20cy%3D%2722%27%20r%3D%2712%27%20fill%3D%27%230077CC%27%20stroke%3D%27%23fff%27%20stroke-width%3D%274%27/%3E%3Ccircle%20cx%3D%2722%27%20cy%3D%2722%27%20r%3D%274%27%20fill%3D%27%23fff%27/%3E%3C/svg%3E");filter:none}
+html.pro .ti{content:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%234A5A6E%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M12%203v14%27/%3E%3Cpath%20d%3D%27M7%2013l5%205%205-5%27/%3E%3Cpath%20d%3D%27M4%2021h16%27/%3E%3C/svg%3E")}
+html.pro .tab.on .ti{filter:brightness(0) saturate(100%) invert(26%) sepia(96%) saturate(2400%) hue-rotate(195deg)}
+html.pro .bimg{content:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2732%27%20r%3D%2728%27%20fill%3D%27%23E0F0FF%27%20stroke%3D%27%230077CC%27%20stroke-width%3D%273%27/%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2732%27%20r%3D%2721%27%20fill%3D%27none%27%20stroke%3D%27%230077CC%27%20stroke-width%3D%271.2%27%20stroke-dasharray%3D%272%203%27/%3E%3Cpath%20d%3D%27M32%2019l3.9%208.3%209.1%201.1-6.7%206.2%201.8%209-8.1-4.6-8.1%204.6%201.8-9-6.7-6.2%209.1-1.1z%27%20fill%3D%27%230A1628%27/%3E%3C/svg%3E")}
+html.pro .rkimg,html.pro .rkc img,html.pro .rke{content:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2732%27%20r%3D%2728%27%20fill%3D%27%230A1628%27/%3E%3Cpath%20d%3D%27M32%2014v30%27%20stroke%3D%27%23E0F0FF%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27/%3E%3Cpath%20d%3D%27M22%2036l10%2010%2010-10%27%20fill%3D%27none%27%20stroke%3D%27%232E9BF0%27%20stroke-width%3D%274%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27/%3E%3Cpath%20d%3D%27M14%2022c4-3%208-3%2012%200s8%203%2012%200%208-3%2012%200%27%20fill%3D%27none%27%20stroke%3D%27%232E9BF0%27%20stroke-width%3D%272.5%27%20stroke-linecap%3D%27round%27/%3E%3C/svg%3E")}
+html.pro .bd.lock .bimg,html.pro .rkc.lock img{filter:grayscale(1);opacity:.35}
+/* tab bar */
+html.pro .tabs{background:#fff!important;border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px -14px rgba(10,22,40,.35)}
+html.pro .tab{border-radius:10px}
+html.pro .tab.on{background:#E0F0FF;color:var(--cyan)}
+html.pro .av{border-radius:8px}
+html.pro .trap{border-left:4px solid var(--coral)}
