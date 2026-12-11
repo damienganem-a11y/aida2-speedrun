@@ -361,6 +361,11 @@ body.haspod #app{padding-bottom:calc(env(safe-area-inset-bottom) + 220px)}
 .podbar button{flex:none;border:0;background:rgba(255,255,255,.12);color:#fff;border-radius:50%;width:40px;height:40px;font:700 13px Inter,sans-serif;display:grid;place-items:center;cursor:pointer}
 .podbar .pp{width:48px;height:48px;background:#FFD23F;color:#04172c;font-size:18px}
 .podbar .sp{border-radius:12px;width:auto;padding:0 9px;height:32px;font-size:12px}
+.podbar .r3{display:flex;justify-content:center;gap:8px;margin-top:8px}.podbar .r3 .sp{min-width:58px;font-weight:800}.podbar .r3 .sp.on{background:#F5A623!important;color:#2b1a00!important}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.spill{flex:none;margin-left:auto;font-size:11px;font-weight:800;letter-spacing:.5px;padding:5px 9px;border-radius:999px;white-space:nowrap}
+.spill.go{background:#F5A623;color:#2b1a00}.spill.nx{border:1.5px solid #1fb0cf;color:#0b7f9c}.spill.lt{background:rgba(74,103,133,.12);color:#4A6785}.spill.ok{background:rgba(30,158,99,.14);color:#1E9E63}
+.bgh{font-size:14px;font-weight:800;color:#4A6785;margin:14px 2px 8px;text-transform:uppercase;letter-spacing:.6px}
 .podbar .x{background:none;color:var(--mute);width:30px}
 .podbar .r2{display:flex;align-items:center;gap:8px;margin-top:8px}
 .podbar .tt>span{font-variant-numeric:tabular-nums}
@@ -771,6 +776,7 @@ const BADGES=[
  ["buddy","🤝","Challenger","Send a buddy challenge"],
  ["rank4","🐬","Blue Diver","Reach 800 XP"],
  ["book","📚","Bookworm","Finish every part of a chapter (Full course)"]];
+const BGROUPS=[["Getting started",["first","goal","streak3","streak7","comeback","buddy"]],["Chapter mastery",["perfect","pearl1","pearl5","pearl11","book","plate","rank4"]],["Speed & exams",["combo5","combo15","blitz10","blitz20","exam","exam90"]]];
 const MODES={full:["🎓","Full course","Every chapter split into parts: read a part, mini-quiz, next part… then the full chapter test. The complete course theory.","≈ 15 min / chapter",["Every detail of the manual, in plain words","Learn step by step, quiz as you go"]],
  standard:["📘","Standard","Each chapter explained topic by topic in short paragraphs, plus key numbers and traps, then the chapter quiz.","≈ 5 min / chapter",["Understand the why, not just the what","Good balance of depth and speed"]],
  speed:["⚡","Speedrun","The essentials only: TL;DR, key numbers, exam traps, then the chapter quiz.","≈ 2 min / chapter",["Fastest way to exam-ready","Best if you've done a course before"]]};
@@ -1017,8 +1023,8 @@ function lesson(id){
   if(p0.mode==="full"&&P.length){const nd=partsDone(p0,c), nx=P.findIndex((x,k)=>!p0.parts[c.id+":"+k]);
     return head+`<div class="tldr g"><small>IN THIS CHAPTER</small>${esc(c.tldr)}</div>${lis}
     <h2 class="sec">Your path · ${nd}/${P.length} parts</h2>
-    <div class="steps">${P.map((x,k)=>{const d=p0.parts[c.id+":"+k], cls=d?"done":k===nx?"next":"";return `<button class="step g press ${cls}" data-go="part" data-arg="${c.id}:${k}"><span class="n">${d?"✓":k+1}</span><span class="tx"><b>${esc(x.t)}</b><span>${d?`Done · best ${d}%`:`Read + mini-quiz · ${x.q.length} q`}</span></span><span style="color:var(--mute);font-size:22px">›</span></button>`;}).join("")}
-    <button class="step g press final" data-go="quiz" data-arg="ch:${c.id}"><span class="n">🏁</span><span class="tx"><b>Chapter test</b><span>All ${c.qs.length} questions · ${v}% mastered</span></span><span style="color:var(--mute);font-size:22px">›</span></button></div>
+    <div class="steps">${P.map((x,k)=>{const d=p0.parts[c.id+":"+k], cls=d?"done":k===nx?"next":"";const nx2=P.findIndex((y,j)=>j>nx&&!p0.parts[c.id+":"+j]), pill=d?`<span class="spill ok">✓ ${d}%</span>`:k===nx?`<span class="spill go">${nd?"CONTINUE":"START"}</span>`:k===nx2?`<span class="spill nx">UP NEXT</span>`:`<span class="spill lt">LATER</span>`;return `<button class="step g press ${cls}" data-go="part" data-arg="${c.id}:${k}"><span class="n">${d?"✓":k+1}</span><span class="tx"><b>${esc(x.t)}</b><span>${d?`Done · best ${d}%`:`Read + mini-quiz · ${x.q.length} q.`}</span></span>${pill}</button>`;}).join("")}
+    <button class="step g press final" data-go="quiz" data-arg="ch:${c.id}"><span class="n">🏁</span><span class="tx"><b>Chapter test</b><span>All ${c.qs.length} questions · ${v}% mastered</span></span>${nx<0?`<span class="spill go">READY</span>`:`<span class="spill lt">AFTER PARTS</span>`}</button></div>
     ${nums}${traps}
     <div class="endcta"><div>${nx>=0?`<button class="btn y stack2" data-go="part" data-arg="${c.id}:${nx}"><span>${nd?"Continue":"Start"} · Part ${nx+1} of ${P.length}</span><small>${esc(P[nx].t)}</small></button>`:`<button class="btn y stack2" data-go="quiz" data-arg="ch:${c.id}"><span>Chapter test · ${c.qs.length} questions</span><small>all parts done 📚</small></button>`}</div></div>`;}
   return `<div class="ltop"><button class="x g" data-tab="dive" aria-label="Back">‹</button><span class="t">${MODES[p0.mode][0]} Stop ${i+1}/${CH.length}</span><span class="hr">${podHdr(c)}${AA}<span class="stars" style="font-size:16px">${[0,1,2].map(k=>`<span class="${k<s?"on":"off"}">★</span>`).join("")}</span></span></div>
@@ -1171,12 +1177,13 @@ function meView(){
   const p=me(), r=rankOf(p.xp), be=bestExam(p), nb=Object.keys(p.badges).length;
   const ps=Object.entries(mem.players).map(([id,x])=>({id,x})).sort((a,b)=>cOf(b.x).xp-cOf(a.x).xp);
   return `<div class="g prof">${av(p,76)}<h2>${esc(p.name)}</h2><div class="rk"><img class="rkimg" src="img/tro/r${r.i}.webp" alt="">${r.name}</div>${lvlBlock(p,`${CUR.icon} ${CUR.name} XP · next rank`)}<div class="rks">${RANKS.map((x,k)=>`<div class="rkc ${k<=r.i?"":"lock"}" title="${x[1]} · ${x[0]} XP"><img src="img/tro/r${k}.webp" alt=""><span>${x[1]}</span></div>`).join("")}</div>
+    <div class="grid3">${(()=>{const qv=Object.values(p.q||{}),n=qv.reduce((a,x)=>a+x.n,0),ok=qv.reduce((a,x)=>a+x.ok,0);return `<div class="st g"><small>Answered</small><b>${n}</b></div><div class="st g"><small>Accuracy</small><b>${n?Math.round(100*ok/n)+"%":"–"}</b></div><div class="st g"><small>Mastered</small><b>${totalM(p)}/${ALLQ.length}</b></div>`;})()}</div>
     <div class="grid4"><div class="st g"><small>Day streak</small><b>🔥 ${liveStreak(p)}</b></div><div class="st g"><small>Depth</small><b>${depthOf(p)} m</b></div><div class="st g"><small>Best exam</small><b>${be==null?"–":be+"%"}</b></div><div class="st g"><small>Blitz best</small><b>${p.blitz}</b></div></div></div>
   <div style="margin-top:12px">${courseBar(p)}${modeBar(p)}</div>
   <button class="g lbtn press" style="width:100%;margin-top:12px;flex-direction:row;align-items:center;gap:12px" data-go="pods"><span class="e">🎧</span><span style="flex:1"><b style="display:block;margin:0;color:var(--ink)">Podcast · ${CUR.name}</b><span>Every chapter as audio + oral quizzes</span></span><span style="color:var(--mute);font-size:22px">›</span></button>
   ${installCard()}${remCard()}
   <h2 class="sec">Badges · ${nb}/${BADGES.length}</h2>
-  <div class="badges">${BADGES.map(([id,e,n,d])=>`<div class="bd g ${p.badges[id]?"":"lock"}">${TIMG(id).replace('data-e=""',`data-e="${e}"`)}<b>${n}</b><span>${d}</span></div>`).join("")}</div>
+  ${BGROUPS.map(([gt,ids])=>`<h3 class="bgh">${gt} · ${ids.filter(id=>p.badges[id]).length}/${ids.length}</h3><div class="badges">${BADGES.filter(b=>ids.includes(b[0])).map(([id,e,n,d])=>`<div class="bd g ${p.badges[id]?"":"lock"}">${TIMG(id).replace('data-e=""',`data-e="${e}"`)}<b>${n}</b><span>${d}</span></div>`).join("")}</div>`).join("")}
   <h2 class="sec">Buddies · ${CUR.name}</h2>
   <div class="plist">${ps.map((o,i)=>`<button class="g pl press ${o.id===mem.cur?"me":""}" data-act="pick" data-arg="${o.id}"><span class="rkn">${["🥇","🥈","🥉"][i]||i+1}</span>${av(o.x)}<span class="tx"><b>${esc(o.x.name)}</b><span>${rankOf(cOf(o.x).xp).e} ${cOf(o.x).xp} XP · ${depthOf(o.x)} m · 🔥${liveStreak(o.x)}</span></span></button>`).join("")}</div>
   <div class="g" style="padding:18px;margin-top:12px"><b>Buddy on another phone?</b><p class="sub" style="font-size:14px;margin:4px 0 14px">Finish a mock exam and tap “Challenge a buddy”. They get the exact same 30 questions and see your score at the end.</p>
@@ -1227,12 +1234,12 @@ function podPlay(id){const a=AU(),inf=podInfo(id);if(!inf)return;
 function podBar(){const b=$("#podbar"),a=AU();if(!PO.id){b.hidden=true;document.body.classList.remove("haspod");return;}const inf=podInfo(PO.id);b.hidden=false;
   const d=a.duration||PD()[PO.id]||0;
   b.innerHTML=`<div class="r1"><div class="tt"><b>${esc(inf.title)}</b><span>${esc(inf.sub)} · <span id="pcur">${mmss(a.currentTime)}</span> / ${mmss(d)}</span></div><button class="x" data-p="close" aria-label="Close player">✕</button></div>
-  <div class="r2"><button data-p="back" aria-label="Back 15 seconds">−15</button><button class="pp" data-p="pp" aria-label="${a.paused?"Play":"Pause"}">${a.paused?"▶":"❚❚"}</button><button data-p="fwd" aria-label="Forward 15 seconds">+15</button><input type="range" id="pseek" min="0" max="${Math.max(1,Math.floor(d))}" value="${Math.floor(a.currentTime||0)}" aria-label="Seek"><button class="sp" data-p="rate">${PS.rate||1}×</button></div>`;
+  <div class="r2"><button data-p="back" aria-label="Back 15 seconds">−15</button><button class="pp" data-p="pp" aria-label="${a.paused?"Play":"Pause"}">${a.paused?"▶":"❚❚"}</button><button data-p="fwd" aria-label="Forward 15 seconds">+15</button><input type="range" id="pseek" min="0" max="${Math.max(1,Math.floor(d))}" value="${Math.floor(a.currentTime||0)}" aria-label="Seek"></div><div class="r3">${[1,1.2,1.5].map(v=>`<button class="sp ${(PS.rate||1)===v?"on":""}" data-p="rate" data-v="${v}">${v.toFixed(1)}×</button>`).join("")}</div>`;
   b.querySelectorAll("[data-p]").forEach(x=>x.onclick=()=>{const k=x.dataset.p;
     if(k==="pp")a.paused?a.play().catch(()=>{}):a.pause();
     if(k==="back")a.currentTime=Math.max(0,a.currentTime-15);
     if(k==="fwd")a.currentTime=Math.min((a.duration||1e9)-1,a.currentTime+15);
-    if(k==="rate"){const R=[1,1.25,1.5,.85];PS.rate=R[(R.indexOf(PS.rate||1)+1)%R.length];a.playbackRate=PS.rate;podSave();podBar();}
+    if(k==="rate"){PS.rate=+x.dataset.v||1;a.playbackRate=PS.rate;podSave();podBar();}
     if(k==="close"){a.pause();podPos();PO.id=null;podBar();if(["lesson","pods"].includes(view.name))render();}});
   const sk=$("#pseek");sk.oninput=()=>{a.currentTime=+sk.value;$("#pcur").textContent=mmss(+sk.value);};}
 function podPos(){if(!PO.id)return;const a=AU();PS[PO.id]=Object.assign(PS[PO.id]||{},{t:Math.floor(a.currentTime||0)});podSave();}
