@@ -95,7 +95,7 @@ public class DuckyNativePlugin: CAPPlugin, CAPBridgedPlugin {
             center.removePendingNotificationRequests(withIdentifiers: old)
             let now = Date()
             for item in items.prefix(60) {
-                guard let id = item["id"] as? String, let at = num(item["at"]) else { continue }
+                guard let id = item["id"] as? String, let at = self.num(item["at"]) else { continue }
                 let wait = Date(timeIntervalSince1970: at / 1000).timeIntervalSince(now)
                 if wait < 1 { continue }
                 let content = UNMutableNotificationContent()
