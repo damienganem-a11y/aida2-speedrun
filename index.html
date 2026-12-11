@@ -1408,7 +1408,7 @@ function examResults(){
 let B=null;
 function blitz(){const p=me();
   if(!B||(B.done&&B.shown)) return `<div class="meh"><span></span><b>Blitz</b><span></span></div><h2 class="sec" style="margin-top:4px">60-Second Numbers Blitz</h2>
-    <div class="g blz"><div class="bt"><span><small>60-second blitz</small><b>Rapid-Fire Numbers<br>&amp; Rules Game</b></span><img src="img/tro/blitz10.webp" alt=""></div>
+    <div class="g blz"><div class="bt"><span><small>60-second blitz</small><b>Rapid-Fire Numbers<br>&amp; Rules Game</b></span><img src="img/hd/blitz-duck.webp" alt=""></div>
     <div class="bb"><span><small>Personal best:</small><b>${p.blitz} answer${p.blitz===1?"":"s"}</b></span><button class="btn gl" data-act="startblitz">Play Blitz (${BLITZ_S}s) ⚡</button></div>
     <div class="bch"><span>Depths</span><span>Times</span><span>Pressures</span><span>Safety rules</span></div><p class="sub" style="font-size:13px;margin-top:10px">+3 XP per correct answer · badges at 10 and 20</p></div>`;
   if(B.done){B.shown=true;const nb=B.score>B.prev;if(nb&&B.score)setTimeout(confetti,150);
@@ -1480,7 +1480,7 @@ function podMenu(cid){const c=CH.find(x=>x.id===cid);if(!c)return;const L=podId(
   document.body.appendChild(d);haptic(8);}
 function pods(){const n=podList(CUR.k).length;
   return `<div class="ltop"><button class="x g" data-tab="dive" aria-label="Back">‹</button><span class="t">Podcast · ${CUR.name}</span><span></span></div>
-  <div class="lhd"><span class="lic">🎧</span><h1 class="h1">Listen & learn</h1></div>
+  <div class="lhd2"><div class="lt"><span class="spill">🎧 Podcast</span><h1 class="h1">Listen &amp; learn</h1></div><span class="la"><img src="img/hd/podcast-duck.webp" alt=""></span></div>
   <p class="sub" style="margin:0 2px 14px">Each chapter has an audio lesson and an oral quiz: you hear the question and 4 answers, get 5 seconds to answer out loud, then the correct answer. Keeps playing with the screen locked, and goes on to the next episode by itself.</p>
   ${n?"":`<p class="note">Audio for ${CUR.name} is coming soon.</p>`}
   <div class="pods">${CH.map((c,i)=>{const L=podId(CUR.k,c.id,"lesson"),Qz=podId(CUR.k,c.id,"quiz");if(!PD()[L]&&!PD()[Qz])return "";
