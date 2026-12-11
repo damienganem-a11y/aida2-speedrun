@@ -129,13 +129,13 @@ function setup(id){const t=S(),x=EX[id];
   const ph=phasesOf(id),tot=totalOf(ph);
   const rows=x.table?ph.filter(p=>p.k==="hold").map((p,i)=>{const r=ph[ph.indexOf(p)+1];return `<div class="tr"><span class="tn">${i+1}</span><span class="tb"><i class="hd" style="flex:${p.d}"><em>${fmt(p.d)}</em></i>${r&&r.k==="breathe"?`<i class="rs" style="flex:${r.d}"><em>${fmt(r.d)}</em></i>`:""}</span></div>`;}).join(""):"";
   const lvl=x.table?`<div class="g tlv"><button class="ibtn gl" data-tact="lvl" data-arg="${id}:-1" ${t.lvl[id]<=1?"disabled":""}>−</button><div><small>Level</small><b>${t.lvl[id]} / ${LV}</b><span>${id==="co2"?"hold "+fmt(ph[1].d)+" · rests 2:00 → 0:15":"holds "+fmt(ph[1].d)+" → "+fmt(ph[ph.length-2].d)+" · rest 2:00"}</span></div><button class="ibtn gl" data-tact="lvl" data-arg="${id}:1" ${t.lvl[id]>=LV?"disabled":""}>+</button></div><p class="tgd">Finish a table without stopping early and it levels up next time. PB ${fmt(t.pb)}.</p>`:"";
-  return `${back()}<div class="lic">${x.e}</div><h1 class="h1">${x.n}</h1><p class="sub" style="margin:6px 0 14px">${x.d}</p>
+  return `${back()}<div class="lhd"><span class="lic">${x.e}</span><h1 class="h1">${x.n}</h1></div><p class="sub" style="margin:6px 0 14px">${x.d}</p>
   ${lvl}${x.table?`<div class="tlight"><div class="tlegend"><span><i style="background:#f6ad2b"></i>hold</span><span><i style="background:#4C9BFF"></i>breathe</span></div><div class="tbars ttab">${rows}</div></div>`:`<div class="g tcard"><b>${ph.length} steps · ${tot?fmt(tot):"open"}${ph.some(p=>!p.d)?" + your holds":""}</b><ol class="tsteps">${[...new Map(ph.map(p=>[p.t,p])).values()].slice(0,7).map(p=>`<li><b>${e(p.t)}</b>${p.d?` · ${p.d}s`:" · until you stop"}${p.s?`<span>${e(p.s)}</span>`:""}</li>`).join("")}</ol></div>`}
   ${x.buddy?`<div class="trap g"><small>⚠ BUDDY REQUIRED</small>Someone walks right beside you, ready to catch you. Soft ground only.</div>`:""}
   ${x.g==="hold"&&tableToday()&&!x.noApnea?`<div class="trap g"><small>⚠ ALREADY DONE TODAY</small>You already did a breath-hold session today. Never do a CO₂ and an O₂ table on the same day.</div>`:""}
   <div class="endcta"><div><button class="btn y" data-tact="start" data-arg="${id}">▶ Start · ${tot?"≈ "+Math.ceil(tot/60)+" min":"open"}</button></div></div>`;}
 const back=()=>`<div class="ltop"><button class="x g" data-tab="train" aria-label="Back">‹</button><span class="t">Breath training</span></div>`;
-function safety(id){return `${back()}<div class="lic">🛟</div><h1 class="h1">Before your first hold</h1><p class="sub" style="margin:6px 0 14px">Breath-hold training is safe when you respect a few rules. Read them once.</p>
+function safety(id){return `${back()}<div class="lhd"><span class="lic">🛟</span><h1 class="h1">Before your first hold</h1></div><p class="sub" style="margin:6px 0 14px">Breath-hold training is safe when you respect a few rules. Read them once.</p>
   <div class="g tcard"><ol class="tsafe">${SAFE.map(s=>`<li>${s}</li>`).join("")}</ol></div>
   <div class="endcta"><div><button class="btn y" data-tact="agree" data-arg="${id}">I understand · continue</button></div></div>`;}
 

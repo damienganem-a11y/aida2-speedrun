@@ -661,6 +661,7 @@ html .pts li{font-size:calc(16px*var(--rs,1))}
 .rkc.lock img{filter:grayscale(1) brightness(1.15);opacity:.45}
 .rkc.lock span{color:var(--dim)}
 .rke{width:16px;height:16px;vertical-align:-3px;margin-right:4px}
+.lhd{display:flex;align-items:center;gap:12px;margin-bottom:6px}.lhd .lic{flex:none;font-size:40px;line-height:1;margin:0}.lhd .h1{margin:0;min-width:0}
 </style>
 <canvas id="fx"></canvas>
 <div id="app"></div>
@@ -922,7 +923,7 @@ const AA=`<button class="aa g" data-act="fs" aria-label="Text size"><span>A</spa
 function lesson(id){
   const c=CH.find(x=>x.id===id)||CH[0], i=CH.indexOf(c), p0=me(), v=chPct(p0,c), s=stars(v), P=COURSE[c.id]||[];
   const head=`<div class="ltop"><button class="x g" data-tab="dive" aria-label="Back">‹</button><span class="t">${MODES[p0.mode][0]} Stop ${i+1}/${CH.length}</span><span class="hr">${podHdr(c)}${AA}<span class="stars" style="font-size:16px">${[0,1,2].map(k=>`<span class="${k<s?"on":"off"}">★</span>`).join("")}</span></span></div>
-  <div class="lic">${c.icon}</div><h1 class="h1">${esc(c.title)}</h1>`;
+  <div class="lhd"><span class="lic">${c.icon}</span><h1 class="h1">${esc(c.title)}</h1></div>`;
   const nums=`<h2 class="sec">Numbers to know</h2><div class="nums">${c.numbers.map(n=>`<div class="num g"><b>${esc(n[0])}</b><span>${esc(n[1])}</span></div>`).join("")}</div>`;
   const traps=`<h2 class="sec">Exam traps</h2>${c.traps.map(t=>`<div class="trap g"><small>⚠ TRAP</small>${esc(t)}</div>`).join("")}`;
   const lis="";
@@ -937,7 +938,7 @@ function lesson(id){
     ${nums}${traps}
     <div class="endcta"><div>${nx>=0?`<button class="btn y stack2" data-go="part" data-arg="${c.id}:${nx}"><span>${nd?"Continue":"Start"} · Part ${nx+1} of ${P.length}</span><small>${esc(P[nx].t)}</small></button>`:`<button class="btn y stack2" data-go="quiz" data-arg="ch:${c.id}"><span>Chapter test · ${c.qs.length} questions</span><small>all parts done 📚</small></button>`}</div></div>`;}
   return `<div class="ltop"><button class="x g" data-tab="dive" aria-label="Back">‹</button><span class="t">${MODES[p0.mode][0]} Stop ${i+1}/${CH.length}</span><span class="hr">${podHdr(c)}${AA}<span class="stars" style="font-size:16px">${[0,1,2].map(k=>`<span class="${k<s?"on":"off"}">★</span>`).join("")}</span></span></div>
-  <div class="lic">${c.icon}</div><h1 class="h1">${esc(c.title)}</h1>
+  <div class="lhd"><span class="lic">${c.icon}</span><h1 class="h1">${esc(c.title)}</h1></div>
   <div class="tldr g"><small>TL;DR</small>${esc(c.tldr)}</div>${lis}
   <h2 class="sec">Numbers to know</h2>
   <div class="nums">${c.numbers.map(n=>`<div class="num g"><b>${esc(n[0])}</b><span>${esc(n[1])}</span></div>`).join("")}</div>
@@ -1124,7 +1125,7 @@ function podMenu(cid){const c=CH.find(x=>x.id===cid);if(!c)return;const L=podId(
   document.body.appendChild(d);haptic(8);}
 function pods(){const n=podList(CUR.k).length;
   return `<div class="ltop"><button class="x g" data-tab="dive" aria-label="Back">‹</button><span class="t">Podcast · ${CUR.name}</span><span></span></div>
-  <div class="lic">🎧</div><h1 class="h1">Listen & learn</h1>
+  <div class="lhd"><span class="lic">🎧</span><h1 class="h1">Listen & learn</h1></div>
   <p class="sub" style="margin:0 2px 14px">Each chapter has an audio lesson and an oral quiz: you hear the question and 4 answers, get 5 seconds to answer out loud, then the correct answer. Keeps playing with the screen locked, and goes on to the next episode by itself.</p>
   ${n?"":`<p class="note">Audio for ${CUR.name} is coming soon.</p>`}
   <div class="pods">${CH.map((c,i)=>{const L=podId(CUR.k,c.id,"lesson"),Qz=podId(CUR.k,c.id,"quiz");if(!PD()[L]&&!PD()[Qz])return "";
