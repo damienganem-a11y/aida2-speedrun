@@ -39,7 +39,7 @@ That is the only manual step until step 3 is on.
 
 After you join the Apple Developer Program:
 
-1. **App Store Connect › Apps › +** › New app, bundle id `com.damienganem.duckydive` (or yours), name Ducky Dive.
+1. **App Store Connect › Apps › +** › New app, bundle id `com.duckydive.app` (or yours), name Ducky Dive.
 2. **App Store Connect › Users and Access › Integrations › App Store Connect API** › Generate a key with the **App Manager** role. Download the `.p8` file (only once!) and note the **Key ID** and **Issuer ID**.
 3. Your **Team ID**: developer.apple.com › Account › Membership details.
 4. GitHub › ducky-dive › Settings › Secrets and variables › Actions:
