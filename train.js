@@ -165,12 +165,44 @@ let AC=null;const beep=(f,ms)=>{try{AC=AC||new (window.AudioContext||window.webk
 const COL={breathe:"#14a9c9",in:"#14a9c9",out:"#3cc9e0",hold:"#f6ad2b",empty:"#a98bff",rest:"#1aa86b",move:"#f6ad2b",stretch:"#1aa86b"};
 const isHold=p=>p.k==="hold"||p.k==="move";
 const hUI=p=>R&&isHold(p)&&!EX[R.id].noApnea;
-function start(id){const ph=phasesOf(id);R={id,ph,i:0,t0:performance.now(),off:0,paused:false,holds:[],contr:[],start:Date.now(),early:false,surf:false,lv:.25,lv0:.25};
-  try{navigator.wakeLock&&navigator.wakeLock.request("screen").then(w=>wl=w).catch(()=>{});}catch(err){}
+function start(id){const ph=phasesOf(id);R={id,ph,i:0,t0:Date.now(),off:0,paused:false,holds:[],contr:[],start:Date.now(),early:false,surf:false,lv:.25,lv0:.25};
+  awake(true);
+  if(NA()){Native.notifState(true);Native.live.start(Object.assign({exercise:EX[id].n,emoji:EX[id].e},natState()));}
   H.go("trun");enter();}
-function enter(){const p=R.ph[R.i];R.t0=performance.now();R.off=0;R.c1=null;R.cue={};R.lv0=R.lv;H.haptic(isHold(p)?[60,40,60]:40);if(!S().voice)beep(isHold(p)?660:440,160);
-  const pv=R.ph[R.i-1];if(!(pv&&pv.t===p.t&&p.d&&p.d<=4&&p.k==="stretch"))say(phrase(p));patch();}
-const el=()=>(performance.now()-R.t0)/1000+R.off;
+/* at = exact time the step started (carried over from the previous step's end), quiet = silent catch-up */
+function enter(at,quiet){const p=R.ph[R.i];R.t0=at||Date.now();R.off=0;R.c1=null;R.cue={};R.lv0=R.lv;
+  if(!quiet){H.haptic(isHold(p)?[60,40,60]:40);if(!S().voice)beep(isHold(p)?660:440,160);
+    const pv=R.ph[R.i-1];if(!(pv&&pv.t===p.t&&p.d&&p.d<=4&&p.k==="stretch"))say(phrase(p));}
+  patch();if(!quiet)nat();}
+const el=()=>(Date.now()-R.t0)/1000+R.off;
+/* ---------- native iOS: screen on, Live Activity, step notifications (native.js) ---------- */
+const NA=()=>!!(window.Native&&Native.ok);
+function awake(on){if(NA()){Native.keepAwake(on);return;}
+  try{if(on){if(!wl&&navigator.wakeLock)navigator.wakeLock.request("screen").then(w=>{wl=w;w.addEventListener&&w.addEventListener("release",()=>{if(wl===w)wl=null;});}).catch(()=>{});}else{wl&&wl.release();wl=null;}}catch(err){}}
+const plain=x=>String(x).replace(/<[^>]*>/g,"").trim();
+function natState(){const p=R.ph[R.i],x=EX[R.id],t=R.paused?R.off:el(),nx=R.ph[R.i+1],st=Date.now()-t*1000;
+  return {title:p.t,subtitle:p.s||"",kind:p.k,start:Math.round(st),end:p.d?Math.round(st+p.d*1000):null,step:plain(meta()).replace(x.e,"").trim(),
+    next:nx?nx.t+(nx.d?" · "+fmt(nx.d):""):"Done",paused:!!R.paused,shown:p.d?Math.max(0,p.d-t):t};}
+/* every step still to come, as notifications: they ring even if the phone is locked and the app asleep */
+function natNotifs(){if(!R||R.done||R.paused){Native.cancel("sess");return;}
+  const p=R.ph[R.i],x=EX[R.id];if(!p.d){Native.cancel("sess");return;}
+  let at=Math.round(R.t0+(p.d-R.off)*1000);const items=[];
+  for(let k=R.i+1;k<R.ph.length&&items.length<58;k++){const q=R.ph[k];
+    items.push({id:"s"+k,title:`${x.e} ${q.t}${q.d?" · "+fmt(q.d):""}`,body:q.d?(q.s||x.n):`${q.s?q.s+". ":""}Open the app and tap Breathe when you stop.`,at});
+    if(!q.d)return Native.schedule("sess",items);
+    at+=q.d*1000;}
+  items.push({id:"end",title:`${x.e} Session complete`,body:"Well done! Open Ducky Dive to save it.",at});
+  Native.schedule("sess",items);}
+function nat(){if(!NA()||!R||R.done)return;Native.live.update(natState());natNotifs();}
+function natEnd(){if(!NA())return;Native.live.end();Native.cancel("sess");}
+/* back from the Lock Screen: replay the steps that ended while the app was asleep */
+function catchUp(){if(!R||R.done||R.paused)return;let n=0;
+  while(R&&!R.done){const p=R.ph[R.i];if(!p.d)break;const end=R.t0+(p.d-R.off)*1000;if(Date.now()<end)break;
+    if(isHold(p)&&!EX[R.id].noApnea)R.holds.push(p.d);if(isHold(p)&&R.c1!=null&&p.d-R.c1>=30)R.surf=true;
+    if(R.i+1>=R.ph.length){finish(!R.early);return;}
+    R.i++;enter(end,true);n++;}
+  if(n){say(phrase(R.ph[R.i]));nat();}}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&R&&!R.done){catchUp();if(R&&!R.done)awake(true);}});
 /* lung level 0..1 for the gauge */
 function level(p,t){const f=p.d?Math.min(1,t/p.d):0,a=R.lv0;
   switch(p.k){case "in":return a+(.92-a)*ease(f);case "out":return a+(.18-a)*ease(f);case "hold":case "move":return p.d||R.ph[R.i-1]?Math.max(a,.82):.82;case "empty":return Math.min(a,.22);
@@ -198,7 +230,8 @@ function tick(){if(!R||R.done||R.paused)return;const p=R.ph[R.i],t=el();
   if(p.d){const left=p.d-t,L=Math.ceil(left),nx=R.ph[R.i+1];
     if(p.d>=20&&L===10&&!R.cue[10]){R.cue[10]=1;say(nx&&isHold(nx)&&!EX[R.id].noApnea?"Ten seconds. Get ready to hold":"Ten seconds");}
     if(L<=3&&L>=1&&!R.cue[L]&&p.d>=6){R.cue[L]=1;beep(880,70);}
-    if(left<=0){if(isHold(p)&&!EX[R.id].noApnea)R.holds.push(p.d);if(isHold(p)&&R.c1!=null&&p.d-R.c1>=30)R.surf=true;next();return;}}
+    if(left<-1.5){catchUp();return;}
+    if(left<=0){if(isHold(p)&&!EX[R.id].noApnea)R.holds.push(p.d);if(isHold(p)&&R.c1!=null&&p.d-R.c1>=30)R.surf=true;next(R.t0+(p.d-R.off)*1000);return;}}
   else if(isHold(p)){const m=Math.floor(t/30);if(m>0&&!R.cue["m"+m]){R.cue["m"+m]=1;beep(520,70);}}}
 function frame(){requestAnimationFrame(frame);if(!R||R.done)return;const liq=document.getElementById("tliq");if(!liq)return;const p=R.ph[R.i],t=R.paused?R.off:el();
   const lv=level(p,t);if(!R.paused)R.lv=lv;liq.style.transform=`translateY(${(1-lv)*100}%)`;
@@ -206,9 +239,9 @@ function frame(){requestAnimationFrame(frame);if(!R||R.done)return;const liq=doc
   if(p.d){tm.textContent=fmt(Math.ceil(p.d-t));bar.style.transform=`scaleX(${Math.min(1,t/p.d)})`;}else{tm.textContent=fmt(t);bar.style.transform=`scaleX(${(t%60)/60})`;}
   const cur=document.querySelector("#ttrack .seg.on .sf");if(cur)cur.style.transform=`scaleX(${p.d?Math.min(1,t/p.d):Math.min(1,t/120)})`;}
 requestAnimationFrame(frame);
-function next(){if(R.i+1>=R.ph.length)return finish(!R.early);R.i++;enter();}
+function next(at){if(R.i+1>=R.ph.length)return finish(!R.early);R.i++;enter(at);}
 function finish(full){const t=S(),x=EX[R.id],dur=Math.round((Date.now()-R.start)/1000),hold=x.noApnea?0:Math.round(R.holds.reduce((a,b)=>a+b,0)),mx=R.holds.length?Math.round(Math.max(...R.holds)):0;
-  try{wl&&wl.release();}catch(err){}wl=null;
+  awake(false);natEnd();
   if(!full&&dur<20){R=null;H.go("train");return;}
   const rec={t:Date.now(),k:R.id,dur,hold,max:x.noApnea?0:mx,full,contr:R.contr.length?Math.round(R.contr[0]):null};t.log.push(rec);if(t.log.length>800)t.log.splice(0,t.log.length-800);
   const extra=[];let newPB=false;const cand=R.id==="max"?(R.holds[R.holds.length-1]||0):0;
@@ -234,9 +267,9 @@ function act(a,arg){const t=S();switch(a){
   case "contr":if(R&&R.c1==null){R.c1=el();R.contr.push(R.c1);H.haptic(30);const b=document.getElementById("tcb");if(b)b.textContent="Contraction ✓ "+fmt(R.c1);}break;
   case "breath":{const p=R.ph[R.i],tt=el();R.holds.push(tt);if(R.c1!=null&&tt-R.c1>=30)R.surf=true;if(p.d&&tt<p.d-1)R.early=true;
     next();break;}
-  case "pause":if(R.paused){R.t0=performance.now();R.paused=false;}else{R.off=el();R.paused=true;}{const c=document.getElementById("tctl");if(c)c.innerHTML=ctl();}break;
+  case "pause":if(R.paused){R.t0=Date.now();R.paused=false;}else{R.off=el();R.paused=true;}{const c=document.getElementById("tctl");if(c)c.innerHTML=ctl();}nat();break;
   case "skip":next();break;
   case "quit":if(R&&!R.done){const p=R.ph[R.i];if(isHold(p))R.holds.push(el());finish(false);}else H.go("train");break;}}
 setInterval(()=>{if(R&&!R.done)tick();},100);
-window.Train={voiceList,init(h){H=h;},home,setup,runView,doneView,act,trophies:TRO,running:()=>!!(R&&!R.done),stats:()=>({pb:S().pb,streak:streak(),week:holdSum(weekStart())})};
+window.Train={voiceList,init(h){H=h;},home,setup,runView,doneView,act,trophies:TRO,running:()=>!!(R&&!R.done),stats:()=>({pb:S().pb,streak:streak(),week:holdSum(weekStart()),trainedToday:S().log.some(x=>day(x.t)===today())})};
 })();

@@ -49,3 +49,19 @@ After you join the Apple Developer Program:
 From then on, every push to `main` builds the app on GitHub's Mac servers and sends it to TestFlight (about 15–20 min). You install it from the TestFlight app on your iPhone; publishing to the App Store stays a manual click in App Store Connect.
 
 Note: if the repo is private, GitHub's Mac minutes use the free quota much faster than Linux minutes.
+
+## 4. Native features (notifications, screen on, Live Activity)
+
+The app has its own small native plugin, `ios/App/App/DuckyNativePlugin.swift`, which the web code reaches through `native.js` (on the website every call does nothing).
+
+| Feature | Where | Notes |
+|---|---|---|
+| Screen stays on during a training session | `keepAwake` | `isIdleTimerDisabled` while a session runs |
+| Notification at every step (hold, breathe, done) | `schedule("sess", …)` | Rescheduled at each step, so they ring on time even when the phone is locked. Not shown while the app is open. |
+| Daily study reminder | `schedule("rem", …)` | Me tab › Daily reminder. The next 7 days are planned ahead and rebuilt after every save; today is skipped once you've practised; "your streak ends tonight" when you have a streak of 2+ days. |
+| Lock Screen + Dynamic Island timer | `liveStart/liveUpdate/liveEnd` | Live Activity drawn by the **DuckyLive** widget extension (`ios/App/DuckyLive/`). The countdown runs natively, so it stays exact while the app sleeps. |
+| Haptics | `haptic` | Replaces `navigator.vibrate`, which iOS ignores |
+
+When you come back to the app after the phone was locked, the session catches up with the steps that ended in the meantime.
+
+**First run after pulling this:** `git pull && npm run sync`, open Xcode, select the **DuckyLive** target › Signing & Capabilities › make sure your Team is selected (same as App), then Run the **App** scheme. iOS asks for notification permission the first time you start a session or turn on the reminder. Live Activities need iOS 16.2+; on an iPhone without a Dynamic Island the timer shows on the Lock Screen only.
