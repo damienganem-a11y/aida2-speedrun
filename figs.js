@@ -290,7 +290,7 @@ def("wetsuit","Wetsuit thickness changes the whole dive","Same neutral depth, bu
   s+=R(30,136,8,3,{f:C.cy,r:1})+T(42,140,"thin suit: smaller swing",{s:10.5,f:C.cy,w:700})+R(30,156,8,3,{f:C.or,r:1})+TL(42,160,["thick suit: harder start,","faster freefall"],{s:10.5,f:C.or,w:700});
   return s;});
 
-def("steer","Steering your freefall","Forward or back drift comes from weight placement or leg tension: small head moves, eyes on the rope. Side drift comes from uneven weight or tension: fix the cause early, and in FIM or CNF use a foot as a rudder.",214,()=>{
+def("steer","Steering your freefall","You always keep your eyes on the rope. Tipping forward or back comes from weight placement or leg tension: correct it with small head moves. Drifting to one side comes from uneven weight or tension: fix the cause early, and in FIM or CNF turn a foot out like a rudder.",214,()=>{
   let s=T(84,14,"FORWARD / BACK",{a:"middle",s:11,w:800,f:C.cy})+T(256,14,"SIDE TO SIDE",{a:"middle",s:11,w:800,f:C.or});
   s+=L(84,24,84,150,{st:C.ye,sw:1.5})+P("M70,40 L56,120",{st:C.tx,sw:2.4})+Ci(55,126,5,{st:C.tx,sw:2})+P("M98,40 L112,120",{st:C.tx,sw:2.4,da:"3 3"})+Ci(113,126,5,{st:C.tx,sw:2,da:"2 2"});
   s+=TL(8,170,["Weight front/back or leg tension.","Fix: small head moves,","eyes on the rope, neck weight."],{s:10.5,f:C.mu});
