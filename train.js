@@ -232,9 +232,9 @@ function boxView(p){const lab=(k,c)=>`<span class="sql ${c}" data-k="${k}">${SQL
   return `<div class="bxh"><button class="x g" data-tact="quit" aria-label="Stop">‹</button><b>Breath Training • Box 4:4:4:4</b><span class="meta" id="tmeta">${meta()}</span></div>
   <div class="trun2 bx" id="trun" style="--c:${COL[p.k]}">
    <span id="tph" hidden></span><span id="ths" hidden></span><i id="tpg" hidden></i>
-   <div class="tsq"><svg viewBox="0 0 300 300" aria-hidden="true"><rect class="sqt" x="34" y="34" width="232" height="232" rx="50"/><rect class="sqt2" x="34" y="34" width="232" height="232" rx="50"/><path id="sqp" class="sqa" d="M84 34 H216 A50 50 0 0 1 266 84 V216 A50 50 0 0 1 216 266 H84 A50 50 0 0 1 34 216 V84 A50 50 0 0 1 84 34 Z"/><circle id="sqo" class="sqo" r="15" cx="84" cy="34"/></svg>
+   <div class="tsq"><img class="sqimg" src="img/hd/square.webp" alt=""><svg viewBox="0 0 300 300" aria-hidden="true"><rect class="sqt" x="34" y="34" width="232" height="232" rx="50"/><rect class="sqt2" x="34" y="34" width="232" height="232" rx="50"/><path id="sqp" class="sqa" d="M84 34 H216 A50 50 0 0 1 266 84 V216 A50 50 0 0 1 216 266 H84 A50 50 0 0 1 34 216 V84 A50 50 0 0 1 84 34 Z"/><image id="sqo" class="sqoi" href="img/hd/orb-dot.webp" width="44" height="44" x="62" y="12"/></svg>
     ${lab("in","t")}${lab("hold","r")}${lab("out","b")}${lab("empty","l")}
-    <div class="sqc"><b id="ttm">04s</b><span class="of">of 4s</span><em id="tpill">${SQL[p.k][0]} ${e(SQL[p.k][1])} ${SQL[p.k][0]}</em><img src="img/duck.webp" alt=""></div></div>
+    <div class="sqc"><b id="ttm">04s</b><span class="of">of 4s</span><em id="tpill">${SQL[p.k][0]} ${e(SQL[p.k][1])} ${SQL[p.k][0]}</em><img src="img/hd/duck.webp" alt=""></div></div>
    <div class="ttl"><small>Upcoming timeline • What’s coming next</small><div class="ttrack" id="ttrack">${track()}</div></div>
    <div class="bxpace">Pacing: 4s Inhale → 4s Hold → 4s Exhale → 4s Hold</div>
    <div class="bxcy g"><div><b id="bxc">Cycle ${Math.floor(R.i/4)+1} of ${n}</b><span id="bxt">00:00 of ${mmss(totalOf(R.ph))}</span></div><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="14" class="r0"/><circle id="bxr" cx="18" cy="18" r="14" class="r1" stroke-dasharray="88" stroke-dashoffset="88" transform="rotate(-90 18 18)"/></svg></div>
@@ -255,7 +255,7 @@ function tick(){if(!R||R.done||R.paused)return;const p=R.ph[R.i],t=el();
   else if(isHold(p)){const m=Math.floor(t/30);if(m>0&&!R.cue["m"+m]){R.cue["m"+m]=1;beep(520,70);}}}
 function frame(){requestAnimationFrame(frame);if(!R||R.done)return;
   const sq=document.getElementById("sqp");if(sq){const p=R.ph[R.i],t=R.paused?R.off:el(),side=Math.max(0,SQ.indexOf(p.k)),f=p.d?Math.min(1,t/p.d):0,L=sq.getTotalLength(),pt=sq.getPointAtLength(L*((side+f)/4)),o=document.getElementById("sqo");
-    o.setAttribute("cx",pt.x);o.setAttribute("cy",pt.y);sq.style.strokeDashoffset=L*(1-(side+f)/4);sq.style.strokeDasharray=L;document.getElementById("ttm").textContent=String(Math.max(0,Math.ceil(p.d-t))).padStart(2,"0")+"s";
+    o.setAttribute("x",pt.x-22);o.setAttribute("y",pt.y-22);sq.style.strokeDashoffset=L*(1-(side+f)/4);sq.style.strokeDasharray=L;document.getElementById("ttm").textContent=String(Math.max(0,Math.ceil(p.d-t))).padStart(2,"0")+"s";
     const done=totalOf(R.ph.slice(0,R.i))+Math.min(t,p.d||0),tot=totalOf(R.ph),bt=document.getElementById("bxt"),br=document.getElementById("bxr");if(bt)bt.textContent=`${mmss(done)} of ${mmss(tot)}`;if(br)br.setAttribute("stroke-dashoffset",88*(1-done/tot));
     const segs=document.querySelectorAll("#ttrack .seg");const sp=(k,txt)=>{const c=segs[k]&&segs[k].querySelector("span");if(c)c.textContent=txt;};sp(R.i,`${Math.max(0,Math.ceil(p.d-t))}s remaining`);sp(R.i+1,`Starts in ${Math.max(0,Math.ceil(p.d-t))}s`);
     const cur=document.querySelector("#ttrack .seg.on .sf");if(cur)cur.style.transform=`scaleX(${f})`;return;}
