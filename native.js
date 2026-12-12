@@ -12,5 +12,7 @@ window.Native={ok,
   // replaces all pending notifications of this prefix: items [{id,title,body,at(ms),sound}]
   schedule:(prefix,items)=>call("schedule",{prefix,items}),
   cancel:prefix=>call("cancel",{prefix}),
-  live:{start:o=>call("liveStart",o),update:o=>call("liveUpdate",o),end:()=>call("liveEnd")}};
+  live:{start:o=>call("liveStart",o),update:o=>call("liveUpdate",o),end:()=>call("liveEnd")},
+  // cb({phase:"began"|"ended", resume:bool}) when iOS interrupts the voice lesson (call, Siri reading a notification…)
+  onAudio:cb=>{if(!ok||!C.registerPlugin)return;try{C.registerPlugin("DuckyNative").addListener("audioInterruption",cb);}catch(e){}}};
 })();

@@ -2,6 +2,7 @@ import Foundation
 import UIKit
 import Capacitor
 import UserNotifications
+import AVFoundation
 #if canImport(ActivityKit)
 import ActivityKit
 #endif
@@ -29,6 +30,33 @@ public class DuckyNativePlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "liveUpdate", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "liveEnd", returnType: CAPPluginReturnPromise)
     ]
+
+    // MARK: audio session (voice lessons)
+
+    /// Spoken-audio mode: when iOS reads a notification aloud or another app plays a short prompt,
+    /// the lesson is paused instead of ducked. When the interruption ends, JS is told to resume.
+    public override func load() {
+        let session = AVAudioSession.sharedInstance()
+        try? session.setCategory(.playback, mode: .spokenAudio, options: [])
+        NotificationCenter.default.addObserver(self, selector: #selector(audioInterrupted(_:)),
+                                               name: AVAudioSession.interruptionNotification, object: session)
+    }
+
+    @objc private func audioInterrupted(_ note: Notification) {
+        guard let info = note.userInfo,
+              let raw = info[AVAudioSessionInterruptionTypeKey] as? UInt,
+              let type = AVAudioSession.InterruptionType(rawValue: raw) else { return }
+        if type == .began {
+            notifyListeners("audioInterruption", data: ["phase": "began"])
+        } else {
+            var resume = true
+            if let o = info[AVAudioSessionInterruptionOptionKey] as? UInt {
+                resume = AVAudioSession.InterruptionOptions(rawValue: o).contains(.shouldResume)
+            }
+            try? AVAudioSession.sharedInstance().setActive(true)
+            notifyListeners("audioInterruption", data: ["phase": "ended", "resume": resume])
+        }
+    }
 
     /// JS numbers can arrive as Int, Double or NSNumber.
     private func num(_ value: Any?) -> Double? {

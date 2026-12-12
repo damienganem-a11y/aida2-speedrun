@@ -985,6 +985,21 @@ h3.bgh{font-size:17px!important;font-weight:600!important;text-transform:none!im
 .ifig figcaption b,.ifig .imsg,.ifig .imsg b,.ifig .ibox b{color:#fff!important}
 .ifig .inote{color:rgba(235,245,255,.78)!important}
 .fig:not(.figimg):not(.ifig)>svg,.zoom svg{background:linear-gradient(165deg,#1b5480,#0d2f4c);border-radius:14px}
+/* v41: path icons = the round bubble only, bigger */
+.dpl2 .dd.im{width:68px!important;height:68px!important;border-radius:50%!important;background:transparent!important;box-shadow:none!important}
+.dpl2 .dd.im .chi{border-radius:50%;object-fit:contain;box-shadow:0 6px 14px -8px rgba(20,70,110,.45)}
+.dpl2 .dr.cur .dd.im{box-shadow:0 0 0 3px var(--gold),0 0 14px 3px rgba(245,166,35,.45)!important}
+.dpl2::before{left:47px}
+/* v41: mini player = dark card above the nav bar; nav pinned (iOS fixed-position jitter fix) */
+.podbar.g{background:linear-gradient(165deg,rgba(27,84,128,.97),rgba(13,47,76,.97))!important;border:1px solid rgba(255,255,255,.16)!important;box-shadow:0 16px 34px -12px rgba(10,45,75,.6)!important;color:#f2f9ff!important;--ink:#f2f9ff;--mute:rgba(235,245,255,.8)}
+.podbar .tt b,.podbar .tt span{color:inherit}.podbar .tt span{color:rgba(235,245,255,.8)!important}
+.podbar button{color:#fff!important}.podbar .pp{color:#04172c!important}.podbar .x{color:rgba(235,245,255,.8)!important}
+.podbar{bottom:calc(env(safe-area-inset-bottom) + 80px)!important;transform:translate3d(-50%,0,0)!important}
+body.haspod #app{padding-bottom:calc(env(safe-area-inset-bottom) + 260px)!important}
+.tabs.tabs2{transform:translate3d(0,0,0)!important;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+html,body{overscroll-behavior-y:none}
+.btn.mq{background:linear-gradient(180deg,#2f9fcb,#1a7aa8)!important}.btn.mq small{color:rgba(255,255,255,.92)!important}
+.dpl2 .dgo{background:linear-gradient(180deg,#3aa8d3,#1f84b3)!important}
 </style>
 <canvas id="fx"></canvas>
 <div id="app"></div>
@@ -1517,6 +1532,11 @@ function podPos(){if(!PO.id)return;const a=AU();PS[PO.id]=Object.assign(PS[PO.id
   a.addEventListener("timeupdate",()=>{const sk=$("#pseek"),pc=$("#pcur");if(sk&&document.activeElement!==sk){sk.value=Math.floor(a.currentTime);if(pc)pc.textContent=mmss(a.currentTime);}
     if(Date.now()-last>5000){last=Date.now();podPos();}});
   a.addEventListener("play",podBar);a.addEventListener("pause",()=>{podPos();podBar();});
+  // iOS app: a notification read aloud / call pauses the lesson; resume it when the interruption ends
+  let tu=0,wasOn=false;a.addEventListener("timeupdate",()=>{if(!a.paused)tu=Date.now();});
+  if(window.Native&&Native.onAudio)Native.onAudio(e=>{if(!e)return;if(e.phase==="began"){wasOn=!!PO.id&&Date.now()-tu<2000;if(wasOn&&!a.paused)a.pause();}
+    else if(wasOn&&e.resume!==false){wasOn=false;setTimeout(()=>{if(PO.id&&a.paused)a.play().catch(()=>{});},400);}});
+  try{if(navigator.audioSession)navigator.audioSession.type="playback";}catch(e){}
   a.addEventListener("loadedmetadata",podBar);
   a.addEventListener("ended",()=>{const id=PO.id;if(!id)return;PS[id]={t:0,done:1};podSave();const inf=podInfo(id),L=podList(inf.k),nx=L[L.indexOf(id)+1];
     if(nx){PO.id=null;podPlay(nx);}else{PO.id=null;podBar();}if(["lesson","pods"].includes(view.name))render();});
